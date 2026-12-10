@@ -1,6 +1,6 @@
 # ADR-0003: Hospedagem e deploy
 
-- **Status:** Proposto
+- **Status:** Aceito
 - **Data:** 2026-12-10
 - **Requisitos relacionados:** RNF-01, RNF-04, RNF-05, RNF-09
 - **Depende de:** ADR-0002 (Next.js full stack)
@@ -76,9 +76,9 @@ branch → PR → CI (lint, tipos, testes) + deploy de preview → revisão → 
 
 ## Decisão
 
-*Pendente da escolha do dono do produto.*
+**Opção A: Vercel (plano Hobby)** no MVP, com as duas salvaguardas de portabilidade da recomendação: nada de recursos exclusivos da Vercel no código, e um deploy de estudo com Docker na AWS na fase de produção. Motivo principal do dono do produto: integração nativa com o Next.js e operação muito mais simples que a AWS neste momento do aprendizado.
 
-## Consequências (se a opção A for aceita)
+## Consequências
 
 - **Positivas:** deploy contínuo desde o primeiro dia; preview por PR; custo zero.
 - **Negativas e riscos aceitos:** limite de uso não comercial; menos aprendizado de infraestrutura no MVP (compensado pelo exercício com AWS depois).

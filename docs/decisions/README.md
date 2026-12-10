@@ -16,7 +16,8 @@ Quando a decisão for **difícil de reverter** ou **afetar várias partes do pro
 |---|---|---|
 | [0001](0001-registrar-decisoes-com-adrs.md) | Registrar decisões de arquitetura com ADRs | Aceito |
 | [0002](0002-framework-e-arquitetura.md) | Framework e estilo de arquitetura | Aceito |
-| [0003](0003-hospedagem-e-deploy.md) | Hospedagem e deploy | Proposto |
+| [0003](0003-hospedagem-e-deploy.md) | Hospedagem e deploy | Aceito |
+| [0004](0004-banco-de-dados-e-orm.md) | Banco de dados e ORM | Proposto |
 
 ## Modelo
 
