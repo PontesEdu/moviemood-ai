@@ -1,6 +1,6 @@
 # ADR-0008: UI e design system
 
-- **Status:** Proposto
+- **Status:** Aceito
 - **Data:** 2026-12-11
 - **Requisitos relacionados:** RF-01 a RF-13 (todas as telas), RNF-05, RNF-06, RNF-07
 - **Depende de:** ADR-0002 (Next.js com Server Components)
@@ -75,9 +75,9 @@ Não existe Figma neste projeto. O fluxo será:
 
 ## Decisão
 
-*Pendente da escolha do dono do produto.*
+**Tailwind CSS v4 + shadcn/ui + lucide-react + `next/font`**, só com tema escuro no MVP, recriando a identidade do MovieMood através de design tokens. O design system é **leve**: poucos tokens, os componentes do shadcn/ui mais os componentes próprios do produto, e as regras de uso registradas no `CLAUDE.md`.
 
-## Consequências (se a recomendação for aceita)
+## Consequências
 
 - **Positivas:** acessibilidade dos componentes complexos garantida pelas primitivas; identidade visual própria; o código dos componentes é nosso; a IA gera interface consistente.
 - **Negativas e riscos aceitos:** é preciso disciplina para sempre usar tokens (nada de cor solta como `#f5b544` no meio de um componente); as atualizações do shadcn/ui são manuais.

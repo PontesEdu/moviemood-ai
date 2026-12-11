@@ -21,7 +21,7 @@ Quando a decisão for **difícil de reverter** ou **afetar várias partes do pro
 | [0005](0005-autenticacao.md) | Autenticação | Aceito |
 | [0006](0006-provedor-e-sdk-de-ia.md) | Provedor, SDK e modelos de IA | Aceito |
 | [0007](0007-estrategia-de-testes.md) | Estratégia de testes | Aceito |
-| [0008](0008-ui-e-design-system.md) | UI e design system | Proposto |
+| [0008](0008-ui-e-design-system.md) | UI e design system | Aceito |
 
 ## Modelo
 
