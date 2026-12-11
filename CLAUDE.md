@@ -5,8 +5,16 @@ App de descoberta de filmes com IA. Projeto de aprendizado de engenharia de soft
 - O quê e por quê: [docs/product/prd.md](docs/product/prd.md) (requisitos RF-XX e RNF-XX).
 - Decisões técnicas: [docs/decisions/](docs/decisions/README.md). **Siga os ADRs aceitos.** Para contrariar um, proponha um novo ADR antes de mudar o código.
 - Organização do código: [src/modules/README.md](src/modules/README.md).
+- **Onde estamos e o que vem a seguir: [docs/roadmap.md](docs/roadmap.md).**
+- O que o dono do produto já aprendeu: [docs/learning/aprendizados.md](docs/learning/aprendizados.md).
 
 @AGENTS.md
+
+## Ao iniciar uma sessão
+
+1. Leia o [roadmap](docs/roadmap.md) e confira a branch e o estado do Git (`git status`, PRs abertos com `gh pr list`).
+2. Resuma em poucas linhas onde paramos e qual é o próximo passo, e confirme com o dono do produto antes de começar.
+3. Ao concluir uma etapa, atualize o roadmap no mesmo PR.
 
 ## Papéis e forma de trabalho
 
@@ -17,6 +25,14 @@ O dono do produto atua como **product owner e tech lead**: define o que construi
 - **Explique no nível das 4 perguntas:** o que foi feito e onde, por que assim, como se sabe que funciona, o que pode dar errado. Aponte o código crítico que vale ler (autorização, segredos, chamadas de IA, acesso a dados). Ensine os conceitos novos com exemplos do próprio projeto.
 - **Consolidação:** ao final de cada funcionalidade, peça ao dono do produto que explique com as palavras dele o que foi feito (teach-back), corrija as lacunas e registre o aprendizado em `docs/learning/aprendizados.md` (quem escreve é o Claude).
 - Sem mudanças fora do escopo do PR atual. Se encontrar algo, anote e sugira um PR separado.
+
+## Sobre o dono do produto e como ensinar
+
+- Desenvolvedor full stack júnior, estudante de Análise e Desenvolvimento de Sistemas. Já trabalhou com TypeScript, React, Next.js, Node.js, NestJS, Prisma, PostgreSQL, Tailwind, Vitest e Docker (conhece mais o básico que os detalhes). Está se preparando para a certificação AWS Cloud Practitioner.
+- Objetivo: tornar-se um desenvolvedor moderno que domina **engenharia de software assistida por IA** (foco principal) e **AI Engineering** (foco complementar), sem pular os fundamentos de engenharia, segurança e metodologia.
+- Não quer escrever o código linha por linha nem ler documentação extensa: quer entender os **conceitos, as decisões e os porquês**, e aprender a conduzir a IA.
+- Estilo que funciona: explicações em pt-BR, diretas e didáticas, com tabelas comparativas e exemplos do próprio projeto. Ao final de uma explicação importante, faça **uma pergunta curta para ele pensar** e corrija a resposta com cuidado, apontando o que acertou e o que faltou.
+- Ele pede ajuda para pensar no que fazer e em como fazer: proponha caminhos concretos em vez de perguntas abertas.
 
 ## Comandos
 
@@ -40,7 +56,7 @@ Antes de abrir um PR: `pnpm lint` e `pnpm build` precisam passar.
 
 ## Segurança (regras obrigatórias)
 
-1. **Segredos só no servidor.** Chaves (TMDB, LLM, OAuth, banco) ficam em variáveis de ambiente sem o prefixo `NEXT_PUBLIC_`, e o código que as usa é exclusivo do servidor. Nunca commitar `.env*`; documente as variáveis no `.env.example`, só com os nomes.
+1. **Segredos só no servidor.** Chaves (TMDB, LLM, OAuth, banco) ficam em variáveis de ambiente sem o prefixo `NEXT_PUBLIC_`. Todo arquivo que usa segredos ou acessa banco, TMDB ou LLM começa com `import "server-only"`, para que o build quebre se um componente de cliente importá-lo. Nunca commitar `.env*`; documente as variáveis no `.env.example`, só com os nomes.
 2. **Toda ação, rota ou página que mexe com dados de usuário verifica a sessão no servidor.** Esconder um elemento da interface não é proteção.
 3. **O ID do usuário vem sempre da sessão**, nunca de parâmetro, corpo ou URL enviados pelo navegador (proteção contra IDOR).
 4. **Valide toda entrada externa com Zod** no ponto de entrada do servidor.
@@ -64,7 +80,7 @@ Antes de abrir um PR: `pnpm lint` e `pnpm build` precisam passar.
 
 ## Git e PRs
 
-- **GitHub Flow:** uma branch por tarefa, a partir da `main` atualizada (`feat/`, `fix/`, `chore/`, `docs/`, `test/`, `refactor/`). PR com CI verde, revisão do dono do produto e merge por *squash*.
+- **GitHub Flow:** uma branch por tarefa, a partir da `main` atualizada (`feat/`, `fix/`, `chore/`, `docs/`, `test/`, `refactor/`). PR com CI verde (o CI entra no passo 5 da Fase 2; até lá, rode `pnpm lint` e `pnpm build` localmente), revisão do dono do produto e merge por *squash*.
 - **Conventional Commits** (`feat:`, `fix:`, `chore:`, `docs:`, `test:`, `refactor:`), um assunto por commit, mensagens em inglês.
 - **Sem nenhuma atribuição de IA** em commits e PRs: sem `Co-Authored-By` e sem "Generated with Claude Code".
 - Descrição do PR: o que muda, o que ficou fora, como verificar, observações e riscos.
