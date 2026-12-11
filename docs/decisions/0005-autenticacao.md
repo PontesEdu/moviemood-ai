@@ -1,6 +1,6 @@
 # ADR-0005: Autenticação
 
-- **Status:** Proposto
+- **Status:** Aceito
 - **Data:** 2026-12-11
 - **Requisitos relacionados:** RF-07, RF-14, RNF-02, RNF-04, RNF-08
 - **Depende de:** ADR-0002 (Next.js), ADR-0004 (Postgres + Prisma)
@@ -75,9 +75,9 @@ Autenticação é a parte **mais sensível** do projeto. Um erro aqui expõe os 
 
 ## Decisão
 
-*Pendente da escolha do dono do produto.*
+**Better Auth** com **sessões no banco** (Postgres via Prisma) e login por **OAuth com Google e GitHub** no MVP.
 
-## Consequências (se a recomendação for aceita)
+## Consequências
 
 - **Positivas:** nenhuma senha armazenada; usuários e sessões no nosso banco (exclusão de conta simples, RNF-08); logout de verdade (a sessão é apagada no banco).
 - **Negativas e riscos aceitos:** é preciso criar e guardar as credenciais OAuth (Google e GitHub) como segredos; manter a biblioteca atualizada.

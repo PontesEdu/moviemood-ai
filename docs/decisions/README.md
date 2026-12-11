@@ -18,7 +18,8 @@ Quando a decisão for **difícil de reverter** ou **afetar várias partes do pro
 | [0002](0002-framework-e-arquitetura.md) | Framework e estilo de arquitetura | Aceito |
 | [0003](0003-hospedagem-e-deploy.md) | Hospedagem e deploy | Aceito |
 | [0004](0004-banco-de-dados-e-orm.md) | Banco de dados e ORM | Aceito |
-| [0005](0005-autenticacao.md) | Autenticação | Proposto |
+| [0005](0005-autenticacao.md) | Autenticação | Aceito |
+| [0006](0006-provedor-e-sdk-de-ia.md) | Provedor, SDK e modelos de IA | Proposto |
 
 ## Modelo
 
