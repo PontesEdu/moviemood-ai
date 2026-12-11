@@ -1,0 +1,66 @@
+# Aprendizados
+
+Registro curto do que aprendi construindo o MovieMood AI: conceitos, decisões e erros. Organizado por tema.
+
+## Processo e engenharia de software
+
+- **PRD descreve o quê e por quê; ADR descreve como e por quê.** Se uma discussão técnica começa a mudar o que o produto faz, o PRD é atualizado primeiro.
+- **ADR aceito não se edita.** Se a decisão mudar, escreve-se um novo ADR que substitui o antigo, e o raciocínio original fica preservado.
+- **Decisões se encadeiam.** Vercel (serverless) → banco que lida com muitas conexões; "nada exclusivo da Vercel" → AI Gateway descartado; Server Components → CSS-in-JS descartado. Uma arquitetura coerente é aquela em que cada escolha se justifica pelas anteriores.
+- **Profissional é justificar a complexidade.** Clean Architecture e DDD completos não entraram porque o domínio é simples. Não é errado usá-los; errado é usar sem motivo.
+- **Monolito primeiro.** Separar em serviços só quando houver um problema concreto. Microsserviços resolvem problemas de equipes grandes.
+- **A cerimônia cresce com o tamanho da mudança:** mudança pequena = issue + PR; média = spec curta + plano; grande ou arquitetural = PRD/ADR.
+- **Spec-Driven Development:** a especificação é a fonte da verdade, e a IA implementa a partir dela. Ferramentas como o Spec Kit automatizam isso; primeiro aprendemos o conceito na mão.
+
+## Trabalhando com IA
+
+- **Plano Pro × API:** o Pro é para eu usar a IA como desenvolvedor; a API é para o meu software usar a IA. A assinatura não se conecta ao código.
+- **Não preciso entender cada linha, preciso entender cada decisão.** Antes do merge: o que faz e onde, por que assim, como se sabe que funciona, o que pode dar errado.
+- **A conversa é temporária, o repositório é permanente.** Contexto importante vai para arquivos (PRD, ADRs, `CLAUDE.md`), não só para o chat. Isso é context engineering.
+- **`AGENTS.md` do Next.js:** o próprio framework avisa a IA que a versão instalada pode ser mais nova que o conhecimento dela, e manda ler a documentação que vem no `node_modules`.
+
+## Arquitetura e infraestrutura
+
+- **O MovieMood AI precisa de servidor por três motivos:** esconder as chaves, proteger os dados de usuário (o navegador nunca acessa o banco direto) e controlar o uso da IA (limites no navegador são burláveis).
+- **Serverless × conexões de banco:** cada instância da função abre suas próprias conexões; com muitos acessos simultâneos, estoura o limite do Postgres. Solução: pooler ou driver serverless (por isso o Neon).
+- **Serverless também tem limite de tempo por execução.** O streaming ajuda nas rotas de IA, porque a resposta começa a chegar logo.
+- **Fonte única da verdade:** modelo de IA num registro central, cores em design tokens. Mudar = editar um lugar só.
+
+## Banco de dados
+
+- **`@@unique([userId, tmdbId])`** impede o mesmo filme duas vezes para o mesmo usuário. **`onDelete: Cascade`** apaga os registros do usuário quando ele é apagado. São coisas diferentes.
+- **Race condition:** dois cliques rápidos podem passar juntos pela checagem "já existe?" do código. A restrição no banco é a última linha de defesa.
+- **Não duplicar dados de outro sistema:** no banco fica só o ID da TMDB.
+
+## Segurança
+
+- **Autenticação ≠ autorização.** A biblioteca de login diz quem você é; o nosso código decide o que você pode fazer.
+- **IDOR:** `DELETE /api/watchlist?userId=42` permite trocar o ID e apagar dados dos outros. O ID do usuário vem sempre da sessão. É a falha nº 1 do OWASP API Top 10.
+- **Sessão no banco × JWT:** a sessão é revogada apagando a linha; o JWT não pode ser revogado antes de expirar (por isso existem os refresh tokens).
+- **Dado que você não guarda não vaza:** login só por OAuth = nenhuma senha armazenada.
+- **Repositório público:** qualquer segredo commitado é encontrado por robôs em minutos. Apagar o arquivo não resolve; é preciso revogar a chave.
+
+## IA no produto
+
+- **Tokens:** a IA cobra por pedaços de texto, com preço de entrada e preço de saída (a saída é mais cara).
+- **Modelo pequeno primeiro.** O Haiku custa ~20x menos que o Sonnet. Subir de modelo só quando os testes mostrarem que a qualidade não basta.
+- **Testar IA:** o código ao redor da IA é testado com um modelo falso (previsível e de graça); a qualidade das respostas é medida com evals.
+
+## Testes
+
+- **Troféu de testes:** o peso maior nos testes de integração, que dão a melhor relação entre confiança e custo.
+- **Teste instável é pior que nenhum teste:** ensina o time a ignorar o CI, e um dia o bug real passa como "aquele teste instável de novo".
+- **Testes são a especificação legível** para quem não lê o código linha por linha.
+
+## UI
+
+- **Design tokens < componentes < design system.** Tokens são decisões visuais com nome (`primary`); componentes são feitos com tokens; o design system é tudo isso junto com as regras de uso. O MovieMood antigo já usava tokens no `@theme`.
+
+## Ferramentas
+
+- **pnpm:** uma cópia de cada pacote na máquina (links nos projetos) e nada de dependências fantasmas. Num projeto pnpm, nunca rodar `npm install`.
+- **Versões fixadas** (`packageManager`, `.nvmrc`, `engines`, lockfile) evitam o "na minha máquina funciona".
+- **npm e pnpm bloqueiam scripts de instalação por padrão:** proteção contra pacotes maliciosos que executam código ao serem instalados.
+- **Projeto dentro do OneDrive:** a sincronização pode travar arquivos do `node_modules` durante a instalação ("failed to rename staging directory"). Tentar de novo costuma resolver.
+- **`.gitattributes` com `eol=lf`:** o aviso "CRLF will be replaced by LF" é ele padronizando as quebras de linha do Windows.
+- **Push recusado em SSH sem chave cadastrada:** trocar o remoto para HTTPS (`git remote set-url origin <url https>`).
