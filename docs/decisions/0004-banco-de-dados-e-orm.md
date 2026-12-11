@@ -1,6 +1,6 @@
 # ADR-0004: Banco de dados e ORM
 
-- **Status:** Proposto
+- **Status:** Aceito
 - **Data:** 2026-12-10
 - **Requisitos relacionados:** RF-07 a RF-10, RF-13, RF-14, RNF-02, RNF-04, RNF-08
 - **Depende de:** ADR-0003 (Vercel, ambiente serverless)
@@ -89,9 +89,9 @@ O Drizzle é uma alternativa excelente. Se você quiser aprender algo novo e fic
 
 ## Decisão
 
-*Pendente da escolha do dono do produto.*
+**PostgreSQL**, hospedado no **Neon** (previews e produção), **Postgres em Docker** no desenvolvimento local e **Prisma** como ORM.
 
-## Consequências (se a recomendação for aceita)
+## Consequências
 
 - **Positivas:** integridade dos dados garantida pelo banco; schema fácil de revisar; banco por PR nos previews; tudo dentro do plano gratuito.
 - **Negativas e riscos aceitos:** a primeira consulta depois de o Neon hibernar é mais lenta; é preciso confirmar na implementação a configuração atual recomendada para Prisma em serverless (driver adapter e pooler).
