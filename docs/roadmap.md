@@ -1,0 +1,62 @@
+# Roadmap
+
+Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
+
+**Última atualização:** 2026-12-11
+
+## Situação atual
+
+- **Fase atual:** Fase 2 (Fundação), passo 3.
+- **Último PR mergeado:** #2, `CLAUDE.md`, roadmap e registro de aprendizados.
+- **Próximo passo:** configuração de qualidade (Prettier, Vitest, TypeScript mais rigoroso).
+
+## Fases
+
+| Fase | Objetivo | Status |
+|---|---|---|
+| 0. Descoberta | PRD: visão, requisitos, escopo do MVP | ✅ Concluída ([PRD](product/prd.md)) |
+| 1. Arquitetura | Decisões técnicas registradas em ADRs | ✅ Concluída ([ADRs 0001 a 0008](decisions/README.md)) |
+| 2. Fundação | Projeto, regras, qualidade, CI, segurança, tokens, banco | 🔄 Em andamento |
+| 3. Funcionalidades do MVP | Fatias verticais, cada uma pelo ciclo spec → plano → PR | ⏳ |
+| 4. Produção | Deploy, monitoramento, custos, limites, evals | ⏳ |
+| Depois do MVP | Itens da v2 do PRD: conversa, sessão em grupo, RAG, agentes | ⏳ |
+
+## Fase 2: Fundação (um PR por passo)
+
+| # | Passo | Status |
+|---|---|---|
+| 1 | Projeto Next.js e estrutura de módulos | ✅ PR #1 |
+| 2 | `CLAUDE.md`, roadmap e registro de aprendizados | ✅ PR #2 |
+| 3 | Qualidade: Prettier, Vitest, TypeScript mais rigoroso, scripts `format` e `test` | ⏳ Próximo |
+| 4 | Variáveis de ambiente: `.env.example` e validação com Zod | ⏳ |
+| 5 | CI no GitHub Actions (lint, tipos, testes, build), proteção da `main`, push protection de segredos | ⏳ |
+| 6 | Design tokens do MovieMood e shadcn/ui | ⏳ |
+| 7 | Postgres no Docker e Prisma configurado | ⏳ |
+
+## Fase 3: ordem sugerida das funcionalidades
+
+A ordem será confirmada com o dono do produto. Cada funcionalidade começa por uma spec em `docs/specs/`.
+
+1. Descoberta básica: home, busca e detalhes (RF-01, RF-02, RF-04)
+2. Filtros e onde assistir (RF-03, RF-05)
+3. Contas com Google e GitHub (RF-07)
+4. Watchlist e "já assisti" (RF-08, RF-09)
+5. **"Descreva seu momento"**: primeira funcionalidade de IA (RF-11, RF-12, RF-14)
+6. Perfil de cinéfilo (RF-13)
+7. Meus serviços de streaming (RF-06, RF-10)
+
+As ferramentas avançadas do Claude Code entram quando houver necessidade real: **hooks** (lint e testes automáticos), **subagents** (revisão e segurança), **MCP** (ex.: consultar o banco), **skill própria** (automatizar o ciclo de funcionalidade).
+
+## Pendências e lembretes
+
+- **Créditos da API da Anthropic** (cerca de US$ 5, com limite de gasto mensal e chaves separadas por ambiente): necessários só antes da funcionalidade "Descreva seu momento".
+- **Contas e chaves externas** a criar quando chegar a hora: token da TMDB, projeto no Neon, credenciais OAuth do Google e do GitHub, projeto na Vercel.
+- **Experimento com o GitHub Spec Kit** numa funcionalidade grande, para comparar com o nosso processo.
+- **Aviso de peer dependency do ESLint 10** com plugins do `eslint-config-next`: acompanhar as atualizações.
+- **Pasta local:** o dono do produto vai renomear a pasta para `moviemood-ai` mais tarde. O projeto continua no OneDrive por decisão dele.
+
+## Preparar outro computador
+
+1. Instalar o [Node.js](https://nodejs.org) 24, o pnpm (`npm install -g pnpm`), o Git, o [GitHub CLI](https://cli.github.com) (`gh auth login`) e, a partir do passo 7, o Docker Desktop.
+2. `git clone https://github.com/PontesEdu/moviemood-ai.git` e `pnpm install`.
+3. Abrir o Claude Code na pasta do projeto e pedir para continuar de onde paramos. O `CLAUDE.md` orienta a sessão a ler este roadmap.
