@@ -1,6 +1,6 @@
 # ADR-0006: Provedor, SDK e modelos de IA
 
-- **Status:** Proposto
+- **Status:** Aceito
 - **Data:** 2026-12-11
 - **Requisitos relacionados:** RF-11 a RF-14, RNF-01, RNF-03, RNF-04, RNF-08
 - **Depende de:** ADR-0002 (Next.js), ADR-0003 (Vercel, sem recursos exclusivos)
@@ -79,9 +79,9 @@ Preços da Anthropic por milhão de tokens (consultados em 2026-12; confirmar an
 
 ## Decisão
 
-*Pendente da escolha do dono do produto.*
+**Vercel AI SDK** com o provedor **Anthropic**, usando **Claude Haiku 5.5** como modelo padrão, definido num registro central de modelos. O AI Gateway da Vercel não será usado (ADR-0003).
 
-## Consequências (se a recomendação for aceita)
+## Consequências
 
 - **Positivas:** custo muito baixo (os créditos iniciais cobrem milhares de pedidos); troca de modelo ou provedor sem reescrever o app; conceitos transferíveis.
 - **Negativas e riscos aceitos:** um modelo pequeno pode errar mais em pedidos ambíguos (mitigado pelo RF-12: o usuário vê e corrige os filtros entendidos); é preciso comprar créditos antes da primeira funcionalidade de IA.
