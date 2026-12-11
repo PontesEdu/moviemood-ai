@@ -20,7 +20,8 @@ Quando a decisão for **difícil de reverter** ou **afetar várias partes do pro
 | [0004](0004-banco-de-dados-e-orm.md) | Banco de dados e ORM | Aceito |
 | [0005](0005-autenticacao.md) | Autenticação | Aceito |
 | [0006](0006-provedor-e-sdk-de-ia.md) | Provedor, SDK e modelos de IA | Aceito |
-| [0007](0007-estrategia-de-testes.md) | Estratégia de testes | Proposto |
+| [0007](0007-estrategia-de-testes.md) | Estratégia de testes | Aceito |
+| [0008](0008-ui-e-design-system.md) | UI e design system | Proposto |
 
 ## Modelo
 

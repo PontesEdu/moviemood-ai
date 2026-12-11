@@ -1,6 +1,6 @@
 # ADR-0007: Estratégia de testes
 
-- **Status:** Proposto
+- **Status:** Aceito
 - **Data:** 2026-12-11
 - **Requisitos relacionados:** RNF-02, RNF-03, RNF-09, critérios de aceite do PRD
 - **Depende de:** ADR-0002 (Next.js), ADR-0004 (Postgres + Prisma), ADR-0005 (autenticação), ADR-0006 (IA)
@@ -83,9 +83,9 @@ O CI precisa rodar os testes em todo PR (RNF-09). O MVP não tem orçamento para
 
 ## Decisão
 
-*Pendente da escolha do dono do produto.*
+Formato de **troféu**: **Vitest** para testes unitários e de integração (com **Postgres real**), **Playwright** para poucos E2E dos fluxos críticos, **modelo de IA falso** em todo teste do CI e **evals** fora do CI. Valem as seis regras da recomendação.
 
-## Consequências (se a recomendação for aceita)
+## Consequências
 
 - **Positivas:** confiança para aceitar código gerado por IA; os testes servem de documentação; as regras de segurança dos ADRs anteriores passam a ser verificadas automaticamente.
 - **Negativas e riscos aceitos:** CI mais lento por causa do Postgres real e do Playwright; mais código de teste para manter.
