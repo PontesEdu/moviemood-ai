@@ -6,5 +6,5 @@ export default function Home() {
         Encontre o filme certo para o seu momento. Em construção.
       </p>
     </main>
-  );
+  )
 }
