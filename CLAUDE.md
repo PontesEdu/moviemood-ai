@@ -58,7 +58,7 @@ Antes de abrir um PR: `pnpm check` e `pnpm build` precisam passar.
 
 ## Segurança (regras obrigatórias)
 
-1. **Segredos só no servidor.** Chaves (TMDB, LLM, OAuth, banco) ficam em variáveis de ambiente sem o prefixo `NEXT_PUBLIC_`. Todo arquivo que usa segredos ou acessa banco, TMDB ou LLM começa com `import "server-only"`, para que o build quebre se um componente de cliente importá-lo. Nunca commitar `.env*`; documente as variáveis no `.env.example`, só com os nomes.
+1. **Segredos só no servidor.** Chaves (TMDB, LLM, OAuth, banco) ficam em variáveis de ambiente sem o prefixo `NEXT_PUBLIC_`. Todo arquivo que usa segredos ou acessa banco, TMDB ou LLM começa com `import "server-only"`, para que o build quebre se um componente de cliente importá-lo. Nunca commitar `.env*`; documente as variáveis no `.env.example`, só com os nomes. Variável nova entra em `src/lib/env-schema.ts` e no `.env.example` no mesmo PR, e o código lê segredos só por `env` (`@/lib/env`), nunca direto de `process.env`.
 2. **Toda ação, rota ou página que mexe com dados de usuário verifica a sessão no servidor.** Esconder um elemento da interface não é proteção.
 3. **O ID do usuário vem sempre da sessão**, nunca de parâmetro, corpo ou URL enviados pelo navegador (proteção contra IDOR).
 4. **Valide toda entrada externa com Zod** no ponto de entrada do servidor.

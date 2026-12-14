@@ -38,6 +38,8 @@ Registro curto do que aprendi construindo o MovieMood AI: conceitos, decisões e
 - **IDOR:** `DELETE /api/watchlist?userId=42` permite trocar o ID e apagar dados dos outros. O ID do usuário vem sempre da sessão. É a falha nº 1 do OWASP API Top 10.
 - **Sessão no banco × JWT:** a sessão é revogada apagando a linha; o JWT não pode ser revogado antes de expirar (por isso existem os refresh tokens).
 - **Dado que você não guarda não vaza:** login só por OAuth = nenhuma senha armazenada.
+- **Duas travas para segredos no Next.js:** sem o prefixo `NEXT_PUBLIC_`, o valor não vai para o navegador; com `import "server-only"`, o build quebra se um componente de cliente importar o arquivo.
+- **Falhar cedo:** validar as variáveis de ambiente quando o servidor sobe mostra o nome da que falta, em vez de um erro confuso no meio do uso. A mensagem traz só o nome, nunca o valor.
 - **Repositório público:** qualquer segredo commitado é encontrado por robôs em minutos. Apagar o arquivo não resolve; é preciso revogar a chave.
 
 ## IA no produto
@@ -50,6 +52,8 @@ Registro curto do que aprendi construindo o MovieMood AI: conceitos, decisões e
 
 - **Troféu de testes:** o peso maior nos testes de integração, que dão a melhor relação entre confiança e custo.
 - **Teste instável é pior que nenhum teste:** ensina o time a ignorar o CI, e um dia o bug real passa como "aquele teste instável de novo".
+- **Vitest × Testing Library:** o Vitest roda os testes e compara resultados; o Testing Library desenha componentes React numa tela simulada (jsdom) e procura elementos como um usuário faria. Função pura só precisa do Vitest.
+- **TypeScript confere o tipo, o teste confere o resultado.** Somar em vez de dividir numa média continua sendo um número: só o teste pega.
 - **Uma verificação que nunca falha não protege nada.** Ao configurar lint, tipos ou testes, coloque um erro de propósito e confira se ela reprova.
 - **Testes são a especificação legível** para quem não lê o código linha por linha.
 

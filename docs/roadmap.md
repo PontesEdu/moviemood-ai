@@ -6,9 +6,9 @@ Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 
 ## Situação atual
 
-- **Fase atual:** Fase 2 (Fundação), passo 4.
-- **Último PR mergeado:** #3, configuração de qualidade.
-- **Próximo passo:** variáveis de ambiente (`.env.example` e validação com Zod).
+- **Fase atual:** Fase 2 (Fundação), passo 5.
+- **Último PR mergeado:** #4, variáveis de ambiente.
+- **Próximo passo:** CI no GitHub Actions, proteção da `main` e push protection.
 
 ## Fases
 
@@ -28,8 +28,8 @@ Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 | 1 | Projeto Next.js e estrutura de módulos | ✅ PR #1 |
 | 2 | `CLAUDE.md`, roadmap e registro de aprendizados | ✅ PR #2 |
 | 3 | Qualidade: Prettier, Vitest, TypeScript mais rigoroso, script `pnpm check` | ✅ PR #3 |
-| 4 | Variáveis de ambiente: `.env.example` e validação com Zod | ⏳ Próximo |
-| 5 | CI no GitHub Actions (lint, tipos, testes, build), proteção da `main`, push protection de segredos | ⏳ |
+| 4 | Variáveis de ambiente: `.env.example` e validação com Zod | ✅ PR #4 |
+| 5 | CI no GitHub Actions (lint, tipos, testes, build), proteção da `main`, push protection de segredos | ⏳ Próximo |
 | 6 | Design tokens do MovieMood e shadcn/ui | ⏳ |
 | 7 | Postgres no Docker e Prisma configurado | ⏳ |
 
@@ -59,4 +59,5 @@ As ferramentas avançadas do Claude Code entram quando houver necessidade real: 
 
 1. Instalar o [Node.js](https://nodejs.org) 24, o pnpm (`npm install -g pnpm`), o Git, o [GitHub CLI](https://cli.github.com) (`gh auth login`) e, a partir do passo 7, o Docker Desktop.
 2. `git clone https://github.com/PontesEdu/moviemood-ai.git` e `pnpm install`.
-3. Abrir o Claude Code na pasta do projeto e pedir para continuar de onde paramos. O `CLAUDE.md` orienta a sessão a ler este roadmap.
+3. Copiar o `.env.example` para `.env.local` e preencher os valores (o `.env.local` não vai para o GitHub).
+4. Abrir o Claude Code na pasta do projeto e pedir para continuar de onde paramos. O `CLAUDE.md` orienta a sessão a ler este roadmap.
