@@ -50,6 +50,7 @@ Registro curto do que aprendi construindo o MovieMood AI: conceitos, decisões e
 
 - **Troféu de testes:** o peso maior nos testes de integração, que dão a melhor relação entre confiança e custo.
 - **Teste instável é pior que nenhum teste:** ensina o time a ignorar o CI, e um dia o bug real passa como "aquele teste instável de novo".
+- **Uma verificação que nunca falha não protege nada.** Ao configurar lint, tipos ou testes, coloque um erro de propósito e confira se ela reprova.
 - **Testes são a especificação legível** para quem não lê o código linha por linha.
 
 ## UI
@@ -58,6 +59,8 @@ Registro curto do que aprendi construindo o MovieMood AI: conceitos, decisões e
 
 ## Ferramentas
 
+- **Cada ferramenta de qualidade pega um tipo de erro:** Prettier = aparência; ESLint = padrões suspeitos; TypeScript = tipos que não encaixam; Vitest = comportamento errado. `pnpm check` roda as quatro.
+- **`noUncheckedIndexedAccess`:** `lista[0]` pode ser `undefined`, e o TypeScript passa a obrigar a tratar esse caso (ex.: uma busca na TMDB sem resultados).
 - **pnpm:** uma cópia de cada pacote na máquina (links nos projetos) e nada de dependências fantasmas. Num projeto pnpm, nunca rodar `npm install`.
 - **Versões fixadas** (`packageManager`, `.nvmrc`, `engines`, lockfile) evitam o "na minha máquina funciona".
 - **npm e pnpm bloqueiam scripts de instalação por padrão:** proteção contra pacotes maliciosos que executam código ao serem instalados.

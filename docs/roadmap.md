@@ -2,13 +2,13 @@
 
 Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 
-**Última atualização:** 2026-12-11
+**Última atualização:** 2026-12-14
 
 ## Situação atual
 
-- **Fase atual:** Fase 2 (Fundação), passo 3.
-- **Último PR mergeado:** #2, `CLAUDE.md`, roadmap e registro de aprendizados.
-- **Próximo passo:** configuração de qualidade (Prettier, Vitest, TypeScript mais rigoroso).
+- **Fase atual:** Fase 2 (Fundação), passo 4.
+- **Último PR mergeado:** #3, configuração de qualidade.
+- **Próximo passo:** variáveis de ambiente (`.env.example` e validação com Zod).
 
 ## Fases
 
@@ -27,8 +27,8 @@ Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 |---|---|---|
 | 1 | Projeto Next.js e estrutura de módulos | ✅ PR #1 |
 | 2 | `CLAUDE.md`, roadmap e registro de aprendizados | ✅ PR #2 |
-| 3 | Qualidade: Prettier, Vitest, TypeScript mais rigoroso, scripts `format` e `test` | ⏳ Próximo |
-| 4 | Variáveis de ambiente: `.env.example` e validação com Zod | ⏳ |
+| 3 | Qualidade: Prettier, Vitest, TypeScript mais rigoroso, script `pnpm check` | ✅ PR #3 |
+| 4 | Variáveis de ambiente: `.env.example` e validação com Zod | ⏳ Próximo |
 | 5 | CI no GitHub Actions (lint, tipos, testes, build), proteção da `main`, push protection de segredos | ⏳ |
 | 6 | Design tokens do MovieMood e shadcn/ui | ⏳ |
 | 7 | Postgres no Docker e Prisma configurado | ⏳ |

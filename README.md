@@ -26,7 +26,7 @@ O MovieMood AI é um app de descoberta de filmes que entende pedidos em linguage
 
 ## Como rodar
 
-Pré-requisitos: [Node.js](https://nodejs.org) 24 (veja o [`.nvmrc`](.nvmrc)) e [pnpm](https://pnpm.io).
+Pré-requisitos: [Node.js](https://nodejs.org) 24.15 ou mais novo, na linha 24 (veja o [`.nvmrc`](.nvmrc)) e [pnpm](https://pnpm.io).
 
 ```bash
 pnpm install
@@ -40,7 +40,11 @@ Abra [http://localhost:3000](http://localhost:3000).
 | `pnpm dev` | Servidor de desenvolvimento |
 | `pnpm build` | Build de produção |
 | `pnpm start` | Roda o build de produção |
+| `pnpm check` | Roda todas as verificações: formatação, lint, tipos e testes |
+| `pnpm format` | Formata o código com Prettier |
 | `pnpm lint` | Verifica o código com ESLint |
+| `pnpm typecheck` | Confere os tipos com TypeScript |
+| `pnpm test` | Roda os testes com Vitest |
 
 ## Créditos
 

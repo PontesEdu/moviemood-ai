@@ -41,11 +41,13 @@ Gerenciador: **pnpm** (nunca npm ou yarn neste projeto). Node 24.
 | Comando | Uso |
 |---|---|
 | `pnpm dev` | Servidor de desenvolvimento |
-| `pnpm build` | Build de produção (também confere os tipos) |
-| `pnpm lint` | ESLint |
+| `pnpm check` | **Todas as verificações:** formatação, lint, tipos e testes |
+| `pnpm format` | Formata o código com o Prettier |
+| `pnpm test` / `pnpm test:watch` | Vitest: uma vez / contínuo |
+| `pnpm build` | Build de produção |
 | `pnpm add <pkg>` / `pnpm add -D <pkg>` | Adicionar dependência (justifique toda dependência nova) |
 
-Antes de abrir um PR: `pnpm lint` e `pnpm build` precisam passar.
+Antes de abrir um PR: `pnpm check` e `pnpm build` precisam passar.
 
 ## Arquitetura
 
@@ -68,6 +70,7 @@ Antes de abrir um PR: `pnpm lint` e `pnpm build` precisam passar.
 - Autorização, limites de uso e cálculos: **escreva o teste antes do código**.
 - Vitest para unidade e integração, com **Postgres real**, nunca mock do Prisma. Playwright só para os fluxos críticos.
 - **Nenhuma chamada real a LLM nos testes**: use um modelo falso. A qualidade da IA é medida por evals, fora do CI.
+- O teste fica ao lado do arquivo testado: `*.test.ts` roda em Node (regras e servidor), `*.test.tsx` roda em navegador simulado (componentes). Componentes de servidor `async` não são suportados pelo Vitest: cubra-os com E2E.
 - Nomes de teste em português, descrevendo o comportamento: `"não permite que um usuário remova itens da watchlist de outro"`.
 - Teste instável é corrigido ou removido, nunca ignorado.
 
@@ -80,7 +83,7 @@ Antes de abrir um PR: `pnpm lint` e `pnpm build` precisam passar.
 
 ## Git e PRs
 
-- **GitHub Flow:** uma branch por tarefa, a partir da `main` atualizada (`feat/`, `fix/`, `chore/`, `docs/`, `test/`, `refactor/`). PR com CI verde (o CI entra no passo 5 da Fase 2; até lá, rode `pnpm lint` e `pnpm build` localmente), revisão do dono do produto e merge por *squash*.
+- **GitHub Flow:** uma branch por tarefa, a partir da `main` atualizada (`feat/`, `fix/`, `chore/`, `docs/`, `test/`, `refactor/`). PR com CI verde (o CI entra no passo 5 da Fase 2; até lá, rode `pnpm check` e `pnpm build` localmente), revisão do dono do produto e merge por *squash*.
 - **Conventional Commits** (`feat:`, `fix:`, `chore:`, `docs:`, `test:`, `refactor:`), um assunto por commit, mensagens em inglês.
 - **Sem nenhuma atribuição de IA** em commits e PRs: sem `Co-Authored-By` e sem "Generated with Claude Code".
 - Descrição do PR: o que muda, o que ficou fora, como verificar, observações e riscos.
