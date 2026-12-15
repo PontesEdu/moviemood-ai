@@ -78,7 +78,8 @@ Antes de abrir um PR: `pnpm check` e `pnpm build` precisam passar.
 ## UI (ADR-0008)
 
 - Tailwind CSS v4 + shadcn/ui, só tema escuro.
-- **Cores, fontes e raios só por design tokens.** Nada de valor solto como `#f5b544` ou `bg-[#...]` em componente. Valor visual repetido vira token.
+- **Cores, fontes e raios só por design tokens**, definidos num único lugar: `src/app/globals.css`. Nada de valor solto como `#f5b544` ou `bg-[#...]` em componente (o teste `src/design-tokens.test.ts` reprova). Valor visual repetido vira token.
+- Componentes do shadcn/ui: `pnpm dlx shadcn@latest add <nome>`; eles ficam em `src/components/ui/` e são código nosso. Títulos usam `font-heading` (Bricolage Grotesque), textos `font-sans` (Geist).
 - Acessibilidade (RNF-06): HTML semântico, navegação por teclado, foco visível, `alt` em imagens, contraste adequado.
 - Mobile-first (RNF-07). Textos da interface em pt-BR.
 

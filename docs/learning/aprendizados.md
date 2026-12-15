@@ -68,6 +68,8 @@ Registro curto do que aprendi construindo o MovieMood AI: conceitos, decisões e
 
 ## Ferramentas
 
+- **shadcn/ui não é uma biblioteca comum:** `shadcn add` copia o código do componente para `src/components/ui/`. O componente usa os tokens (`bg-primary`), então já nasce com a cara do projeto.
+- **Regra virando teste:** "cores só por tokens" é verificado por `src/design-tokens.test.ts`. Regra que depende só de lembrar é esquecida; regra no CI não.
 - **Cada ferramenta de qualidade pega um tipo de erro:** Prettier = aparência; ESLint = padrões suspeitos; TypeScript = tipos que não encaixam; Vitest = comportamento errado. `pnpm check` roda as quatro.
 - **`noUncheckedIndexedAccess`:** `lista[0]` pode ser `undefined`, e o TypeScript passa a obrigar a tratar esse caso (ex.: uma busca na TMDB sem resultados).
 - **pnpm:** uma cópia de cada pacote na máquina (links nos projetos) e nada de dependências fantasmas. Num projeto pnpm, nunca rodar `npm install`.
