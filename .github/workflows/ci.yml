@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# O CI só lê o código: nenhuma permissão de escrita no repositório.
+permissions:
+  contents: read
+
+# Um push novo no mesmo PR cancela a execução anterior, que ficou desatualizada.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      # Instala a versão do pnpm fixada no campo packageManager do package.json.
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      # --frozen-lockfile: falha se o lockfile não bater com o package.json.
+      - run: pnpm install --frozen-lockfile
+
+      # Formatação, lint, tipos e testes.
+      - run: pnpm check
+
+      - run: pnpm build
