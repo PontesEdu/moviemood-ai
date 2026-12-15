@@ -6,7 +6,7 @@ Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 
 ## Situação atual
 
-- **Fase atual:** Fase 2 (Fundação), passo 5 (finalizando: proteção da `main` e push protection, ativadas após o merge do CI).
+- **Fase atual:** Fase 2 (Fundação), passo 6.
 - **Último PR mergeado:** #5, CI no GitHub Actions.
 - **Próximo passo:** design tokens do MovieMood e shadcn/ui.
 
