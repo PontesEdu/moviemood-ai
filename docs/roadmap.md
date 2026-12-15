@@ -2,13 +2,13 @@
 
 Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 
-**Última atualização:** 2026-12-14
+**Última atualização:** 2026-12-15
 
 ## Situação atual
 
-- **Fase atual:** Fase 2 (Fundação), passo 6.
-- **Último PR mergeado:** #5, CI no GitHub Actions.
-- **Próximo passo:** design tokens do MovieMood e shadcn/ui.
+- **Fase atual:** Fase 2 (Fundação), passo 7.
+- **Último PR mergeado:** #7, design tokens e shadcn/ui.
+- **Próximo passo:** Postgres no Docker e Prisma configurado.
 
 ## Fases
 
