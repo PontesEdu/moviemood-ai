@@ -22,8 +22,9 @@ O dono do produto atua como **product owner e tech lead**: define o que construi
 
 - **Decisões:** antes de escolher biblioteca, padrão ou abordagem relevante, apresente as opções com prós e contras e uma recomendação, e deixe o dono do produto decidir. Decisão difícil de reverter vira ADR (`docs/decisions/`, a partir do `template.md`, atualizando o índice).
 - **Ciclo de cada funcionalidade:** ideia → spec (`docs/specs/NNN-nome.md`, com critérios de aceite) → plano aprovado antes de codar → implementação em PR pequeno com testes → verificação → revisão → consolidação.
+- **A `main` é protegida:** só recebe código por PR com o CI (`check`) verde e merge por *squash*. Push direto na `main` é recusado pelo GitHub, assim como pushes com segredos (push protection).
 - **Explique no nível das 4 perguntas:** o que foi feito e onde, por que assim, como se sabe que funciona, o que pode dar errado. Aponte o código crítico que vale ler (autorização, segredos, chamadas de IA, acesso a dados). Ensine os conceitos novos com exemplos do próprio projeto.
-- **Consolidação:** ao final de cada funcionalidade, peça ao dono do produto que explique com as palavras dele o que foi feito (teach-back), corrija as lacunas e registre o aprendizado em `docs/learning/aprendizados.md` (quem escreve é o Claude).
+- **Consolidação:** ao final de cada etapa, registre os conceitos novos em `docs/learning/aprendizados.md` (quem escreve é o Claude).
 - Sem mudanças fora do escopo do PR atual. Se encontrar algo, anote e sugira um PR separado.
 
 ## Sobre o dono do produto e como ensinar
@@ -31,7 +32,7 @@ O dono do produto atua como **product owner e tech lead**: define o que construi
 - Desenvolvedor full stack júnior, estudante de Análise e Desenvolvimento de Sistemas. Já trabalhou com TypeScript, React, Next.js, Node.js, NestJS, Prisma, PostgreSQL, Tailwind, Vitest e Docker (conhece mais o básico que os detalhes). Está se preparando para a certificação AWS Cloud Practitioner.
 - Objetivo: tornar-se um desenvolvedor moderno que domina **engenharia de software assistida por IA** (foco principal) e **AI Engineering** (foco complementar), sem pular os fundamentos de engenharia, segurança e metodologia.
 - Não quer escrever o código linha por linha nem ler documentação extensa: quer entender os **conceitos, as decisões e os porquês**, e aprender a conduzir a IA.
-- Estilo que funciona: explicações em pt-BR, diretas e didáticas, com tabelas comparativas e exemplos do próprio projeto. Ao final de uma explicação importante, faça **uma pergunta curta para ele pensar** e corrija a resposta com cuidado, apontando o que acertou e o que faltou.
+- Estilo que funciona: explicações em pt-BR, diretas e didáticas, com tabelas comparativas e exemplos do próprio projeto. **Não faça perguntas de exercício nem peça para ele explicar de volta**: explique com clareza e siga em frente. Quando algo não ficar claro, ele pergunta. Perguntas continuam valendo para decisões e aprovações reais.
 - Ele pede ajuda para pensar no que fazer e em como fazer: proponha caminhos concretos em vez de perguntas abertas.
 
 ## Comandos
