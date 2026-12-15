@@ -1,26 +1,114 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+/*
+ * Design tokens do MovieMood AI (ADR-0008).
+ * Este é o ÚNICO lugar com valores de cor, fonte e raio.
+ * Componentes usam os nomes (bg-primary, text-muted-foreground, font-heading...).
+ */
+
+/* O app só tem tema escuro; a classe .dark fica fixa no <html>. */
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Superfícies */
+  --background: #0a0c11;
+  --foreground: #f2f3f5;
+  --card: #12151c;
+  --card-foreground: #f2f3f5;
+  --popover: #12151c;
+  --popover-foreground: #f2f3f5;
+
+  /* Destaque da marca: âmbar de cinema */
+  --primary: #f5b544;
+  --primary-foreground: #0a0c11;
+
+  /* Superfícies secundárias e texto de apoio */
+  --secondary: #1b1f29;
+  --secondary-foreground: #f2f3f5;
+  --muted: #1b1f29;
+  --muted-foreground: #a3aab8;
+  --accent: #1b1f29;
+  --accent-foreground: #f2f3f5;
+
+  /* Erro */
+  --destructive: #f87171;
+
+  /* Bordas, campos e foco */
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.15);
+  --ring: #f5b544;
+
+  /* Linhas do fundo em grade */
+  --grid-line: rgb(255 255 255 / 0.045);
+
+  /* Raio base: os outros raios são calculados a partir dele */
+  --radius: 0.625rem;
+
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Fontes carregadas com next/font em src/app/layout.tsx */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-bricolage);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Fundo em grade que esmaece a partir do topo (identidade do MovieMood). */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(
+    ellipse 75% 60% at 50% 0%,
+    #000 30%,
+    transparent 100%
+  );
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+  }
 }
