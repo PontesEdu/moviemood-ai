@@ -46,6 +46,9 @@ Gerenciador: **pnpm** (nunca npm ou yarn neste projeto). Node 24.
 | `pnpm format` | Formata o código com o Prettier |
 | `pnpm test` / `pnpm test:watch` | Vitest: uma vez / contínuo |
 | `pnpm build` | Build de produção |
+| `pnpm db:up` / `pnpm db:down` | Sobe / para o Postgres local (Docker). Precisa estar no ar para `pnpm test` e `pnpm dev` |
+| `pnpm db:migrate --name <descricao>` | Cria e aplica uma migração a partir do `prisma/schema.prisma` |
+| `pnpm db:studio` | Interface visual para ver os dados |
 | `pnpm add <pkg>` / `pnpm add -D <pkg>` | Adicionar dependência (justifique toda dependência nova) |
 
 Antes de abrir um PR: `pnpm check` e `pnpm build` precisam passar.
@@ -54,7 +57,7 @@ Antes de abrir um PR: `pnpm check` e `pnpm build` precisam passar.
 
 - **Monolito modular por funcionalidade** (ADR-0002): `src/modules/{movies,library,auth,ai}`, com as camadas `components → actions → services → data`. `src/app/` só monta páginas usando os módulos.
 - **Next.js 16** com React Compiler e Cache Components: nada é cacheado sem `"use cache"` explícito. Leia a documentação em `node_modules/next/dist/docs/` antes de usar uma API do Next.js.
-- **Banco** (ADR-0004): Postgres + Prisma. Toda mudança de schema é uma **migração versionada**. No banco ficam só os IDs de filme da TMDB, nunca cópias dos dados de filme (a TMDB é a fonte da verdade).
+- **Banco** (ADR-0004): Postgres + Prisma 7 (cliente gerado em `src/generated/prisma`, fora do Git; acesso só por `db` de `@/lib/db`). Toda mudança de schema é uma **migração versionada**. No banco ficam só os IDs de filme da TMDB, nunca cópias dos dados de filme (a TMDB é a fonte da verdade).
 - **IA** (ADR-0006): Vercel AI SDK + Anthropic. O modelo de cada funcionalidade é definido **só no registro central de modelos**, nunca com o nome do modelo espalhado pelo código. Não usar o AI Gateway nem outros recursos exclusivos da Vercel (ADR-0003).
 
 ## Segurança (regras obrigatórias)
@@ -69,7 +72,7 @@ Antes de abrir um PR: `pnpm check` e `pnpm build` precisam passar.
 
 - Toda funcionalidade chega com testes **no mesmo PR**.
 - Autorização, limites de uso e cálculos: **escreva o teste antes do código**.
-- Vitest para unidade e integração, com **Postgres real**, nunca mock do Prisma. Playwright só para os fluxos críticos.
+- Vitest para unidade e integração, com **Postgres real**, nunca mock do Prisma. Os testes usam o banco `moviemood_test` (`.env.test`), nunca o de desenvolvimento. Playwright só para os fluxos críticos.
 - **Nenhuma chamada real a LLM nos testes**: use um modelo falso. A qualidade da IA é medida por evals, fora do CI.
 - O teste fica ao lado do arquivo testado: `*.test.ts` roda em Node (regras e servidor), `*.test.tsx` roda em navegador simulado (componentes). Componentes de servidor `async` não são suportados pelo Vitest: cubra-os com E2E.
 - Nomes de teste em português, descrevendo o comportamento: `"não permite que um usuário remova itens da watchlist de outro"`.

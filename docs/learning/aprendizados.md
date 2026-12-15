@@ -68,6 +68,11 @@ Registro curto do que aprendi construindo o MovieMood AI: conceitos, decisões e
 
 ## Ferramentas
 
+- **Docker Compose:** o banco de desenvolvimento é descrito num arquivo (`docker-compose.yml`) e sobe igual em qualquer máquina com `pnpm db:up`. Apagar e recriar é seguro.
+- **Banco de testes separado:** os testes podem apagar dados à vontade, então usam o `moviemood_test`. O primeiro teste de banco confere justamente isso: se um dia apontar para o banco errado, ele reprova.
+- **Prisma 7:** a URL do banco fica no `prisma.config.ts` (não mais no schema), o cliente é gerado para dentro de `src/generated` e conversa com o Postgres por um *driver adapter* (`pg`). O `postinstall` gera o cliente após cada `pnpm install`.
+- **`latest` nem sempre é estável:** no npm, o `latest` do Prisma apontava para uma versão *release candidate*. Conferir `pnpm view <pacote> dist-tags` antes de fixar a versão.
+- **Singleton do cliente do banco:** em desenvolvimento o Next.js recarrega os módulos a cada alteração; guardar o cliente em `globalThis` evita abrir conexões novas a cada recarga.
 - **shadcn/ui não é uma biblioteca comum:** `shadcn add` copia o código do componente para `src/components/ui/`. O componente usa os tokens (`bg-primary`), então já nasce com a cara do projeto.
 - **Regra virando teste:** "cores só por tokens" é verificado por `src/design-tokens.test.ts`. Regra que depende só de lembrar é esquecida; regra no CI não.
 - **Cada ferramenta de qualidade pega um tipo de erro:** Prettier = aparência; ESLint = padrões suspeitos; TypeScript = tipos que não encaixam; Vitest = comportamento errado. `pnpm check` roda as quatro.

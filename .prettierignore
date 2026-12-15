@@ -1,6 +1,7 @@
 # Gerados
 .next/
 next-env.d.ts
+src/generated/
 pnpm-lock.yaml
 
 # Documentação: o Prettier realinharia todas as tabelas a cada edição

@@ -1,0 +1,23 @@
+# Banco local de desenvolvimento e testes (ADR-0004).
+# Em produção e nos previews o banco é o Neon; este container só existe na sua máquina.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: moviemood
+      POSTGRES_PASSWORD: moviemood
+      POSTGRES_DB: moviemood
+    ports:
+      - '5432:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      # Cria também o banco de testes na primeira inicialização.
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U moviemood -d moviemood']
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  db-data:

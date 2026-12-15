@@ -18,6 +18,23 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+
+    # Postgres real para os testes de integração (ADR-0007), igual ao docker-compose.yml.
+    services:
+      db:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: moviemood
+          POSTGRES_PASSWORD: moviemood
+          POSTGRES_DB: moviemood_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U moviemood -d moviemood_test"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 15
+
     steps:
       - uses: actions/checkout@v7
 
@@ -30,9 +47,10 @@ jobs:
           cache: pnpm
 
       # --frozen-lockfile: falha se o lockfile não bater com o package.json.
+      # O postinstall gera o cliente do Prisma.
       - run: pnpm install --frozen-lockfile
 
-      # Formatação, lint, tipos e testes.
+      # Formatação, lint, tipos e testes (o .env.test aponta para o Postgres acima).
       - run: pnpm check
 
       - run: pnpm build

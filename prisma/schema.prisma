@@ -1,0 +1,12 @@
+// Modelo de dados do MovieMood AI (ADR-0004).
+// Toda mudança aqui vira uma migração versionada: pnpm db:migrate --name <descricao>
+// Os models entram junto com as funcionalidades (contas, watchlist, histórico).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}

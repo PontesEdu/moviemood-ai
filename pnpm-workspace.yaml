@@ -1,3 +1,6 @@
 allowBuilds:
+  # O Prisma baixa o motor de migrações sob demanda; os scripts de instalação não são necessários.
+  '@prisma/engines': false
+  prisma: false
   sharp: false
   unrs-resolver: false
