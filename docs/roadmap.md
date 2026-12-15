@@ -8,7 +8,7 @@ Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 
 - **Fase atual:** Fase 3 (Funcionalidades do MVP). A Fase 2 terminou.
 - **Último PR mergeado:** #8, Postgres no Docker e Prisma.
-- **Próximo passo:** confirmar a ordem das funcionalidades e escrever a primeira spec (descoberta básica).
+- **Próximo passo:** revisar e aprovar a [spec 001](specs/001-descoberta-basica.md); depois, implementar em 5 PRs.
 
 ## Fases
 
@@ -37,7 +37,7 @@ Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 
 A ordem será confirmada com o dono do produto. Cada funcionalidade começa por uma spec em `docs/specs/`.
 
-1. Descoberta básica: home, busca e detalhes (RF-01, RF-02, RF-04)
+1. Descoberta básica: home, busca e detalhes (RF-01, RF-02, RF-04): [spec 001](specs/001-descoberta-basica.md), em revisão
 2. Filtros e onde assistir (RF-03, RF-05)
 3. Contas com Google e GitHub (RF-07)
 4. Watchlist e "já assisti" (RF-08, RF-09)
