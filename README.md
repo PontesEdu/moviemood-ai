@@ -28,11 +28,12 @@ O MovieMood AI é um app de descoberta de filmes que entende pedidos em linguage
 
 ## Como rodar
 
-Pré-requisitos: [Node.js](https://nodejs.org) 24.15 ou mais novo, na linha 24 (veja o [`.nvmrc`](.nvmrc)) e [pnpm](https://pnpm.io).
+Pré-requisitos: [Node.js](https://nodejs.org) 24.15 ou mais novo, na linha 24 (veja o [`.nvmrc`](.nvmrc)), [pnpm](https://pnpm.io) e [Docker](https://www.docker.com/products/docker-desktop/).
 
 ```bash
 pnpm install
 cp .env.example .env.local   # preencha os valores
+pnpm db:up                   # Postgres local
 pnpm dev
 ```
 
@@ -47,7 +48,10 @@ Abra [http://localhost:3000](http://localhost:3000). Se faltar alguma variável 
 | `pnpm format` | Formata o código com Prettier |
 | `pnpm lint` | Verifica o código com ESLint |
 | `pnpm typecheck` | Confere os tipos com TypeScript |
-| `pnpm test` | Roda os testes com Vitest |
+| `pnpm test` | Roda os testes com Vitest (com o banco no ar) |
+| `pnpm db:up` / `pnpm db:down` | Sobe / para o Postgres local |
+| `pnpm db:migrate` | Cria e aplica migrações |
+| `pnpm db:studio` | Abre o Prisma Studio |
 
 ## Créditos
 

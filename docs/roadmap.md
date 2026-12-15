@@ -6,9 +6,9 @@ Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 
 ## Situação atual
 
-- **Fase atual:** Fase 2 (Fundação), passo 7.
-- **Último PR mergeado:** #7, design tokens e shadcn/ui.
-- **Próximo passo:** Postgres no Docker e Prisma configurado.
+- **Fase atual:** Fase 3 (Funcionalidades do MVP). A Fase 2 terminou.
+- **Último PR mergeado:** #8, Postgres no Docker e Prisma.
+- **Próximo passo:** confirmar a ordem das funcionalidades e escrever a primeira spec (descoberta básica).
 
 ## Fases
 
@@ -16,8 +16,8 @@ Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 |---|---|---|
 | 0. Descoberta | PRD: visão, requisitos, escopo do MVP | ✅ Concluída ([PRD](product/prd.md)) |
 | 1. Arquitetura | Decisões técnicas registradas em ADRs | ✅ Concluída ([ADRs 0001 a 0008](decisions/README.md)) |
-| 2. Fundação | Projeto, regras, qualidade, CI, segurança, tokens, banco | 🔄 Em andamento |
-| 3. Funcionalidades do MVP | Fatias verticais, cada uma pelo ciclo spec → plano → PR | ⏳ |
+| 2. Fundação | Projeto, regras, qualidade, CI, segurança, tokens, banco | ✅ Concluída |
+| 3. Funcionalidades do MVP | Fatias verticais, cada uma pelo ciclo spec → plano → PR | 🔄 Próxima |
 | 4. Produção | Deploy, monitoramento, custos, limites, evals | ⏳ |
 | Depois do MVP | Itens da v2 do PRD: conversa, sessão em grupo, RAG, agentes | ⏳ |
 
@@ -31,7 +31,7 @@ Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 | 4 | Variáveis de ambiente: `.env.example` e validação com Zod | ✅ PR #4 |
 | 5 | CI no GitHub Actions (lint, tipos, testes, build), proteção da `main`, push protection de segredos | ✅ PR #5 |
 | 6 | Design tokens do MovieMood e shadcn/ui | ✅ PR #7 |
-| 7 | Postgres no Docker e Prisma configurado | ⏳ Próximo |
+| 7 | Postgres no Docker e Prisma configurado | ✅ PR #8 |
 
 ## Fase 3: ordem sugerida das funcionalidades
 
@@ -57,7 +57,7 @@ As ferramentas avançadas do Claude Code entram quando houver necessidade real: 
 
 ## Preparar outro computador
 
-1. Instalar o [Node.js](https://nodejs.org) 24, o pnpm (`npm install -g pnpm`), o Git, o [GitHub CLI](https://cli.github.com) (`gh auth login`) e, a partir do passo 7, o Docker Desktop.
+1. Instalar o [Node.js](https://nodejs.org) 24.15+, o pnpm (`npm install -g pnpm`), o Git, o [GitHub CLI](https://cli.github.com) (`gh auth login`) e o Docker Desktop.
 2. `git clone https://github.com/PontesEdu/moviemood-ai.git` e `pnpm install`.
-3. Copiar o `.env.example` para `.env.local` e preencher os valores (o `.env.local` não vai para o GitHub).
+3. Copiar o `.env.example` para `.env.local` e preencher os valores (o `.env.local` não vai para o GitHub). Subir o banco com `pnpm db:up`.
 4. Abrir o Claude Code na pasta do projeto e pedir para continuar de onde paramos. O `CLAUDE.md` orienta a sessão a ler este roadmap.
