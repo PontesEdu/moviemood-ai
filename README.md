@@ -30,10 +30,11 @@ Pré-requisitos: [Node.js](https://nodejs.org) 24.15 ou mais novo, na linha 24 (
 
 ```bash
 pnpm install
+cp .env.example .env.local   # preencha os valores
 pnpm dev
 ```
 
-Abra [http://localhost:3000](http://localhost:3000).
+Abra [http://localhost:3000](http://localhost:3000). Se faltar alguma variável de ambiente, o app responde erro 500 e o terminal mostra o nome dela.
 
 | Script | O que faz |
 |---|---|
