@@ -42,6 +42,11 @@ next-env.d.ts
 
 # O .env.example (só nomes, sem valores) é versionado de propósito
 !.env.example
+# O .env.test só aponta para o banco de testes local (sem segredos)
+!.env.test
+
+# Cliente do Prisma (gerado por `prisma generate`)
+/src/generated/
 
 # Windows
 Thumbs.db

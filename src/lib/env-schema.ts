@@ -3,6 +3,7 @@ import { z } from 'zod'
 // Cada funcionalidade acrescenta aqui as variáveis que passar a usar.
 const envSchema = z.object({
   TMDB_READ_TOKEN: z.string().trim().min(1),
+  DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
 })
 
 export type Env = z.infer<typeof envSchema>
