@@ -83,7 +83,7 @@ Antes de abrir um PR: `pnpm check` e `pnpm build` precisam passar.
 
 ## Git e PRs
 
-- **GitHub Flow:** uma branch por tarefa, a partir da `main` atualizada (`feat/`, `fix/`, `chore/`, `docs/`, `test/`, `refactor/`). PR com CI verde (o CI entra no passo 5 da Fase 2; até lá, rode `pnpm check` e `pnpm build` localmente), revisão do dono do produto e merge por *squash*.
+- **GitHub Flow:** uma branch por tarefa, a partir da `main` atualizada (`feat/`, `fix/`, `chore/`, `docs/`, `test/`, `refactor/`). PR com CI verde (o GitHub Actions roda `pnpm check` e `pnpm build` em todo PR; rode os dois localmente antes de enviar), revisão do dono do produto e merge por *squash*.
 - **Conventional Commits** (`feat:`, `fix:`, `chore:`, `docs:`, `test:`, `refactor:`), um assunto por commit, mensagens em inglês.
 - **Sem nenhuma atribuição de IA** em commits e PRs: sem `Co-Authored-By` e sem "Generated with Claude Code".
 - Descrição do PR: o que muda, o que ficou fora, como verificar, observações e riscos.

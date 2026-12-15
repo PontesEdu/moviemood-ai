@@ -6,9 +6,9 @@ Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 
 ## Situação atual
 
-- **Fase atual:** Fase 2 (Fundação), passo 5.
-- **Último PR mergeado:** #4, variáveis de ambiente.
-- **Próximo passo:** CI no GitHub Actions, proteção da `main` e push protection.
+- **Fase atual:** Fase 2 (Fundação), passo 5 (finalizando: proteção da `main` e push protection, ativadas após o merge do CI).
+- **Último PR mergeado:** #5, CI no GitHub Actions.
+- **Próximo passo:** design tokens do MovieMood e shadcn/ui.
 
 ## Fases
 
@@ -29,8 +29,8 @@ Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 | 2 | `CLAUDE.md`, roadmap e registro de aprendizados | ✅ PR #2 |
 | 3 | Qualidade: Prettier, Vitest, TypeScript mais rigoroso, script `pnpm check` | ✅ PR #3 |
 | 4 | Variáveis de ambiente: `.env.example` e validação com Zod | ✅ PR #4 |
-| 5 | CI no GitHub Actions (lint, tipos, testes, build), proteção da `main`, push protection de segredos | ⏳ Próximo |
-| 6 | Design tokens do MovieMood e shadcn/ui | ⏳ |
+| 5 | CI no GitHub Actions (lint, tipos, testes, build), proteção da `main`, push protection de segredos | ✅ PR #5 |
+| 6 | Design tokens do MovieMood e shadcn/ui | ⏳ Próximo |
 | 7 | Postgres no Docker e Prisma configurado | ⏳ |
 
 ## Fase 3: ordem sugerida das funcionalidades
