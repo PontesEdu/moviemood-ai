@@ -54,6 +54,9 @@ Registro curto do que aprendi construindo o MovieMood AI: conceitos, decisões e
 - **Teste instável é pior que nenhum teste:** ensina o time a ignorar o CI, e um dia o bug real passa como "aquele teste instável de novo".
 - **Vitest × Testing Library:** o Vitest roda os testes e compara resultados; o Testing Library desenha componentes React numa tela simulada (jsdom) e procura elementos como um usuário faria. Função pura só precisa do Vitest.
 - **TypeScript confere o tipo, o teste confere o resultado.** Somar em vez de dividir numa média continua sendo um número: só o teste pega.
+- **CI é a mesma verificação de sempre, rodando num computador neutro.** Ele instala tudo do zero num Linux limpo, com as versões fixadas, e pega o "na minha máquina funciona". A proteção da `main` transforma o CI de aviso em regra: sem verde, sem merge.
+- **Privilégio mínimo:** o CI recebe só permissão de leitura (`permissions: contents: read`). Se uma dependência maliciosa rodar no CI, ela não consegue alterar o repositório.
+- **`.env.example` não se preenche:** ele é o modelo. Em outra máquina, copia-se para `.env.local` e preenche-se a cópia.
 - **Uma verificação que nunca falha não protege nada.** Ao configurar lint, tipos ou testes, coloque um erro de propósito e confira se ela reprova.
 - **Testes são a especificação legível** para quem não lê o código linha por linha.
 

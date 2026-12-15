@@ -1,5 +1,7 @@
 # MovieMood AI
 
+[![CI](https://github.com/PontesEdu/moviemood-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/PontesEdu/moviemood-ai/actions/workflows/ci.yml)
+
 **Encontre o filme certo para o seu momento e entenda o seu gosto.**
 
 O MovieMood AI é um app de descoberta de filmes que entende pedidos em linguagem natural (*"estou cansado, quero algo leve, com menos de 2 horas"*), recomenda filmes reais da TMDB explicando cada escolha, e analisa o histórico do usuário para gerar um perfil do seu gosto.
