@@ -30,8 +30,8 @@ Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 | 3 | Qualidade: Prettier, Vitest, TypeScript mais rigoroso, script `pnpm check` | ✅ PR #3 |
 | 4 | Variáveis de ambiente: `.env.example` e validação com Zod | ✅ PR #4 |
 | 5 | CI no GitHub Actions (lint, tipos, testes, build), proteção da `main`, push protection de segredos | ✅ PR #5 |
-| 6 | Design tokens do MovieMood e shadcn/ui | ⏳ Próximo |
-| 7 | Postgres no Docker e Prisma configurado | ⏳ |
+| 6 | Design tokens do MovieMood e shadcn/ui | ✅ PR #7 |
+| 7 | Postgres no Docker e Prisma configurado | ⏳ Próximo |
 
 ## Fase 3: ordem sugerida das funcionalidades
 
