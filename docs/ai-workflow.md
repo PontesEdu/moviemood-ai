@@ -58,7 +58,7 @@ Ferramenta de IA também é código: custa contexto, tempo e manutenção. Um co
 
 | Quando | Ferramenta | Problema que vai resolver |
 |---|---|---|
-| Spec 001, PR 2 (primeira tela) | MCP do Playwright + subagent `inspetor-ui` | Ver a tela de verdade, como um usuário: critérios de aceite, celular, teclado e acessibilidade |
+| Spec 001, PR 3 (busca) | MCP do Playwright (já configurado em `.mcp.json`, versão fixada) + subagent `inspetor-ui` | Ver a tela de verdade, como um usuário: critérios de aceite, celular, teclado e acessibilidade. Até aqui, as telas foram conferidas com capturas do Chrome em modo headless |
 | Fim da spec 001 | Skill `/retrospectiva` | Revisar o processo e as ferramentas: o que ajudou, o que sobrou, o que ajustar no `CLAUDE.md` |
 | Spec 002 | Subagent `desafiador` | Questionar o plano antes de codar (riscos, casos esquecidos, solução mais simples), testado como experimento |
 | Spec 003 (login) | `/security-review` em todo PR, e um subagent `seguranca` só se o nativo não bastar | Autenticação, sessão e IDOR |

@@ -7,8 +7,8 @@ Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 ## Situação atual
 
 - **Fase atual:** Fase 3 (Funcionalidades do MVP). A Fase 2 terminou.
-- **Último PR mergeado:** #10, camada da TMDB (spec 001, PR 1 de 5). Em seguida: ajustes da revisão do projeto (#11) e ferramentas de IA (revisor, hooks, `/entregar-pr`, Claude no GitHub).
-- **Próximo passo:** spec 001, PR 2 de 5: layout (cabeçalho e rodapé com atribuição da TMDB) e home.
+- **Último PR mergeado:** #14, layout e home (spec 001, PR 2 de 5). Antes dele: ajustes da revisão do projeto (#11), ferramentas de IA (#12) e `@claude` no GitHub (#13).
+- **Próximo passo:** spec 001, PR 3 de 5: busca (campo no cabeçalho e página `/busca`). Primeiro uso do MCP do Playwright para conferir as telas.
 
 ## Fases
 
