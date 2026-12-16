@@ -1,0 +1,31 @@
+# Responde quando o dono do repositório escreve "@claude" num comentário de PR ou issue
+# (docs: https://code.claude.com/docs/en/github-actions, "Respond to @claude mentions").
+# Uso pensado para perguntas e revisões pontuais: o Claude lê o código e responde
+# no próprio comentário, mas não pode fazer commits (contents: read).
+name: Claude Mentions
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+
+jobs:
+  claude:
+    # Só comentários do dono do repositório que citam @claude.
+    if: contains(github.event.comment.body, '@claude') && github.event.comment.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

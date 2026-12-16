@@ -28,6 +28,7 @@ Cada ferramenta entrou para resolver um problema que já tinha aparecido.
 | Formatação automática | Hook | Todo arquivo editado pelo Claude passa pelo Prettier na hora, sem depender de lembrar de rodar `pnpm format` | [.claude/settings.json](../.claude/settings.json) |
 | `/entregar-pr` | Skill | O mesmo ritual em todo PR: verificar, commitar por assunto, abrir o PR com a descrição padrão e acompanhar o CI | [.claude/skills/entregar-pr/](../.claude/skills/entregar-pr/SKILL.md) |
 | Revisão no GitHub | GitHub Action | Uma revisão independente em todo PR, visível no próprio PR, mesmo fora de uma sessão com o Claude | [.github/workflows/claude-review.yml](../.github/workflows/claude-review.yml) |
+| `@claude` em comentários | GitHub Action | Tirar dúvidas ou pedir uma revisão específica direto no PR, mesmo sem uma sessão aberta. Só o dono do repositório aciona, e o Claude responde mas não faz commits | [.github/workflows/claude-mentions.yml](../.github/workflows/claude-mentions.yml) |
 | `/code-review`, `/security-review`, `/simplify` | Skills nativas do Claude Code | Revisão de bugs, de segurança e de simplicidade, sem precisar criar nada | Já vêm no Claude Code |
 
 ### Como as revisões se somam
