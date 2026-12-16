@@ -35,6 +35,15 @@ O dono do produto atua como **product owner e tech lead**: define o que construi
 - Estilo que funciona: explicações em pt-BR, diretas e didáticas, com tabelas comparativas e exemplos do próprio projeto. **Não faça perguntas de exercício nem peça para ele explicar de volta**: explique com clareza e siga em frente. Quando algo não ficar claro, ele pergunta. Perguntas continuam valendo para decisões e aprovações reais.
 - Ele pede ajuda para pensar no que fazer e em como fazer: proponha caminhos concretos em vez de perguntas abertas.
 
+## Código convencional
+
+O código precisa ser entendido por um dev pleno que nunca viu o projeto, e aprovado por um sênior sem pedir mudanças.
+
+- Prefira o jeito que a documentação oficial mostra (Next.js, Prisma, Vitest, Zod, shadcn). Código "esperto" é defeito.
+- Nada de abstração (fábrica, classe, genérico, camada) sem um segundo uso real. Funções simples e nomes que dizem o que fazem.
+- Não mude o design do código só para facilitar o teste quando a ferramenta de teste já resolve (`vi.stubGlobal`, `vi.setSystemTime`, `vi.mock`).
+- Regra de código se verifica com a ferramenta feita para isso (ESLint, TypeScript), não com código caseiro.
+
 ## Comandos
 
 Gerenciador: **pnpm** (nunca npm ou yarn neste projeto). Node 24.
@@ -81,7 +90,7 @@ Antes de abrir um PR: `pnpm check` e `pnpm build` precisam passar.
 ## UI (ADR-0008)
 
 - Tailwind CSS v4 + shadcn/ui, só tema escuro.
-- **Cores, fontes e raios só por design tokens**, definidos num único lugar: `src/app/globals.css`. Nada de valor solto como `#f5b544` ou `bg-[#...]` em componente (o teste `src/design-tokens.test.ts` reprova). Valor visual repetido vira token.
+- **Cores, fontes e raios só por design tokens**, definidos num único lugar: `src/app/globals.css`. Nada de valor solto como `#f5b544` ou `bg-[#...]` em componente (uma regra do ESLint em `eslint.config.mjs` reprova). Valor visual repetido vira token.
 - Componentes do shadcn/ui: `pnpm dlx shadcn@latest add <nome>`; eles ficam em `src/components/ui/` e são código nosso. Títulos usam `font-heading` (Bricolage Grotesque), textos `font-sans` (Geist).
 - Acessibilidade (RNF-06): HTML semântico, navegação por teclado, foco visível, `alt` em imagens, contraste adequado.
 - Mobile-first (RNF-07). Textos da interface em pt-BR.
