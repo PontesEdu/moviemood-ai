@@ -1,6 +1,6 @@
 # Spec 001: Descoberta básica (home, busca e detalhes)
 
-- **Status:** Rascunho
+- **Status:** Aprovada (em implementação)
 - **Requisitos:** RF-01, RF-02, RF-04, RNF-01, RNF-05, RNF-06, RNF-07, RNF-10, RNF-11
 - **ADRs relacionados:** 0002 (Next.js, módulos), 0003 (sem recursos exclusivos da Vercel), 0007 (testes), 0008 (UI)
 
@@ -136,7 +136,7 @@ Os testes nunca chamam a TMDB real.
 
 ## Entrega em PRs
 
-1. Camada da TMDB, schemas, serviços e testes (sem tela).
+1. Camada da TMDB, schemas, serviços e testes (sem tela). ✅ PR #10
 2. Layout (cabeçalho, rodapé com atribuição) e home.
 3. Busca.
 4. Página de detalhes.
