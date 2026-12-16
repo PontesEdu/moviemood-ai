@@ -13,6 +13,7 @@ O MovieMood AI é um app de descoberta de filmes que entende pedidos em linguage
 - [PRD](docs/product/prd.md): visão, requisitos e escopo do produto.
 - [Decisões de arquitetura (ADRs)](docs/decisions/README.md): cada escolha técnica, com as alternativas consideradas e o motivo.
 - [Organização do código](src/modules/README.md): módulos e camadas.
+- [Como este projeto é construído com IA](docs/ai-workflow.md): o processo, os agentes, as skills e os hooks, e por que cada um existe.
 
 ## Stack
 

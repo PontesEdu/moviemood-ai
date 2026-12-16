@@ -7,6 +7,7 @@ App de descoberta de filmes com IA. Projeto de aprendizado de engenharia de soft
 - Organização do código: [src/modules/README.md](src/modules/README.md).
 - **Onde estamos e o que vem a seguir: [docs/roadmap.md](docs/roadmap.md).**
 - O que o dono do produto já aprendeu: [docs/learning/aprendizados.md](docs/learning/aprendizados.md).
+- Agentes, skills, hooks e regras para criar novos: [docs/ai-workflow.md](docs/ai-workflow.md).
 
 @AGENTS.md
 
@@ -21,7 +22,7 @@ App de descoberta de filmes com IA. Projeto de aprendizado de engenharia de soft
 O dono do produto atua como **product owner e tech lead**: define o que construir, decide e revisa. O Claude implementa. O dono do produto é júnior e está aprendendo, então:
 
 - **Decisões:** antes de escolher biblioteca, padrão ou abordagem relevante, apresente as opções com prós e contras e uma recomendação, e deixe o dono do produto decidir. Decisão difícil de reverter vira ADR (`docs/decisions/`, a partir do `template.md`, atualizando o índice).
-- **Ciclo de cada funcionalidade:** ideia → spec (`docs/specs/NNN-nome.md`, com critérios de aceite) → plano aprovado antes de codar → implementação em PR pequeno com testes → verificação → revisão → consolidação.
+- **Ciclo de cada funcionalidade:** ideia → spec (`docs/specs/NNN-nome.md`, com critérios de aceite) → plano aprovado antes de codar → implementação em PR pequeno com testes → verificação → revisão (subagent `revisor` antes de abrir o PR; `/security-review` quando toca autenticação, dados de usuário ou IA) → consolidação. Para entregar o PR, o dono do produto usa `/entregar-pr`.
 - **A `main` é protegida:** só recebe código por PR com o CI (`check`) verde e merge por *squash*. Push direto na `main` é recusado pelo GitHub, assim como pushes com segredos (push protection).
 - **Explique no nível das 4 perguntas:** o que foi feito e onde, por que assim, como se sabe que funciona, o que pode dar errado. Aponte o código crítico que vale ler (autorização, segredos, chamadas de IA, acesso a dados). Ensine os conceitos novos com exemplos do próprio projeto.
 - **Consolidação:** ao final de cada etapa, registre os conceitos novos em `docs/learning/aprendizados.md` (quem escreve é o Claude).
