@@ -2,12 +2,12 @@
 
 Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 
-**Última atualização:** 2026-12-15
+**Última atualização:** 2026-12-16
 
 ## Situação atual
 
 - **Fase atual:** Fase 3 (Funcionalidades do MVP). A Fase 2 terminou.
-- **Último PR mergeado:** #10, camada da TMDB (spec 001, PR 1 de 5).
+- **Último PR mergeado:** #10, camada da TMDB (spec 001, PR 1 de 5). Em seguida: ajustes da revisão do projeto (#11) e ferramentas de IA (revisor, hooks, `/entregar-pr`, Claude no GitHub).
 - **Próximo passo:** spec 001, PR 2 de 5: layout (cabeçalho e rodapé com atribuição da TMDB) e home.
 
 ## Fases
@@ -45,7 +45,7 @@ A ordem será confirmada com o dono do produto. Cada funcionalidade começa por 
 6. Perfil de cinéfilo (RF-13)
 7. Meus serviços de streaming (RF-06, RF-10)
 
-As ferramentas avançadas do Claude Code entram quando houver necessidade real: **hooks** (lint e testes automáticos), **subagents** (revisão e segurança), **MCP** (ex.: consultar o banco), **skill própria** (automatizar o ciclo de funcionalidade).
+As ferramentas de IA entram quando houver necessidade real. As que estão em uso e as próximas estão em [docs/ai-workflow.md](ai-workflow.md).
 
 ## Pendências e lembretes
 
