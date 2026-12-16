@@ -24,6 +24,9 @@ Registro curto do que aprendi construindo o MovieMood AI: conceitos, decisões e
 - **Formato externo × formato do domínio:** a TMDB fala `poster_path` e `vote_average`; o app fala `posterPath` e `rating`. A conversão acontece num lugar só (`services/to-movie.ts`), e o resto do app não depende do formato da TMDB.
 - **Validar respostas externas:** a TMDB pode mudar um campo; o Zod transforma isso num erro controlado em vez de uma tela quebrada.
 - **Cache com `"use cache"` + `cacheLife`:** `hours` renova a cada 1 hora, `days` a cada 1 dia. Menos chamadas à TMDB e páginas mais rápidas.
+- **Repository × use case no módulo `movies`:** `data/tmdb.ts` busca e valida o dado *no formato da TMDB*; `services/movies.ts` converte para o formato do app e guarda o resultado em cache. A dependência vai sempre de `services` para `data`, nunca ao contrário.
+- **`new Date()` e o cache do Next 16:** ler a hora fora de um `"use cache"` quebra o pré-render (a página seria guardada com a hora do build). A solução da documentação é guardar a data *junto* com o dado que depende dela, dentro do cache. Esse erro foi pego pelo revisor antes de virar bug.
+- **Erro dentro de `"use cache"` perde a classe:** o Next reconstrói o erro do outro lado, então `instanceof MeuErro` não funciona. Para falhas esperadas, retorne um valor (ex.: `null` para filme inexistente); para falhas inesperadas, lance um `Error` comum e deixe o `error.tsx` mostrar a mensagem amigável.
 - **O MovieMood AI precisa de servidor por três motivos:** esconder as chaves, proteger os dados de usuário (o navegador nunca acessa o banco direto) e controlar o uso da IA (limites no navegador são burláveis).
 - **Serverless × conexões de banco:** cada instância da função abre suas próprias conexões; com muitos acessos simultâneos, estoura o limite do Postgres. Solução: pooler ou driver serverless (por isso o Neon).
 - **Serverless também tem limite de tempo por execução.** O streaming ajuda nas rotas de IA, porque a resposta começa a chegar logo.
@@ -53,7 +56,8 @@ Registro curto do que aprendi construindo o MovieMood AI: conceitos, decisões e
 
 ## Testes
 
-- **Injeção de dependência para testar:** o cliente da TMDB recebe o `fetch` e a data atual por parâmetro. Nos testes, passamos uma TMDB falsa e uma data fixa: testes rápidos, sem rede e sempre com o mesmo resultado.
+- **Simular a rede com a ferramenta de teste, não com o design do código:** a primeira versão do acesso à TMDB era uma "fábrica" que recebia o `fetch` por parâmetro só para os testes. O revisor apontou que isso é cerimônia: o Vitest já troca o `fetch` global (`vi.stubGlobal`). O código voltou a ser funções simples, como na documentação, e os testes continuam sem rede.
+- **Função pura recebe a data por parâmetro** (`toMovie(raw, today)`): aí sim faz sentido, porque é a própria regra ("lançamento futuro") que depende da data, e o teste fica trivial.
 - **Teste com dados falsos não prova que o formato real bate.** Por isso, uma checagem manual única contra a TMDB real confirmou os schemas, sem virar teste do CI (que não pode depender de rede).
 - **Troféu de testes:** o peso maior nos testes de integração, que dão a melhor relação entre confiança e custo.
 - **Teste instável é pior que nenhum teste:** ensina o time a ignorar o CI, e um dia o bug real passa como "aquele teste instável de novo".

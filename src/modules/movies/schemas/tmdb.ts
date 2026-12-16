@@ -16,9 +16,6 @@ export const tmdbMovieSchema = z.object({
 })
 
 export const tmdbMovieListSchema = z.object({
-  page: z.number().int(),
-  total_pages: z.number().int(),
-  total_results: z.number().int(),
   results: z.array(tmdbMovieSchema),
 })
 

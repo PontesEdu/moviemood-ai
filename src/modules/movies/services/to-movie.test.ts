@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import type { TmdbMovie } from '../schemas/tmdb'
-import { toMovie } from './to-movie'
+import { toMovie, toMovieDetails } from './to-movie'
 
 const today = new Date('2026-12-15T12:00:00Z')
 
@@ -48,4 +48,46 @@ test('filme sem data de estreia fica sem ano', () => {
 
   expect(movie.releaseDate).toBeNull()
   expect(movie.year).toBeNull()
+})
+
+test('monta os detalhes com duração, gêneros, elenco, trailer e semelhantes', () => {
+  const details = toMovieDetails(
+    {
+      ...tmdbMovie(),
+      tagline: '  Além do medo, o destino aguarda.  ',
+      runtime: 155,
+      genres: [{ id: 878, name: 'Ficção científica' }],
+      credits: {
+        cast: Array.from({ length: 10 }, (_, i) => ({
+          id: i,
+          name: `Ator ${i}`,
+          character: 'Personagem',
+          profile_path: null,
+        })),
+      },
+      videos: {
+        results: [
+          {
+            key: 'yt123',
+            site: 'YouTube',
+            type: 'Trailer',
+            official: true,
+            iso_639_1: 'pt',
+            name: 'Trailer oficial',
+          },
+        ],
+      },
+      similar: { results: Array.from({ length: 15 }, () => tmdbMovie()) },
+    },
+    today,
+  )
+
+  expect(details).toMatchObject({
+    tagline: 'Além do medo, o destino aguarda.',
+    runtime: '2h 35min',
+    genres: ['Ficção científica'],
+    trailer: { youtubeKey: 'yt123' },
+  })
+  expect(details.cast).toHaveLength(8)
+  expect(details.similar).toHaveLength(12)
 })
