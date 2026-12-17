@@ -5,7 +5,7 @@ O MovieMood AI é construído com o Claude Code. O dono do produto decide e revi
 ## O processo
 
 ```
-PRD → ADR → spec → plano aprovado → PR pequeno com testes → revisão → CI → merge → aprendizados
+PRD → ADR → spec → plano aprovado → PR pequeno com testes → revisão → CI → o dono do produto usa o app → merge → aprendizados → retrospectiva (fim da spec)
 ```
 
 | Etapa | Onde fica | O que garante |
@@ -27,9 +27,7 @@ Cada ferramenta entrou para resolver um problema que já tinha aparecido.
 | Bloqueio do `.env.local` | Permissão | O Claude não lê nem edita o arquivo com as chaves reais. Regra que precisa valer sempre não pode depender de o modelo lembrar | [.claude/settings.json](../.claude/settings.json) |
 | Bloqueio do `pnpm` dentro do `node_modules` | Hook | O terminal ficou parado na pasta de documentação do Next, o `pnpm` instalou uma segunda cópia do React lá dentro e o app quebrou. O hook olha a pasta em que o comando vai rodar (não o texto), então ler a documentação continua livre | [.claude/hooks/bloquear-pnpm-em-node-modules.mjs](../.claude/hooks/bloquear-pnpm-em-node-modules.mjs) |
 | Formatação automática | Hook | Todo arquivo editado pelo Claude passa pelo Prettier na hora, sem depender de lembrar de rodar `pnpm format` | [.claude/settings.json](../.claude/settings.json) |
-| `/entregar-pr` | Skill | O mesmo ritual em todo PR: verificar, commitar por assunto, abrir o PR com a descrição padrão e acompanhar o CI | [.claude/skills/entregar-pr/](../.claude/skills/entregar-pr/SKILL.md) |
-| Revisão no GitHub | GitHub Action | Uma revisão independente em todo PR, visível no próprio PR, mesmo fora de uma sessão com o Claude | [.github/workflows/claude-review.yml](../.github/workflows/claude-review.yml) |
-| `@claude` em comentários | GitHub Action | Tirar dúvidas ou pedir uma revisão específica direto no PR, mesmo sem uma sessão aberta. Só o dono do repositório aciona, e o Claude responde mas não faz commits | [.github/workflows/claude-mentions.yml](../.github/workflows/claude-mentions.yml) |
+| `@claude` em comentários | GitHub Action | Tirar dúvidas ou pedir uma revisão direto no PR, mesmo sem uma sessão aberta (ex.: "@claude revise este PR procurando bugs"). Desde a spec 001, é a única revisão no GitHub: a automática saiu. Só o dono do repositório aciona, e o Claude responde mas não faz commits | [.github/workflows/claude-mentions.yml](../.github/workflows/claude-mentions.yml) |
 | `/code-review`, `/security-review`, `/simplify` | Skills nativas do Claude Code | Revisão de bugs, de segurança e de simplicidade, sem precisar criar nada | Já vêm no Claude Code |
 
 ### Como as revisões se somam
@@ -38,7 +36,8 @@ Cada ferramenta entrou para resolver um problema que já tinha aparecido.
 |---|---|---|
 | Antes de abrir o PR | Subagent `revisor` (e o modo testes, que ele mesmo chama) | Simplicidade, legibilidade, padrões de mercado; confiança dos testes |
 | Antes de abrir PRs de autenticação, dados de usuário ou IA | `/security-review` | As 5 regras de segurança do `CLAUDE.md` |
-| PR aberto | Claude no GitHub | Bugs e regras do `CLAUDE.md`, comentados no PR |
+| PR aberto, quando o dono do produto quiser uma segunda opinião | `@claude` no PR | O que for pedido no comentário |
+| Antes de aprovar | Dono do produto, usando o app | Comportamento: foi assim que os dois bugs de comportamento da spec 001 apareceram |
 | Antes do merge | Dono do produto | Decisão final |
 
 ## Regras para não acumular ferramentas
@@ -53,15 +52,14 @@ Ferramenta de IA também é código: custa contexto, tempo e manutenção. Um co
    - **Subagent:** análise que lê muitos arquivos ou precisa de olhar independente. Subagents funcionam melhor para *analisar* do que para *fazer*.
    - **MCP:** acesso a um sistema externo (navegador, banco).
    - **`CLAUDE.md`:** contexto de sempre, curto (menos de 200 linhas).
-4. **Retrospectiva ao fim de cada spec:** o que ajudou fica, o que não foi usado sai.
+4. **Retrospectiva ao fim de cada spec:** o que ajudou fica, o que não foi usado sai. A primeira: [spec 001](retrospectives/spec-001.md) (saíram a revisão automática no GitHub, a skill `/entregar-pr` e o MCP do Playwright).
 
 ## Próximas ferramentas (quando a necessidade chegar)
 
 | Quando | Ferramenta | Problema que vai resolver |
 |---|---|---|
-| Reavaliar na retrospectiva da spec 001 | MCP do Playwright (já configurado em `.mcp.json`, versão fixada) + subagent `inspetor-ui` | Ver a tela de verdade, como um usuário. No PR 4, scripts curtos do Playwright rodados fora do projeto bastaram (status HTTP, clique no trailer, teclado, 360 px, capturas) e acharam o que precisava; decidir se o MCP ainda traz ganho |
-| Fim da spec 001 | Skill `/retrospectiva` | Revisar o processo e as ferramentas: o que ajudou, o que sobrou, o que ajustar no `CLAUDE.md` |
-| Spec 002 | Subagent `desafiador` | Questionar o plano antes de codar (riscos, casos esquecidos, solução mais simples), testado como experimento |
+| Se a retrospectiva da spec 002 repetir o roteiro da primeira | Skill `/retrospectiva` | Transformar o roteiro de [docs/retrospectives/spec-001.md](retrospectives/spec-001.md) num ritual |
+| Se aparecerem problemas de plano que o passo "conferir os critérios na documentação" não pegue | Subagent `desafiador` | Questionar o plano antes de codar (riscos, casos esquecidos, solução mais simples) |
 | Spec 003 (login) | `/security-review` em todo PR, e um subagent `seguranca` só se o nativo não bastar | Autenticação, sessão e IDOR |
 | Spec 004 (watchlist) | MCP do Postgres (só leitura, banco local) | Investigar dados e bugs direto no banco |
 | Spec 005 (IA) | Orquestração com agentes em paralelo + experimento com o Spec Kit | A primeira funcionalidade grande: pesquisa, implementação e revisão separadas |
