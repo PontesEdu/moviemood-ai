@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { discoverParamsSchema } from './discover'
+import { discoverHref, discoverParamsSchema } from './discover'
 
 test('sem filtros na URL, usa a ordem por popularidade e a página 1', () => {
   expect(discoverParamsSchema.parse({})).toEqual({
@@ -54,4 +54,28 @@ test('a página 500, limite da TMDB, é aceita (CA-07)', () => {
 
 test('parâmetro repetido na URL (vira lista) é ignorado', () => {
   expect(discoverParamsSchema.parse({ nota: ['6', '7'] }).nota).toBeUndefined()
+})
+
+test('o link de outra página mantém todos os filtros (CA-07)', () => {
+  const filters = discoverParamsSchema.parse({
+    genero: '878',
+    decada: '1980',
+    duracao: 'ate-120',
+    nota: '7',
+    ordem: 'bem-avaliados',
+  })
+
+  const href = discoverHref(filters, 2)
+
+  expect(href).toBe(
+    '/descobrir?genero=878&decada=1980&duracao=ate-120&nota=7&ordem=bem-avaliados&pagina=2',
+  )
+  const reparsed = discoverParamsSchema.parse(
+    Object.fromEntries(new URL(href, 'http://x').searchParams),
+  )
+  expect(reparsed).toEqual({ ...filters, pagina: 2 })
+})
+
+test('o link não leva filtros vazios nem a ordem e a página padrão', () => {
+  expect(discoverHref({ ordem: 'populares', pagina: 1 }, 1)).toBe('/descobrir')
 })
