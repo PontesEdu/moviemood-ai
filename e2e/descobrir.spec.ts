@@ -147,3 +147,19 @@ test('página além do total avisa e leva para a primeira página', async ({
   await expect(page).toHaveURL(/\/descobrir\?genero=878&decada=1980&nota=7$/)
   await expect(movieCards(page).first()).toBeVisible()
 })
+
+test('um atalho de humor da home abre /descobrir já filtrado (CA-10)', async ({
+  page,
+}) => {
+  await page.goto('/')
+
+  await page
+    .getByRole('navigation', { name: 'Atalhos de humor' })
+    .getByRole('link', { name: 'Quero me emocionar' })
+    .click()
+
+  await expect(page).toHaveURL(/\/descobrir\?genero=18&nota=7$/)
+  await expect(page.getByLabel('Gênero')).toHaveValue('18')
+  await expect(page.getByLabel('Nota mínima')).toHaveValue('7')
+  await expect(movieCards(page).first()).toBeVisible()
+})
