@@ -28,6 +28,19 @@ test('na busca, mostra o erro e mantém a página funcionando', async ({
   ).toBeVisible()
 })
 
+test('em /descobrir, mostra o erro e os filtros continuam na tela', async ({
+  page,
+}) => {
+  await page.goto('/descobrir?genero=28')
+
+  await expect(
+    page.getByRole('alert').filter({ hasText: ERROR_MESSAGE }),
+  ).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Filtrar' })).toBeVisible()
+  // Sem a lista de gêneros, o campo continua, só com "Todos os gêneros".
+  await expect(page.getByLabel('Gênero')).toBeVisible()
+})
+
 test('nos detalhes, mostra o erro em vez de quebrar a página', async ({
   page,
 }) => {

@@ -69,7 +69,7 @@ Qualquer pessoa, sem conta, encontra filmes combinando gênero, década, duraç�
 - **CA-06:** "Mais recentes" não mostra filmes que ainda não estrearam.
 - **CA-07:** "Próxima" e "Anterior" mudam a página sem perder os filtros; não há "Próxima" na última página (nem depois da página 500, limite da TMDB).
 - **CA-08:** Sem resultados, aparece "Nenhum filme com esses filtros." e "Limpar filtros" volta para `/descobrir`.
-- **CA-09:** Os filtros funcionam sem JavaScript.
+- **CA-09:** Os filtros são um formulário GET nativo, sem código de cliente: o link resultante é compartilhável e o "voltar" do navegador funciona. *Ajustado no PR 2:* a versão original pedia "funcionar sem JavaScript", o que não é possível com Cache Components: os resultados chegam por streaming e precisam de JavaScript para aparecer (docs do Next: guia de streaming).
 
 **Atalhos de humor**
 
@@ -99,7 +99,7 @@ Passo adotado na retrospectiva da spec 001: cada critério foi conferido antes d
 | CA-02 | `/discover/movie` da TMDB (docs e chamada real) | `with_genres`, `primary_release_date.gte/lte`, `with_runtime.gte/lte`, `vote_average.gte`, `sort_by`. Ficção científica + anos 80 + até 2h + nota 7+ + 100 votos devolveu 32 filmes |
 | CA-05 | Chamada real | Ordenar por nota sem piso de votos devolveu só filmes com 1 voto e nota 10. Com `vote_count.gte`, o problema some |
 | CA-07 | Chamada real | A TMDB aceita até a página 500 (a 501 dá erro 400), com 20 filmes por página, mesmo informando mais páginas |
-| CA-09 | Docs do Next (`next/form`) | Com `action` em texto, o formulário é um GET nativo: funciona sem JavaScript, como a busca da spec 001 |
+| CA-09 | Docs do Next (`next/form`) | Com `action` em texto, o formulário é um GET nativo. *A conferência não olhou o streaming:* sem JavaScript, os resultados não aparecem (achado pelo E2E no PR 2; critério ajustado) |
 | CA-03, CA-04 | Docs do Next (`searchParams`) | Os parâmetros chegam à página como entrada externa e são validados com Zod, como na busca |
 | CA-11, CA-12 | `/movie/{id}/watch/providers` (docs e chamada real) | Vem junto com os detalhes (`append_to_response=watch/providers`), numa chamada só. Para o Brasil, Duna trouxe `flatrate`, `rent`, `buy` e `link` (página da TMDB) |
 | CA-13 | Docs da TMDB | "In order to use this data you must attribute the source of the data as JustWatch", sob pena de perder o acesso à API |
@@ -110,11 +110,11 @@ Passo adotado na retrospectiva da spec 001: cada critério foi conferido antes d
 
 | # | Decisão | Opções | Recomendação |
 |---|---|---|---|
-| D1 | **Como aplicar os filtros** | (a) botão "Filtrar"; (b) aplicar ao mudar cada campo | **(a).** Funciona sem JavaScript (CA-09) sem código de cliente, e faz uma chamada à TMDB por decisão, não uma por campo alterado |
+| D1 | **Como aplicar os filtros** | (a) botão "Filtrar"; (b) aplicar ao mudar cada campo | **(a).** Sem código de cliente (CA-09), e faz uma chamada à TMDB por decisão, não uma por campo alterado |
 | D2 | **Gênero** | (a) um por vez; (b) vários | **(a).** Um `<select>` simples e acessível; vários gêneros quase sempre devolvem poucos filmes |
 | D3 | **Ano ou década** | (a) década; (b) ano exato; (c) os dois | **(a).** O PRD aceita "ano ou década"; a década é um campo só e cobre o uso comum ("um filme dos anos 90") |
 | D4 | **Piso de votos** | (a) sempre 50 votos em `/descobrir`; (b) só ao ordenar por nota | **(a).** Uma regra só, que também esconde os obscuros na ordem por popularidade |
-| D5 | **Paginação** | (a) "Anterior" e "Próxima" na URL; (b) "Carregar mais" | **(a).** A página fica na URL (compartilhável), funciona sem JavaScript e é renderizada no servidor |
+| D5 | **Paginação** | (a) "Anterior" e "Próxima" na URL; (b) "Carregar mais" | **(a).** A página fica na URL (compartilhável) e é renderizada no servidor |
 | D6 | **Link do "onde assistir"** | (a) página da TMDB; (b) site de cada serviço | **(a).** É o que a API oferece e o que a TMDB pede ("link to the provided TMDB URL") |
 | D7 | **Filme sem opções no Brasil** | (a) mostrar a mensagem; (b) esconder a seção | **(a).** "Não está em streaming" também é informação útil para quem quer assistir |
 | D8 | **Cache** | — | Filtros: 1 hora, como as listas da spec 001. Gêneros: 1 dia. "Onde assistir" vem com os detalhes (1 dia) |
@@ -157,7 +157,7 @@ Fluxo igual ao da spec 001: página (servidor) → serviço com `"use cache"` �
 | `data/tmdb.ts` | Integração com `fetch` simulado | Discover e gêneros enviam os parâmetros certos; resposta fora do formato vira erro |
 | Agrupar o "onde assistir" | Unidade | Grupos vazios somem; sem dados para o Brasil vira "sem opções" |
 | Componentes | Testing Library | Filtros preenchidos a partir da URL; seção "Onde assistir" com logos, `alt`, link em nova aba e "Dados de JustWatch" |
-| Fluxos | Playwright (contra a TMDB real) | Filtrar → URL → recarregar mantém (CA-02, CA-03); paginação, inclusive sem "Próxima" em `?pagina=500` (CA-07); sem resultados, inclusive com um gênero que não existe (CA-08); sem JavaScript (CA-09); atalho de humor (CA-10); "Onde assistir" de um filme estável (CA-11 a CA-13); 360 px (CA-16) |
+| Fluxos | Playwright (contra a TMDB real) | Filtrar → URL → recarregar mantém (CA-02, CA-03); paginação, inclusive sem "Próxima" em `?pagina=500` (CA-07); sem resultados, inclusive com um gênero que não existe (CA-08); atalho de humor (CA-10); "Onde assistir" de um filme estável (CA-11 a CA-13); 360 px (CA-16) |
 
 ## Riscos
 
@@ -171,6 +171,6 @@ Fluxo igual ao da spec 001: página (servidor) → serviço com `"use cache"` �
 ## Entrega em PRs
 
 1. Dados: discover, gêneros e watch/providers na camada da TMDB, com testes. ✅ PR #21
-2. Página `/descobrir` com filtros, paginação, link no cabeçalho e E2E.
+2. Página `/descobrir` com filtros, paginação, link no cabeçalho e E2E. ✅ PR #22
 3. Atalhos de humor na home, com E2E.
 4. "Onde assistir" nos detalhes e busca sem obscuros, com E2E.

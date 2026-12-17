@@ -91,7 +91,7 @@ for (const id of ['abc', '999999999']) {
   })
 }
 
-for (const path of ['/', '/filme/438631']) {
+for (const path of ['/', '/filme/438631', '/descobrir']) {
   test(`${path} cabe em 360 px, sem rolagem horizontal (CA-13)`, async ({
     page,
   }) => {
@@ -103,5 +103,12 @@ for (const path of ['/', '/filme/438631']) {
       () => document.documentElement.scrollWidth > window.innerWidth,
     )
     expect(overflows).toBe(false)
+
+    // A busca ocupa a linha toda no celular: o texto "Buscar filmes" cabe
+    // (spec 002, CA-16; antes aparecia "Buscar filn").
+    const searchBox = await page
+      .getByRole('searchbox', { name: 'Buscar filmes' })
+      .boundingBox()
+    expect(searchBox?.width).toBeGreaterThan(300)
   })
 }

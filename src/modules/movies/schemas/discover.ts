@@ -46,3 +46,17 @@ export const discoverParamsSchema = z.object({
 })
 
 export type DiscoverFilters = z.infer<typeof discoverParamsSchema>
+
+/** Link de /descobrir com os mesmos filtros e outra página (CA-07). */
+export function discoverHref(filters: DiscoverFilters, page: number): string {
+  const params = new URLSearchParams()
+  if (filters.genero) params.set('genero', String(filters.genero))
+  if (filters.decada) params.set('decada', filters.decada)
+  if (filters.duracao) params.set('duracao', filters.duracao)
+  if (filters.nota) params.set('nota', String(filters.nota))
+  if (filters.ordem !== 'populares') params.set('ordem', filters.ordem)
+  if (page > 1) params.set('pagina', String(page))
+
+  const query = params.toString()
+  return query ? `/descobrir?${query}` : '/descobrir'
+}
