@@ -2,12 +2,11 @@ import Link from 'next/link'
 import { Suspense } from 'react'
 import { buttonVariants } from '@/components/ui/button'
 import { searchParamsSchema } from '../schemas/search'
+import type { SearchParams } from '../schemas/search-params'
 import { normalizeSearchQuery } from '../services/format'
 import { searchMovies } from '../services/movies'
 import { MovieGrid, MovieGridSkeleton } from './movie-grid'
 import { MoviesErrorBoundary } from './movies-error-boundary'
-
-type SearchParams = Promise<Record<string, string | string[] | undefined>>
 
 /** Resultados da página /busca, com os estados de carregando e de erro. */
 export function SearchResultsSection({

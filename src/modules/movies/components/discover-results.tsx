@@ -7,11 +7,10 @@ import {
   discoverHref,
   discoverParamsSchema,
 } from '../schemas/discover'
+import type { SearchParams } from '../schemas/search-params'
 import { discoverMovies } from '../services/movies'
 import { MovieGrid, MovieGridSkeleton } from './movie-grid'
 import { MoviesErrorBoundary } from './movies-error-boundary'
-
-type SearchParams = Promise<Record<string, string | string[] | undefined>>
 
 const MOVIES_PER_PAGE = 20
 

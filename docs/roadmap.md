@@ -7,8 +7,8 @@ Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 ## Situação atual
 
 - **Fase atual:** Fase 3 (Funcionalidades do MVP). A Fase 2 terminou.
-- **Último PR mergeado:** #26, limpeza 1 ("hoje" em Brasília, tela de erro dos detalhes, link da TMDB validado).
-- **Próximo passo:** PR de limpeza 2 (`refactor:` do tipo `SearchParams` repetido). Depois, a spec 003 (contas com Google e GitHub).
+- **Último PR mergeado:** #27, limpeza 2 (tipo `SearchParams` num lugar só). As pendências da retrospectiva da spec 002 estão resolvidas.
+- **Próximo passo:** spec 003, contas com Google e GitHub (RF-07): escrever a spec, com os critérios conferidos rodando. Primeira spec com dados de usuário: entra o `/security-review`.
 
 ## Fases
 
