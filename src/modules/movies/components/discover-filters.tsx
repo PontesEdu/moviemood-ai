@@ -13,9 +13,8 @@ import {
   SORT_ORDERS,
 } from '../schemas/discover'
 import type { Genre } from '../schemas/movie'
+import type { SearchParams } from '../schemas/search-params'
 import { getGenres } from '../services/movies'
-
-type SearchParams = Promise<Record<string, string | string[] | undefined>>
 
 const DECADE_LABELS: Record<(typeof DECADES)[number], string> = {
   '2020': 'Anos 2020',
