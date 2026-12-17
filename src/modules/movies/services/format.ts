@@ -40,3 +40,16 @@ export function formatReleaseDate(releaseDate: string): string {
   const [year, month, day] = releaseDate.split('-')
   return `${day}/${month}/${year}`
 }
+
+const BRAZIL_DATE = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/Sao_Paulo',
+})
+
+/**
+ * Data no horário de Brasília, como AAAA-MM-DD (o formato da TMDB).
+ * `toISOString()` usaria UTC: entre 21h e meia-noite já seria o dia seguinte.
+ * O locale en-CA é o que formata a data nessa ordem.
+ */
+export function toBrazilIsoDate(date: Date): string {
+  return BRAZIL_DATE.format(date)
+}

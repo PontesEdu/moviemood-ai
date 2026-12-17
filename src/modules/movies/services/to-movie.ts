@@ -9,7 +9,7 @@ import type {
   TmdbMovieDetails,
   TmdbWatchProvider,
 } from '../schemas/tmdb'
-import { formatRuntime } from './format'
+import { formatRuntime, toBrazilIsoDate } from './format'
 import { pickTrailer } from './pick-trailer'
 
 const MAX_CAST = 8
@@ -23,7 +23,8 @@ export function toMovie(raw: TmdbMovie, today: Date): Movie {
   const releaseDate = /^\d{4}-\d{2}-\d{2}$/.test(raw.release_date)
     ? raw.release_date
     : null
-  const isUpcoming = releaseDate !== null && releaseDate > toIsoDate(today)
+  const isUpcoming =
+    releaseDate !== null && releaseDate > toBrazilIsoDate(today)
   const hasVotes = raw.vote_count > 0
 
   return {
@@ -81,7 +82,7 @@ function toWatchProviders(brazil: TmdbBrazilProviders): WatchProviders | null {
   if (!brazil) return null
 
   const providers: WatchProviders = {
-    link: brazil.link,
+    link: brazil.link ?? null,
     subscription: toProviderList(brazil.flatrate),
     free: toProviderList([...(brazil.free ?? []), ...(brazil.ads ?? [])]),
     rent: toProviderList(brazil.rent),
@@ -109,8 +110,4 @@ function toProviderList(raw: TmdbWatchProvider[] = []): WatchProvider[] {
       name: provider.provider_name,
       logoPath: provider.logo_path,
     }))
-}
-
-function toIsoDate(date: Date): string {
-  return date.toISOString().slice(0, 10)
 }

@@ -10,7 +10,10 @@ type Params = Promise<{ id: string }>
 /** Detalhes do filme da página /filme/[id], com os estados de carregando, erro e não encontrado. */
 export function MovieDetailsSection({ params }: { params: Params }) {
   return (
-    <MoviesErrorBoundary>
+    <MoviesErrorBoundary
+      pageTitle="Detalhes do filme"
+      message="Não foi possível carregar este filme agora."
+    >
       <Suspense fallback={<MovieDetailsSkeleton />}>
         <MovieDetailsContent params={params} />
       </Suspense>

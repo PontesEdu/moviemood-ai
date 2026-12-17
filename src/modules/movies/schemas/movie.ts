@@ -40,8 +40,8 @@ export type WatchProvider = {
 
 /** Onde assistir no Brasil (spec 002), em grupos na ordem de destaque da TMDB. */
 export type WatchProviders = {
-  /** Página do filme na TMDB, com todas as opções (D6). */
-  link: string
+  /** Página do filme na TMDB, com todas as opções (D6); null se o link faltar ou for inválido. */
+  link: string | null
   subscription: WatchProvider[]
   /** Gratuitos e com anúncios. */
   free: WatchProvider[]

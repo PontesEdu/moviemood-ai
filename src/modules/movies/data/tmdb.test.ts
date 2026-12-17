@@ -117,6 +117,30 @@ describe('acesso à TMDB', () => {
     })
   })
 
+  test.each(['javascript:alert(1)', 'http://www.themoviedb.org/movie/438631'])(
+    'link do "onde assistir" que não é https (%s) some, sem derrubar os detalhes',
+    async (link) => {
+      const netflix = {
+        provider_id: 8,
+        provider_name: 'Netflix',
+        logo_path: null,
+        display_priority: 1,
+      }
+      mockTmdbResponse(200, {
+        ...details,
+        'watch/providers': {
+          results: { BR: { link, flatrate: [netflix] } },
+        },
+      })
+
+      const result = await fetchMovieDetails(438631)
+
+      const brazil = result?.['watch/providers'].results.BR
+      expect(brazil?.link).toBeUndefined()
+      expect(brazil?.flatrate).toEqual([netflix])
+    },
+  )
+
   test('serviço sem ordem de destaque vai para o fim, sem derrubar os detalhes', async () => {
     mockTmdbResponse(200, {
       ...details,

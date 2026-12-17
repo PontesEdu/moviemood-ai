@@ -44,6 +44,14 @@ test('"Ver todas as opções" abre a página do filme na TMDB em nova aba (CA-12
   expect(link.getAttribute('rel')).toBe('noopener noreferrer')
 })
 
+test('sem link válido, mostra os serviços e o crédito, sem o link', () => {
+  render(<WhereToWatch providers={{ ...providers, link: null }} />)
+
+  expect(screen.getByText('HBO Max')).toBeDefined()
+  expect(screen.queryByRole('link')).toBeNull()
+  expect(screen.getByText('Dados de JustWatch')).toBeDefined()
+})
+
 test('mostra o crédito à JustWatch, exigido pela TMDB (CA-13)', () => {
   render(<WhereToWatch providers={providers} />)
 
