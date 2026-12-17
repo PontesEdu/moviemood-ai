@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "playwright": {
-      "command": "cmd",
-      "args": ["/c", "pnpm", "dlx", "@playwright/mcp@0.0.87"]
-    }
-  }
-}
