@@ -112,3 +112,19 @@ for (const path of ['/', '/filme/438631', '/descobrir']) {
     expect(searchBox?.width).toBeGreaterThan(300)
   })
 }
+
+test('a busca não mostra filmes obscuros, sem nenhum voto (spec 002, CA-15)', async ({
+  page,
+}) => {
+  // Na TMDB, "duna" traz vários filmes com 0 votos (conferido em 2026-12; a
+  // sabotagem do filtro fez este teste falhar). Se um dia não trouxer mais,
+  // o teste passa mesmo sem o filtro: o teste de unidade de isObscure cobre a regra.
+  await page.goto('/busca?q=duna')
+
+  const cards = page.getByRole('main').getByRole('listitem')
+  await expect(cards.first()).toBeVisible()
+  // Todo cartão tem nota ou data de estreia: nenhum filme sem votos já lançado.
+  for (const text of await cards.allInnerTexts()) {
+    expect(text).toMatch(/Nota|Estreia/)
+  }
+})

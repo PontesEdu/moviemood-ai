@@ -12,7 +12,7 @@ import type { DiscoverFilters } from '../schemas/discover'
 import { MAX_PAGE } from '../schemas/discover'
 import type { DiscoverPage, Genre, Movie, MovieDetails } from '../schemas/movie'
 import { toTmdbDiscoverParams } from './discover-params'
-import { toMovie, toMovieDetails } from './to-movie'
+import { isObscure, toMovie, toMovieDetails } from './to-movie'
 
 // Casos de uso da descoberta de filmes, chamados pelas páginas.
 // Cada um guarda em cache o resultado já convertido, junto com a data usada
@@ -40,7 +40,9 @@ export async function searchMovies(query: string): Promise<Movie[]> {
   cacheLife('hours')
   const today = new Date()
   const { results } = await fetchMoviesByTitle(query)
-  return results.map((movie) => toMovie(movie, today))
+  return results
+    .map((movie) => toMovie(movie, today))
+    .filter((movie) => !isObscure(movie))
 }
 
 /** Filmes de /descobrir (spec 002). Cada combinação de filtros tem o seu cache (D8). */
