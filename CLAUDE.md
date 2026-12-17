@@ -55,6 +55,7 @@ Gerenciador: **pnpm** (nunca npm ou yarn neste projeto). Node 24.
 | `pnpm check` | **Todas as verificações:** formatação, lint, tipos e testes |
 | `pnpm format` | Formata o código com o Prettier |
 | `pnpm test` / `pnpm test:watch` | Vitest: uma vez / contínuo |
+| `pnpm test:e2e` | Build + testes E2E (Playwright, pasta `e2e/`) contra a TMDB real. Fora do `pnpm check`; roda no CI |
 | `pnpm build` | Build de produção |
 | `pnpm db:up` / `pnpm db:down` | Sobe / para o Postgres local (Docker). Precisa estar no ar para `pnpm test` e `pnpm dev` |
 | `pnpm db:migrate --name <descricao>` | Cria e aplica uma migração a partir do `prisma/schema.prisma` |

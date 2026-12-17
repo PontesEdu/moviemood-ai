@@ -7,8 +7,8 @@ Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 ## Situação atual
 
 - **Fase atual:** Fase 3 (Funcionalidades do MVP). A Fase 2 terminou.
-- **Último PR mergeado:** #16, página de detalhes (spec 001, PR 4 de 5).
-- **Próximo passo:** spec 001, PR 5 de 5: testes E2E com Playwright (home → detalhes; busca → detalhes), com a TMDB simulada. Depois, a retrospectiva das ferramentas de IA ao fim da spec 001.
+- **Último PR mergeado:** #18, testes E2E (spec 001, PR 5 de 5). **A spec 001 está concluída.**
+- **Próximo passo:** retrospectiva da spec 001 (processo e ferramentas de IA: o que ajudou, o que sobrou). Depois, a spec 002 (filtros e onde assistir).
 
 ## Fases
 
@@ -37,7 +37,7 @@ Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 
 A ordem será confirmada com o dono do produto. Cada funcionalidade começa por uma spec em `docs/specs/`.
 
-1. Descoberta básica: home, busca e detalhes (RF-01, RF-02, RF-04): [spec 001](specs/001-descoberta-basica.md), em implementação
+1. Descoberta básica: home, busca e detalhes (RF-01, RF-02, RF-04): [spec 001](specs/001-descoberta-basica.md) ✅
 2. Filtros e onde assistir (RF-03, RF-05)
 3. Contas com Google e GitHub (RF-07)
 4. Watchlist e "já assisti" (RF-08, RF-09)
@@ -52,8 +52,7 @@ As ferramentas de IA entram quando houver necessidade real. As que estão em uso
 - **Créditos da API da Anthropic** (cerca de US$ 5, com limite de gasto mensal e chaves separadas por ambiente): necessários só antes da funcionalidade "Descreva seu momento".
 - **Contas e chaves externas** a criar quando chegar a hora: token da TMDB, projeto no Neon, credenciais OAuth do Google e do GitHub, projeto na Vercel.
 - **Experimento com o GitHub Spec Kit** numa funcionalidade grande, para comparar com o nosso processo.
-- **Acessibilidade da busca:** conferir com um leitor de tela (NVDA) se o resultado de cada busca é anunciado; o aviso (`role="status"`) é recriado a cada busca e alguns leitores podem não anunciá-lo. Avaliar no PR 5 (E2E).
-- **Para o PR 5 (E2E), levantado pelo revisor no modo testes:** a spec promete verificar automaticamente que o token não está nos arquivos do build (CA-10), e isso ainda não existe; os fluxos com componentes de servidor (home, busca, detalhes, "não encontrado", TMDB fora do ar) só foram conferidos à mão. **Decidido pelo dono do produto:** o E2E usa a TMDB real com o token que o CI já tem (sem variável nova para simular a TMDB); os testes devem comparar o que aparece na tela (ex.: o título do cartão clicado é o título da página de detalhes), não filmes específicos, porque a lista muda.
+- **Acessibilidade da busca:** conferir com um leitor de tela (NVDA) se o resultado de cada busca é anunciado; o aviso (`role="status"`) é recriado a cada busca e alguns leitores podem não anunciá-lo. Teste automático não substitui um leitor de tela real: conferir à mão com o NVDA.
 - **Estado de erro da página de detalhes:** quando a TMDB falha, a página fica sem título (`h1`) e a mensagem fala "os filmes" no plural. Ajustar num PR pequeno (mexe no error boundary usado também na home e na busca).
 - **Campo de busca no celular:** em 360 px o texto de exemplo aparece cortado ("Buscar filn"). Ajuste visual num PR pequeno.
 - **Aviso de peer dependency do ESLint 10** com plugins do `eslint-config-next`: acompanhar as atualizações.
