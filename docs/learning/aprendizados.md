@@ -36,6 +36,11 @@ Registro curto do que aprendi construindo o MovieMood AI: conceitos, decisões e
 - **Error boundary por seção (`catchError`):** se a TMDB falhar numa seção, só ela mostra "Tentar de novo"; o resto da página continua. Junto com o `<Suspense>`, cada seção tem os próprios estados de carregando e de erro.
 - **Imagens sem o otimizador da Vercel:** um *loader* do `next/image` escolhe um dos tamanhos que a TMDB já serve (w342, w780…) para a largura da tela.
 
+- **Busca com o termo na URL:** a URL é a fonte da verdade (`/busca?q=duna`), então o link pode ser compartilhado e recarregado (CA-04). O formulário usa o `<Form>` do Next: o Enter funciona até sem JavaScript, e com JavaScript a navegação não recarrega a página.
+- **Debounce:** esperar 300 ms depois da última tecla antes de buscar. Sem isso, "duna" fariam 4 buscas (d, du, dun, duna). Testado com relógio falso do Vitest (`vi.useFakeTimers`), sem esperar de verdade.
+- **`push` × `replace`:** da home, a busca *adiciona* uma entrada no histórico (o "voltar" retorna à home); na própria página de busca, cada termo *substitui* a URL, para o "voltar" não passar letra por letra.
+- **Parâmetro de URL é entrada externa:** qualquer um pode digitar `?q=a&q=b`. O Zod valida antes de usar, e um valor estranho vira "sem termo" em vez de erro.
+
 ## Banco de dados
 
 - **`@@unique([userId, tmdbId])`** impede o mesmo filme duas vezes para o mesmo usuário. **`onDelete: Cascade`** apaga os registros do usuário quando ele é apagado. São coisas diferentes.

@@ -138,6 +138,6 @@ Os testes nunca chamam a TMDB real.
 
 1. Camada da TMDB, schemas, serviços e testes (sem tela). ✅ PR #10
 2. Layout (cabeçalho, rodapé com atribuição) e home. ✅ PR #14
-3. Busca.
+3. Busca. ✅ PR #15
 4. Página de detalhes.
 5. Playwright com os dois fluxos E2E.
