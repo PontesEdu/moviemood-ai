@@ -7,8 +7,8 @@ Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 ## Situação atual
 
 - **Fase atual:** Fase 3 (Funcionalidades do MVP). A Fase 2 terminou.
-- **Último PR mergeado:** #14, layout e home (spec 001, PR 2 de 5). Antes dele: ajustes da revisão do projeto (#11), ferramentas de IA (#12) e `@claude` no GitHub (#13).
-- **Próximo passo:** spec 001, PR 3 de 5: busca (campo no cabeçalho e página `/busca`). Primeiro uso do MCP do Playwright para conferir as telas.
+- **Último PR mergeado:** #15, busca (spec 001, PR 3 de 5).
+- **Próximo passo:** spec 001, PR 4 de 5: página de detalhes (`/filme/[id]`), com trailer carregado só no clique. Primeiro uso do MCP do Playwright para conferir as telas.
 
 ## Fases
 
@@ -52,6 +52,7 @@ As ferramentas de IA entram quando houver necessidade real. As que estão em uso
 - **Créditos da API da Anthropic** (cerca de US$ 5, com limite de gasto mensal e chaves separadas por ambiente): necessários só antes da funcionalidade "Descreva seu momento".
 - **Contas e chaves externas** a criar quando chegar a hora: token da TMDB, projeto no Neon, credenciais OAuth do Google e do GitHub, projeto na Vercel.
 - **Experimento com o GitHub Spec Kit** numa funcionalidade grande, para comparar com o nosso processo.
+- **Acessibilidade da busca:** conferir com um leitor de tela (NVDA) se o resultado de cada busca é anunciado; o aviso (`role="status"`) é recriado a cada busca e alguns leitores podem não anunciá-lo. Avaliar no PR 5 (E2E).
 - **Aviso de peer dependency do ESLint 10** com plugins do `eslint-config-next`: acompanhar as atualizações.
 - **Pasta local:** o dono do produto vai renomear a pasta para `moviemood-ai` mais tarde. O projeto continua no OneDrive por decisão dele.
 

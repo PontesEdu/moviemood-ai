@@ -91,7 +91,7 @@ São decisões da funcionalidade, sem ADR próprio. Aprovar a spec aprova estas 
 | D1 | **Como buscar dados da TMDB** | (a) `fetch` direto na página; (b) camada `data/tmdb.ts` no módulo `movies`, com respostas validadas por Zod | **(b).** Um único lugar com o token, o idioma e o tratamento de erro; a validação transforma "a TMDB mudou o formato" num erro controlado (CA-11) |
 | D2 | **Cache das respostas** | (a) sem cache; (b) `"use cache"` com tempo de vida por tipo de dado | **(b):** listas em alta e mais bem avaliados por **1 hora**, detalhes de filme por **1 dia**, busca por **1 hora**. Menos chamadas à TMDB (limites de uso) e páginas mais rápidas (RNF-05) |
 | D3 | **Imagens da TMDB** | (a) otimizador de imagens da Vercel; (b) `next/image` com um *loader* que escolhe o tamanho pronto da TMDB (w185, w342, w500, w780, w1280) | **(b).** A TMDB já serve vários tamanhos; o otimizador da Vercel tem cota no plano gratuito e seria um recurso exclusivo dela (ADR-0003) |
-| D4 | **Busca enquanto digita** | (a) só com Enter; (b) termo na URL, com espera de 300 ms, renderizada no servidor | **(b).** Atende o RF-02 e o CA-04 (URL compartilhável), e o token fica no servidor |
+| D4 | **Busca enquanto digita** | (a) só com Enter; (b) termo na URL, com espera de 300 ms, renderizada no servidor | **(b).** Atende o RF-02 e o CA-04 (URL compartilhável), e o token fica no servidor. Na página de busca, apagar o termo (inclusive pelo X ou Esc) tira os resultados e mostra a dica; sem resultados, há um link "Voltar para o início" |
 | D5 | **Idioma e região** | — | `language=pt-BR` e `region=BR` em todas as chamadas |
 | D6 | **Trailer** | (a) iframe do YouTube direto; (b) imagem do vídeo com botão, iframe só ao clicar, usando `youtube-nocookie.com` | **(b).** Página mais leve e sem cookies de rastreamento antes do clique (RNF-08) |
 
@@ -138,6 +138,6 @@ Os testes nunca chamam a TMDB real.
 
 1. Camada da TMDB, schemas, serviços e testes (sem tela). ✅ PR #10
 2. Layout (cabeçalho, rodapé com atribuição) e home. ✅ PR #14
-3. Busca.
+3. Busca. ✅ PR #15
 4. Página de detalhes.
 5. Playwright com os dois fluxos E2E.
