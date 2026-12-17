@@ -1,6 +1,6 @@
 # Spec 001: Descoberta básica (home, busca e detalhes)
 
-- **Status:** Aprovada (em implementação)
+- **Status:** Implementada
 - **Requisitos:** RF-01, RF-02, RF-04, RNF-01, RNF-05, RNF-06, RNF-07, RNF-10, RNF-11
 - **ADRs relacionados:** 0002 (Next.js, módulos), 0003 (sem recursos exclusivos da Vercel), 0007 (testes), 0008 (UI)
 

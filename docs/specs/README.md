@@ -14,7 +14,8 @@ Uma spec descreve **uma funcionalidade** antes de ela ser construída: o que o u
 
 | Spec | Funcionalidade | Requisitos | Status |
 |---|---|---|---|
-| [001](001-descoberta-basica.md) | Descoberta básica: home, busca e detalhes | RF-01, RF-02, RF-04 | Aprovada (em implementação) |
+| [001](001-descoberta-basica.md) | Descoberta básica: home, busca e detalhes | RF-01, RF-02, RF-04 | Implementada |
+| [002](002-filtros-e-onde-assistir.md) | Filtros e onde assistir | RF-01 (atalhos de humor), RF-03, RF-05 | Rascunho |
 
 ## Modelo
 
