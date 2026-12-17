@@ -7,8 +7,8 @@ Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 ## Situação atual
 
 - **Fase atual:** Fase 3 (Funcionalidades do MVP). A Fase 2 terminou.
-- **Último PR mergeado:** #25, retrospectiva da spec 002. **A spec 002 está concluída** (PR 4 de 4: #24).
-- **Próximo passo:** PR de limpeza das pendências pequenas ("hoje" em UTC, tela de erro dos detalhes, link da TMDB, tipo `SearchParams` repetido), decidido na [retrospectiva da spec 002](retrospectives/spec-002.md). Depois, a spec 003 (contas com Google e GitHub).
+- **Último PR mergeado:** #26, limpeza 1 ("hoje" em Brasília, tela de erro dos detalhes, link da TMDB validado).
+- **Próximo passo:** PR de limpeza 2 (`refactor:` do tipo `SearchParams` repetido). Depois, a spec 003 (contas com Google e GitHub).
 
 ## Fases
 
@@ -53,8 +53,6 @@ As ferramentas de IA entram quando houver necessidade real. As que estão em uso
 - **Contas e chaves externas** a criar quando chegar a hora: token da TMDB, projeto no Neon, credenciais OAuth do Google e do GitHub, projeto na Vercel.
 - **Experimento com o GitHub Spec Kit** numa funcionalidade grande, para comparar com o nosso processo.
 - **Acessibilidade da busca:** conferir com um leitor de tela (NVDA) se o resultado de cada busca é anunciado; o aviso (`role="status"`) é recriado a cada busca e alguns leitores podem não anunciá-lo. Teste automático não substitui um leitor de tela real: conferir à mão com o NVDA.
-- **"Hoje" calculado em UTC:** entre 21h e meia-noite de Brasília, o app já considera o dia seguinte (afeta "lançamento futuro" e "mais recentes" por no máximo um dia). Corrigir num PR pequeno, nos dois lugares (`to-movie.ts` e `discover-params.ts`).
-- **Estado de erro da página de detalhes:** quando a TMDB falha, a página fica sem título (`h1`) e a mensagem fala "os filmes" no plural. Ajustar num PR pequeno (mexe no error boundary usado também na home e na busca).
 - **Aviso de peer dependency do ESLint 10** com plugins do `eslint-config-next`: acompanhar as atualizações.
 - **Pasta local:** o dono do produto vai renomear a pasta para `moviemood-ai` mais tarde. O projeto continua no OneDrive por decisão dele.
 
