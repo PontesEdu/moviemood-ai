@@ -71,6 +71,11 @@ Registro curto do que aprendi construindo o MovieMood AI: conceitos, decisões e
 
 ## Testes
 
+- **E2E (Playwright):** um navegador de verdade abre o app de produção e faz o que uma pessoa faria (digitar, clicar, voltar). É o único jeito de testar componentes de servidor `async` e comportamentos que só existem com o Next rodando, como a página anterior escondida (o bug do áudio) e o `noindex` do "não encontrado".
+- **Testar com dados que mudam:** contra a TMDB real, a lista de filmes muda toda semana. Por isso os testes comparam a tela com ela mesma ("o título do cartão clicado é o título dos detalhes"), e não com um filme específico.
+- **Testar o erro sem simular nada:** uma segunda cópia do app sobe com um token que a TMDB recusa. Assim o teste vê a mensagem de erro de verdade, com o mesmo build, sem código novo no app.
+- **Sabotagem controlada (prova de que o teste protege):** desfazer a correção do áudio de propósito fez o teste E2E falhar; procurar um texto que existe no build fez o teste de segurança acusar. Teste que nunca foi visto falhando pode estar testando nada.
+
 - **Simular a rede com a ferramenta de teste, não com o design do código:** a primeira versão do acesso à TMDB era uma "fábrica" que recebia o `fetch` por parâmetro só para os testes. O revisor apontou que isso é cerimônia: o Vitest já troca o `fetch` global (`vi.stubGlobal`). O código voltou a ser funções simples, como na documentação, e os testes continuam sem rede.
 - **Função pura recebe a data por parâmetro** (`toMovie(raw, today)`): aí sim faz sentido, porque é a própria regra ("lançamento futuro") que depende da data, e o teste fica trivial.
 - **Teste com dados falsos não prova que o formato real bate.** Por isso, uma checagem manual única contra a TMDB real confirmou os schemas, sem virar teste do CI (que não pode depender de rede).

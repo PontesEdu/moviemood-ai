@@ -120,10 +120,10 @@ Fluxo: página (servidor) → serviço → `data/tmdb.ts` (com `"use cache"`) �
 | Regras de `services/` | Unitário | Escolha do trailer (CA-09); duração "2h 35min"; ano de lançamento futuro sem nota; normalização do termo de busca (CA-05) |
 | `data/tmdb.ts` | Integração com respostas simuladas da TMDB | Envia token, idioma e região; resposta fora do formato vira erro controlado (CA-11); 404 da TMDB vira "não encontrado" (CA-08) |
 | Componentes | Testing Library | Cartão com link e `alt` corretos (CA-02, CA-12); estados de vazio e de filme sem pôster |
-| Fluxos | Playwright (primeiro E2E do projeto) | Home → clicar num filme → detalhes; buscar "duna" → resultado → detalhes. Com a TMDB simulada, para o teste não depender de rede nem de dados que mudam |
+| Fluxos | Playwright (primeiro E2E do projeto) | Home → detalhes; buscar "duna" → resultado → detalhes; sem resultados; não encontrado; trailer; 360 px; TMDB fora do ar (segunda cópia do app com token inválido). *Ajustado no PR 5 (decisão do dono do produto): contra a TMDB real, com o token que o CI já tem; os testes comparam o que aparece na tela, nunca filmes específicos, porque a lista muda* |
 | Segurança | Automatizado no build | Token ausente dos arquivos estáticos (CA-10) |
 
-Os testes nunca chamam a TMDB real.
+Os testes de unidade e de integração nunca chamam a TMDB real; o E2E usa a TMDB real (decisão do dono do produto no PR 5).
 
 ## Riscos
 
@@ -132,7 +132,7 @@ Os testes nunca chamam a TMDB real.
 | Limites de uso da TMDB | Cache (D2) e busca com espera de 300 ms (D4) |
 | Textos sem tradução para português | A TMDB devolve o texto original quando não há tradução; aceito no MVP |
 | A TMDB muda o formato de uma resposta | Validação com Zod e estado de erro (CA-11) |
-| Primeiro uso do Playwright aumenta o tempo do CI | Só dois fluxos E2E nesta spec |
+| Primeiro uso do Playwright aumenta o tempo do CI | Só o Chromium e só os fluxos dos critérios de aceite |
 
 ## Entrega em PRs
 
@@ -140,4 +140,4 @@ Os testes nunca chamam a TMDB real.
 2. Layout (cabeçalho, rodapé com atribuição) e home. ✅ PR #14
 3. Busca. ✅ PR #15
 4. Página de detalhes. ✅ PR #16
-5. Playwright com os dois fluxos E2E.
+5. Playwright com os fluxos E2E. ✅ PR #18
