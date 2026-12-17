@@ -13,7 +13,7 @@ export function formatRuntime(
 }
 
 const MIN_QUERY_LENGTH = 2
-const MAX_QUERY_LENGTH = 100
+export const MAX_QUERY_LENGTH = 100
 
 /**
  * Normaliza o termo de busca (CA-05): tira espaços extras e corta em 100 caracteres.
