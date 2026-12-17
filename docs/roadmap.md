@@ -53,6 +53,7 @@ As ferramentas de IA entram quando houver necessidade real. As que estão em uso
 - **Contas e chaves externas** a criar quando chegar a hora: token da TMDB, projeto no Neon, credenciais OAuth do Google e do GitHub, projeto na Vercel.
 - **Experimento com o GitHub Spec Kit** numa funcionalidade grande, para comparar com o nosso processo.
 - **Acessibilidade da busca:** conferir com um leitor de tela (NVDA) se o resultado de cada busca é anunciado; o aviso (`role="status"`) é recriado a cada busca e alguns leitores podem não anunciá-lo. Avaliar no PR 5 (E2E).
+- **Para o PR 5 (E2E), levantado pelo revisor no modo testes:** a spec promete verificar automaticamente que o token não está nos arquivos do build (CA-10), e isso ainda não existe; os fluxos com componentes de servidor (home, busca, detalhes, "não encontrado", TMDB fora do ar) só foram conferidos à mão. Para simular a TMDB no servidor, ele sugere uma variável `TMDB_API_URL`: decisão a apresentar ao dono do produto no plano do PR 5 (com ela, o build do CI deixaria de precisar do token real).
 - **Estado de erro da página de detalhes:** quando a TMDB falha, a página fica sem título (`h1`) e a mensagem fala "os filmes" no plural. Ajustar num PR pequeno (mexe no error boundary usado também na home e na busca).
 - **Campo de busca no celular:** em 360 px o texto de exemplo aparece cortado ("Buscar filn"). Ajuste visual num PR pequeno.
 - **Aviso de peer dependency do ESLint 10** com plugins do `eslint-config-next`: acompanhar as atualizações.
