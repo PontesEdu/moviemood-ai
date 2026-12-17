@@ -14,7 +14,7 @@ const NODE_MODULES = /(^|[\\/"'])node_modules([\\/]|$)/
 
 // Um comando que começa com `cd <pasta>` (ou Set-Location) roda nessa pasta.
 const firstCd = command.match(
-  /^\s*(?:cd|Set-Location)\s+("[^"]*"|'[^']*'|\S+)/i,
+  /^\s*(?:cd|Set-Location)\s+("[^"]*"|'[^']*'|[^\s;&|]+)/i,
 )
 const runsIn = firstCd ? firstCd[1] : cwd
 
