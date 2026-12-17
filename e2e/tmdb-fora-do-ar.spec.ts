@@ -41,13 +41,18 @@ test('em /descobrir, mostra o erro e os filtros continuam na tela', async ({
   await expect(page.getByLabel('Gênero')).toBeVisible()
 })
 
-test('nos detalhes, mostra o erro em vez de quebrar a página', async ({
+test('nos detalhes, mostra o erro com o título da página, sem quebrá-la', async ({
   page,
 }) => {
   await page.goto('/filme/438631')
 
   await expect(
-    page.getByRole('alert').filter({ hasText: ERROR_MESSAGE }),
+    page.getByRole('heading', { level: 1, name: 'Detalhes do filme' }),
+  ).toBeVisible()
+  await expect(
+    page
+      .getByRole('alert')
+      .filter({ hasText: 'Não foi possível carregar este filme agora.' }),
   ).toBeVisible()
   await expect(page).toHaveTitle('MovieMood AI')
 })
