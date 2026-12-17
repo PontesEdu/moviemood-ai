@@ -1,0 +1,57 @@
+import { expect, test } from 'vitest'
+import { discoverParamsSchema } from './discover'
+
+test('sem filtros na URL, usa a ordem por popularidade e a página 1', () => {
+  expect(discoverParamsSchema.parse({})).toEqual({
+    ordem: 'populares',
+    pagina: 1,
+  })
+})
+
+test('lê todos os filtros da URL', () => {
+  expect(
+    discoverParamsSchema.parse({
+      genero: '878',
+      decada: '1980',
+      duracao: 'ate-120',
+      nota: '7',
+      ordem: 'bem-avaliados',
+      pagina: '3',
+    }),
+  ).toEqual({
+    genero: 878,
+    decada: '1980',
+    duracao: 'ate-120',
+    nota: 7,
+    ordem: 'bem-avaliados',
+    pagina: 3,
+  })
+})
+
+test('valores inválidos são ignorados, sem erro (CA-04)', () => {
+  expect(
+    discoverParamsSchema.parse({
+      genero: 'abc',
+      decada: '1985',
+      duracao: 'longo',
+      nota: '99',
+      ordem: 'aleatoria',
+      pagina: '-1',
+    }),
+  ).toEqual({ ordem: 'populares', pagina: 1 })
+})
+
+test.each(['0', '501', '1.5', '1e2', ' 2'])(
+  'página fora de 1 a 500 (%j) volta para a página 1 (CA-07)',
+  (pagina) => {
+    expect(discoverParamsSchema.parse({ pagina }).pagina).toBe(1)
+  },
+)
+
+test('a página 500, limite da TMDB, é aceita (CA-07)', () => {
+  expect(discoverParamsSchema.parse({ pagina: '500' }).pagina).toBe(500)
+})
+
+test('parâmetro repetido na URL (vira lista) é ignorado', () => {
+  expect(discoverParamsSchema.parse({ nota: ['6', '7'] }).nota).toBeUndefined()
+})

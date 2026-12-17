@@ -1,12 +1,17 @@
 import 'server-only'
 import { cacheLife } from 'next/cache'
 import {
+  fetchDiscoverMovies,
+  fetchGenres,
   fetchMovieDetails,
   fetchMoviesByTitle,
   fetchTopRatedMovies,
   fetchTrendingMovies,
 } from '../data/tmdb'
-import type { Movie, MovieDetails } from '../schemas/movie'
+import type { DiscoverFilters } from '../schemas/discover'
+import { MAX_PAGE } from '../schemas/discover'
+import type { DiscoverPage, Genre, Movie, MovieDetails } from '../schemas/movie'
+import { toTmdbDiscoverParams } from './discover-params'
 import { toMovie, toMovieDetails } from './to-movie'
 
 // Casos de uso da descoberta de filmes, chamados pelas páginas.
@@ -36,6 +41,29 @@ export async function searchMovies(query: string): Promise<Movie[]> {
   const today = new Date()
   const { results } = await fetchMoviesByTitle(query)
   return results.map((movie) => toMovie(movie, today))
+}
+
+/** Filmes de /descobrir (spec 002). Cada combinação de filtros tem o seu cache (D8). */
+export async function discoverMovies(
+  filters: DiscoverFilters,
+): Promise<DiscoverPage> {
+  'use cache'
+  cacheLife('hours')
+  const today = new Date()
+  const result = await fetchDiscoverMovies(toTmdbDiscoverParams(filters, today))
+  return {
+    movies: result.results.map((movie) => toMovie(movie, today)),
+    page: result.page,
+    totalPages: Math.min(result.total_pages, MAX_PAGE),
+  }
+}
+
+/** Os 19 gêneros da TMDB, em português; mudam raramente (D8). */
+export async function getGenres(): Promise<Genre[]> {
+  'use cache'
+  cacheLife('days')
+  const { genres } = await fetchGenres()
+  return genres
 }
 
 /** Retorna null quando o filme não existe (CA-08). */

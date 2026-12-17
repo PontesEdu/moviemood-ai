@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, test, vi } from 'vitest'
 import { env } from '@/lib/env'
 import {
+  fetchDiscoverMovies,
+  fetchGenres,
   fetchMovieDetails,
   fetchMoviesByTitle,
   fetchTopRatedMovies,
@@ -26,6 +28,7 @@ const details = {
   credits: { cast: [] },
   videos: { results: [] },
   recommendations: { results: [] },
+  'watch/providers': { results: {} },
 }
 
 // Simula a resposta da TMDB substituindo o fetch global.
@@ -70,16 +73,98 @@ describe('acesso à TMDB', () => {
     expect(results[0]?.title).toBe('Duna')
   })
 
-  test('pede os detalhes com elenco, vídeos e semelhantes numa chamada só', async () => {
+  test('pede os detalhes com elenco, vídeos, semelhantes e onde assistir numa chamada só', async () => {
     const fetchMock = mockTmdbResponse(200, details)
 
     const result = await fetchMovieDetails(438631)
 
     const url = requestedUrl(fetchMock)
     expect(url.searchParams.get('append_to_response')).toBe(
-      'credits,videos,recommendations',
+      'credits,videos,recommendations,watch/providers',
     )
     expect(result?.runtime).toBe(155)
+  })
+
+  test('do "onde assistir", guarda só o Brasil e ignora os outros países', async () => {
+    const hulu = {
+      provider_id: 15,
+      provider_name: 'Hulu',
+      logo_path: '/hulu.jpg',
+      display_priority: 1,
+    }
+    mockTmdbResponse(200, {
+      ...details,
+      'watch/providers': {
+        results: {
+          BR: {
+            link: 'https://exemplo/BR',
+            flatrate: [{ ...hulu, provider_id: 8 }],
+          },
+          US: { link: 'https://exemplo/US', flatrate: [hulu] },
+          // Dado estranho de outro país não pode derrubar a página.
+          XX: { formato: 'inesperado' },
+        },
+      },
+    })
+
+    const result = await fetchMovieDetails(438631)
+
+    expect(result?.['watch/providers'].results).toEqual({
+      BR: {
+        link: 'https://exemplo/BR',
+        flatrate: [{ ...hulu, provider_id: 8 }],
+      },
+    })
+  })
+
+  test('serviço sem ordem de destaque vai para o fim, sem derrubar os detalhes', async () => {
+    mockTmdbResponse(200, {
+      ...details,
+      'watch/providers': {
+        results: {
+          BR: {
+            link: 'https://exemplo/BR',
+            flatrate: [
+              { provider_id: 8, provider_name: 'Netflix', logo_path: null },
+            ],
+          },
+        },
+      },
+    })
+
+    const result = await fetchMovieDetails(438631)
+
+    expect(
+      result?.['watch/providers'].results.BR?.flatrate?.[0]?.display_priority,
+    ).toBe(Number.MAX_SAFE_INTEGER)
+  })
+
+  test('descobrir envia os filtros e devolve a página e o total de páginas', async () => {
+    const fetchMock = mockTmdbResponse(200, {
+      page: 2,
+      total_pages: 1001,
+      results: [movie],
+    })
+
+    const result = await fetchDiscoverMovies({ with_genres: '878', page: '2' })
+
+    const url = requestedUrl(fetchMock)
+    expect(url.pathname).toBe('/3/discover/movie')
+    expect(url.searchParams.get('with_genres')).toBe('878')
+    expect(url.searchParams.get('page')).toBe('2')
+    expect(result).toMatchObject({ page: 2, total_pages: 1001 })
+  })
+
+  test('busca a lista de gêneros em português', async () => {
+    const fetchMock = mockTmdbResponse(200, {
+      genres: [{ id: 878, name: 'Ficção científica' }],
+    })
+
+    const { genres } = await fetchGenres()
+
+    expect(requestedUrl(fetchMock).pathname).toBe('/3/genre/movie/list')
+    expect(requestedUrl(fetchMock).searchParams.get('language')).toBe('pt-BR')
+    expect(genres).toEqual([{ id: 878, name: 'Ficção científica' }])
   })
 
   test('filme que não existe na TMDB vira "não encontrado" (CA-08)', async () => {

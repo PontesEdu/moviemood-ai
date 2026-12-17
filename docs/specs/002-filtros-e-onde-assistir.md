@@ -1,6 +1,6 @@
 # Spec 002: Filtros e onde assistir
 
-- **Status:** Rascunho
+- **Status:** Aprovada (em implementação)
 - **Requisitos:** RF-01 (atalhos de humor), RF-03, RF-05, RNF-01, RNF-05, RNF-06, RNF-07, RNF-10, RNF-11
 - **ADRs relacionados:** 0002 (Next.js, módulos), 0003 (sem recursos exclusivos da Vercel), 0007 (testes), 0008 (UI)
 
@@ -138,9 +138,11 @@ src/app/
   descobrir/page.tsx            → página de filtros (monta os componentes do módulo)
 src/modules/movies/
   data/tmdb.ts                  → + fetchDiscoverMovies(filtros), fetchGenres(); detalhes passam a pedir watch/providers
-  schemas/discover.ts           → filtros da URL (Zod): valores aceitos e conversão para os parâmetros da TMDB
+  schemas/discover.ts           → filtros da URL (Zod): valores aceitos
+  services/discover-params.ts   → conversão dos filtros para os parâmetros da TMDB (piso de votos, período, só lançados)
   schemas/tmdb.ts               → + schemas de discover, gêneros e watch/providers
-  services/movies.ts            → + discoverMovies(filtros), getGenres() com cache; toMovieDetails passa a trazer watchProviders
+  services/movies.ts            → + discoverMovies(filtros), getGenres() com cache
+  services/to-movie.ts          → toMovieDetails passa a trazer watchProviders (só o Brasil, em grupos)
   components/discover-filters.tsx, discover-results.tsx, mood-shortcuts.tsx, watch-providers.tsx
 src/components/header.tsx       → link "Descobrir"
 ```
@@ -155,7 +157,7 @@ Fluxo igual ao da spec 001: página (servidor) → serviço com `"use cache"` �
 | `data/tmdb.ts` | Integração com `fetch` simulado | Discover e gêneros enviam os parâmetros certos; resposta fora do formato vira erro |
 | Agrupar o "onde assistir" | Unidade | Grupos vazios somem; sem dados para o Brasil vira "sem opções" |
 | Componentes | Testing Library | Filtros preenchidos a partir da URL; seção "Onde assistir" com logos, `alt`, link em nova aba e "Dados de JustWatch" |
-| Fluxos | Playwright (contra a TMDB real) | Filtrar → URL → recarregar mantém (CA-02, CA-03); paginação (CA-07); sem resultados (CA-08); sem JavaScript (CA-09); atalho de humor (CA-10); "Onde assistir" de um filme estável (CA-11 a CA-13); 360 px (CA-16) |
+| Fluxos | Playwright (contra a TMDB real) | Filtrar → URL → recarregar mantém (CA-02, CA-03); paginação, inclusive sem "Próxima" em `?pagina=500` (CA-07); sem resultados, inclusive com um gênero que não existe (CA-08); sem JavaScript (CA-09); atalho de humor (CA-10); "Onde assistir" de um filme estável (CA-11 a CA-13); 360 px (CA-16) |
 
 ## Riscos
 
@@ -168,7 +170,7 @@ Fluxo igual ao da spec 001: página (servidor) → serviço com `"use cache"` �
 
 ## Entrega em PRs
 
-1. Dados: discover, gêneros e watch/providers na camada da TMDB, com testes.
+1. Dados: discover, gêneros e watch/providers na camada da TMDB, com testes. ✅ PR #21
 2. Página `/descobrir` com filtros, paginação, link no cabeçalho e E2E.
 3. Atalhos de humor na home, com E2E.
 4. "Onde assistir" nos detalhes e busca sem obscuros, com E2E.

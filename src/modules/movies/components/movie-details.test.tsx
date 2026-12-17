@@ -39,6 +39,7 @@ const duna: MovieDetails = {
       isUpcoming: false,
     },
   ],
+  watchProviders: null,
 }
 
 test('mostra os dados do filme em português (CA-07)', () => {

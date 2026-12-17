@@ -1,7 +1,12 @@
 import 'server-only'
 import type { z } from 'zod'
 import { env } from '@/lib/env'
-import { tmdbMovieDetailsSchema, tmdbMovieListSchema } from '../schemas/tmdb'
+import {
+  tmdbDiscoverSchema,
+  tmdbGenreListSchema,
+  tmdbMovieDetailsSchema,
+  tmdbMovieListSchema,
+} from '../schemas/tmdb'
 
 // Acesso à API da TMDB (o "repository" deste módulo).
 // Toda chamada usa o token só no servidor (RNF-01), pede pt-BR e região BR (D5)
@@ -27,13 +32,26 @@ export async function fetchMoviesByTitle(query: string) {
   return parseResponse(path, response, tmdbMovieListSchema)
 }
 
+/** Filmes de /descobrir: `params` já vem convertido dos filtros (services/discover-params.ts). */
+export async function fetchDiscoverMovies(params: Record<string, string>) {
+  const path = '/discover/movie'
+  const response = await tmdbFetch(path, params)
+  return parseResponse(path, response, tmdbDiscoverSchema)
+}
+
+export async function fetchGenres() {
+  const path = '/genre/movie/list'
+  const response = await tmdbFetch(path)
+  return parseResponse(path, response, tmdbGenreListSchema)
+}
+
 /** Retorna null quando o filme não existe (CA-08). */
 export async function fetchMovieDetails(id: number) {
   if (!Number.isSafeInteger(id) || id <= 0) return null
 
   const path = `/movie/${id}`
   const response = await tmdbFetch(path, {
-    append_to_response: 'credits,videos,recommendations',
+    append_to_response: 'credits,videos,recommendations,watch/providers',
     // Vídeos em português ou inglês, para a escolha do trailer (CA-09).
     include_video_language: 'pt,en',
   })

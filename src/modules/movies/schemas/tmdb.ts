@@ -19,6 +19,42 @@ export const tmdbMovieListSchema = z.object({
   results: z.array(tmdbMovieSchema),
 })
 
+// /discover/movie: a paginação é usada para "Anterior" e "Próxima" (spec 002, CA-07).
+export const tmdbDiscoverSchema = tmdbMovieListSchema.extend({
+  page: z.number().int(),
+  total_pages: z.number().int(),
+})
+
+export const tmdbGenreListSchema = z.object({
+  genres: z.array(z.object({ id: z.number().int(), name: z.string() })),
+})
+
+const tmdbWatchProviderSchema = z.object({
+  provider_id: z.number().int(),
+  provider_name: z.string(),
+  logo_path: z.string().nullable(),
+  // Só serve para ordenar: se faltar, o serviço vai para o fim da lista em vez
+  // de derrubar a página de detalhes, que já funcionava sem o "onde assistir".
+  display_priority: z.number().int().catch(Number.MAX_SAFE_INTEGER),
+})
+
+// Só o Brasil é validado: os outros países são descartados, para um dado
+// estranho de outro país não derrubar a página de detalhes.
+const tmdbWatchProvidersSchema = z.object({
+  results: z.object({
+    BR: z
+      .object({
+        link: z.string(),
+        flatrate: z.array(tmdbWatchProviderSchema).optional(),
+        free: z.array(tmdbWatchProviderSchema).optional(),
+        ads: z.array(tmdbWatchProviderSchema).optional(),
+        rent: z.array(tmdbWatchProviderSchema).optional(),
+        buy: z.array(tmdbWatchProviderSchema).optional(),
+      })
+      .optional(),
+  }),
+})
+
 export const tmdbVideoSchema = z.object({
   key: z.string(),
   site: z.string(),
@@ -44,8 +80,10 @@ export const tmdbMovieDetailsSchema = tmdbMovieSchema.extend({
   }),
   videos: z.object({ results: z.array(tmdbVideoSchema) }),
   recommendations: z.object({ results: z.array(tmdbMovieSchema) }),
+  'watch/providers': tmdbWatchProvidersSchema,
 })
 
 export type TmdbMovie = z.infer<typeof tmdbMovieSchema>
 export type TmdbVideo = z.infer<typeof tmdbVideoSchema>
+export type TmdbWatchProvider = z.infer<typeof tmdbWatchProviderSchema>
 export type TmdbMovieDetails = z.infer<typeof tmdbMovieDetailsSchema>

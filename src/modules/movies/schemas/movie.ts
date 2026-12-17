@@ -27,6 +27,36 @@ export type Trailer = {
   name: string
 }
 
+export type Genre = {
+  id: number
+  name: string
+}
+
+export type WatchProvider = {
+  id: number
+  name: string
+  logoPath: string | null
+}
+
+/** Onde assistir no Brasil (spec 002), em grupos na ordem de destaque da TMDB. */
+export type WatchProviders = {
+  /** Página do filme na TMDB, com todas as opções (D6). */
+  link: string
+  subscription: WatchProvider[]
+  /** Gratuitos e com anúncios. */
+  free: WatchProvider[]
+  rent: WatchProvider[]
+  buy: WatchProvider[]
+}
+
+/** Uma página de resultados de /descobrir. */
+export type DiscoverPage = {
+  movies: Movie[]
+  page: number
+  /** Já limitado a 500, o máximo que a TMDB devolve (CA-07). */
+  totalPages: number
+}
+
 export type MovieDetails = Movie & {
   tagline: string | null
   /** Duração formatada, ex.: "2h 35min". */
@@ -35,4 +65,6 @@ export type MovieDetails = Movie & {
   cast: CastMember[]
   trailer: Trailer | null
   similar: Movie[]
+  /** null quando o filme não está em nenhum serviço no Brasil (CA-14). */
+  watchProviders: WatchProviders | null
 }
