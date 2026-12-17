@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import type { TmdbMovie, TmdbMovieDetails } from '../schemas/tmdb'
-import { toMovie, toMovieDetails } from './to-movie'
+import { isObscure, toMovie, toMovieDetails } from './to-movie'
 
 const today = new Date('2026-12-15T12:00:00Z')
 
@@ -162,4 +162,30 @@ test.each([
   ['Brasil sem nenhum serviço', { BR: { link: 'https://exemplo' } }],
 ])('%s vira "sem opções no Brasil" (CA-14)', (_, providers) => {
   expect(detailsWithProviders(providers).watchProviders).toBeNull()
+})
+
+// Busca sem obscuros (spec 002, CA-15).
+test.each([
+  {
+    caso: 'sem votos e já lançado',
+    overrides: { vote_count: 0 },
+    obscure: true,
+  },
+  {
+    caso: 'com 1 voto',
+    overrides: { vote_count: 1, vote_average: 10 },
+    obscure: false,
+  },
+  {
+    caso: 'sem data de estreia e sem votos',
+    overrides: { vote_count: 0, release_date: '' },
+    obscure: true,
+  },
+  {
+    caso: 'lançamento futuro sem votos',
+    overrides: { vote_count: 0, release_date: '2027-03-18' },
+    obscure: false,
+  },
+])('filme $caso: obscuro = $obscure', ({ overrides, obscure }) => {
+  expect(isObscure(toMovie(tmdbMovie(overrides), today))).toBe(obscure)
 })

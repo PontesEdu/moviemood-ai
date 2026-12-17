@@ -40,6 +40,15 @@ export function toMovie(raw: TmdbMovie, today: Date): Movie {
   }
 }
 
+/**
+ * Filme obscuro: já lançado e sem nenhum voto (spec 002, CA-15). A busca os
+ * esconde; lançamentos futuros ficam, porque ainda não podem ter votos.
+ * (`rating` é null justamente para "sem votos" ou "lançamento futuro".)
+ */
+export function isObscure(movie: Movie): boolean {
+  return movie.rating === null && !movie.isUpcoming
+}
+
 export function toMovieDetails(
   raw: TmdbMovieDetails,
   today: Date,
