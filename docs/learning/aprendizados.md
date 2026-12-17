@@ -17,6 +17,7 @@ Registro curto do que aprendi construindo o MovieMood AI: conceitos, decisões e
 - **Plano Pro × API:** o Pro é para eu usar a IA como desenvolvedor; a API é para o meu software usar a IA. A assinatura não se conecta ao código.
 - **Não preciso entender cada linha, preciso entender cada decisão.** Antes do merge: o que faz e onde, por que assim, como se sabe que funciona, o que pode dar errado.
 - **A conversa é temporária, o repositório é permanente.** Contexto importante vai para arquivos (PRD, ADRs, `CLAUDE.md`), não só para o chat. Isso é context engineering.
+- **Ler a documentação não basta para comportamento em execução:** nas duas primeiras specs, o que escapou da conferência (status 404 e "sem JavaScript") era comportamento do streaming, que só aparece rodando. A partir da spec 003, critérios assim são conferidos com um teste rápido antes de a spec ser aprovada.
 - **Ferramenta de IA se mede pelo que ela achou:** na retrospectiva da spec 001, a revisão automática no GitHub rodou em 6 PRs sem achar nada, enquanto o revisor local e o uso do app acharam todos os bugs. Ela virou sob demanda; a skill e o MCP que nunca foram usados saíram. Juntar ferramentas "por garantia" custa cota, tempo e atenção.
 - **`AGENTS.md` do Next.js:** o próprio framework avisa a IA que a versão instalada pode ser mais nova que o conhecimento dela, e manda ler a documentação que vem no `node_modules`.
 

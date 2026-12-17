@@ -7,8 +7,8 @@ Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 ## Situação atual
 
 - **Fase atual:** Fase 3 (Funcionalidades do MVP). A Fase 2 terminou.
-- **Último PR mergeado:** #24, onde assistir e busca sem obscuros (spec 002, PR 4 de 4). **A spec 002 está concluída.**
-- **Próximo passo:** retrospectiva da spec 002 (em `docs/retrospectives/`). Depois, a spec 003 (contas com Google e GitHub).
+- **Último PR mergeado:** #25, retrospectiva da spec 002. **A spec 002 está concluída** (PR 4 de 4: #24).
+- **Próximo passo:** PR de limpeza das pendências pequenas ("hoje" em UTC, tela de erro dos detalhes, link da TMDB, tipo `SearchParams` repetido), decidido na [retrospectiva da spec 002](retrospectives/spec-002.md). Depois, a spec 003 (contas com Google e GitHub).
 
 ## Fases
 
