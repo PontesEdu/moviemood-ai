@@ -13,7 +13,8 @@ const SEARCH_DELAY_MS = 300
  * Campo de busca do cabeçalho (spec 001, D4).
  * - Enter envia o formulário para /busca?q=... (funciona até sem JavaScript).
  * - Enquanto digita, a URL é atualizada 300 ms depois da última tecla (CA-03),
- *   e só para termos válidos (CA-05).
+ *   e só para termos válidos (CA-05). Na página de busca, apagar o termo
+ *   (inclusive pelo X do campo) tira os resultados antigos.
  */
 export function SearchBox() {
   const router = useRouter()
@@ -27,12 +28,14 @@ export function SearchBox() {
     clearTimeout(timer.current)
     timer.current = setTimeout(() => {
       const query = normalizeSearchQuery(value)
-      if (!query) return
+      const url = query
+        ? `/busca?${new URLSearchParams({ q: query })}`
+        : '/busca'
 
-      const url = `/busca?${new URLSearchParams({ q: query })}`
       // Na página de busca, troca a URL sem encher o histórico do navegador.
+      // Termo apagado ou curto volta para /busca sem resultados.
       if (pathname === '/busca') router.replace(url)
-      else router.push(url)
+      else if (query) router.push(url)
     }, SEARCH_DELAY_MS)
   }
 

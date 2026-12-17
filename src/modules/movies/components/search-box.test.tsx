@@ -56,6 +56,23 @@ test('na página de busca, troca a URL sem criar uma entrada no histórico', () 
   expect(router.push).not.toHaveBeenCalled()
 })
 
+test.each(['', 'd'])(
+  'na página de busca, apagar o termo (%j) tira os resultados antigos',
+  (value) => {
+    pathname = '/busca'
+    render(<SearchBox />)
+
+    // Digita algo antes: mudar de '' para '' não dispara o onChange.
+    type('duna')
+    type(value)
+    vi.advanceTimersByTime(300)
+
+    expect(router.replace).toHaveBeenCalledOnce()
+    expect(router.replace).toHaveBeenCalledWith('/busca')
+    expect(router.push).not.toHaveBeenCalled()
+  },
+)
+
 test.each(['d', '   '])(
   'termo curto ou só com espaços (%j) não dispara busca (CA-05)',
   (value) => {
@@ -65,6 +82,7 @@ test.each(['d', '   '])(
     vi.advanceTimersByTime(300)
 
     expect(router.push).not.toHaveBeenCalled()
+    expect(router.replace).not.toHaveBeenCalled()
   },
 )
 
