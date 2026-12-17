@@ -1,12 +1,24 @@
-import type { Movie, MovieDetails } from '../schemas/movie'
-import type { TmdbMovie, TmdbMovieDetails } from '../schemas/tmdb'
+import type {
+  Movie,
+  MovieDetails,
+  WatchProvider,
+  WatchProviders,
+} from '../schemas/movie'
+import type {
+  TmdbMovie,
+  TmdbMovieDetails,
+  TmdbWatchProvider,
+} from '../schemas/tmdb'
 import { formatRuntime } from './format'
 import { pickTrailer } from './pick-trailer'
 
 const MAX_CAST = 8
 const MAX_SIMILAR = 12
 
-/** Converte um filme da TMDB para o formato do domínio. `today` vem de fora para o teste controlar a data. */
+/**
+ * Converte um filme da TMDB para o formato do domínio. `today` é lido dentro da
+ * função com cache que chama esta (docs do Next: "Cache the timestamp alongside the data").
+ */
 export function toMovie(raw: TmdbMovie, today: Date): Movie {
   const releaseDate = /^\d{4}-\d{2}-\d{2}$/.test(raw.release_date)
     ? raw.release_date
@@ -49,7 +61,45 @@ export function toMovieDetails(
     similar: raw.recommendations.results
       .slice(0, MAX_SIMILAR)
       .map((movie) => toMovie(movie, today)),
+    watchProviders: toWatchProviders(raw['watch/providers'].results.BR),
   }
+}
+
+type TmdbBrazilProviders = TmdbMovieDetails['watch/providers']['results']['BR']
+
+/** Onde assistir no Brasil (spec 002, CA-11); null quando não há nenhuma opção (CA-14). */
+function toWatchProviders(brazil: TmdbBrazilProviders): WatchProviders | null {
+  if (!brazil) return null
+
+  const providers: WatchProviders = {
+    link: brazil.link,
+    subscription: toProviderList(brazil.flatrate),
+    free: toProviderList([...(brazil.free ?? []), ...(brazil.ads ?? [])]),
+    rent: toProviderList(brazil.rent),
+    buy: toProviderList(brazil.buy),
+  }
+  const hasAnyOption = [
+    providers.subscription,
+    providers.free,
+    providers.rent,
+    providers.buy,
+  ].some((group) => group.length > 0)
+
+  return hasAnyOption ? providers : null
+}
+
+/** Ordena pelo destaque da TMDB e tira serviços repetidos. */
+function toProviderList(raw: TmdbWatchProvider[] = []): WatchProvider[] {
+  const unique = new Map<number, TmdbWatchProvider>()
+  for (const provider of raw) unique.set(provider.provider_id, provider)
+
+  return [...unique.values()]
+    .sort((a, b) => a.display_priority - b.display_priority)
+    .map((provider) => ({
+      id: provider.provider_id,
+      name: provider.provider_name,
+      logoPath: provider.logo_path,
+    }))
 }
 
 function toIsoDate(date: Date): string {

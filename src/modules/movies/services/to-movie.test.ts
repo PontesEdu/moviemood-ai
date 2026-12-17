@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import type { TmdbMovie } from '../schemas/tmdb'
+import type { TmdbMovie, TmdbMovieDetails } from '../schemas/tmdb'
 import { toMovie, toMovieDetails } from './to-movie'
 
 const today = new Date('2026-12-15T12:00:00Z')
@@ -80,6 +80,7 @@ test('monta os detalhes com duração, gêneros, elenco, trailer e semelhantes',
       recommendations: {
         results: Array.from({ length: 15 }, () => tmdbMovie()),
       },
+      'watch/providers': { results: {} },
     },
     today,
   )
@@ -92,4 +93,73 @@ test('monta os detalhes com duração, gêneros, elenco, trailer e semelhantes',
   })
   expect(details.cast).toHaveLength(8)
   expect(details.similar).toHaveLength(12)
+})
+
+// "Onde assistir" (spec 002, CA-11 e CA-14): só os dados do Brasil.
+function detailsWithProviders(
+  providers: TmdbMovieDetails['watch/providers']['results'],
+) {
+  return toMovieDetails(
+    {
+      ...tmdbMovie(),
+      tagline: null,
+      runtime: 155,
+      genres: [],
+      credits: { cast: [] },
+      videos: { results: [] },
+      recommendations: { results: [] },
+      'watch/providers': { results: providers },
+    },
+    today,
+  )
+}
+
+function provider(id: number, name: string, display_priority: number) {
+  return {
+    provider_id: id,
+    provider_name: name,
+    logo_path: `/${id}.jpg`,
+    display_priority,
+  }
+}
+
+test('agrupa onde assistir no Brasil, na ordem de destaque da TMDB (CA-11)', () => {
+  const { watchProviders } = detailsWithProviders({
+    BR: {
+      link: 'https://www.themoviedb.org/movie/438631-dune/watch?locale=BR',
+      flatrate: [provider(1899, 'HBO Max', 5), provider(8, 'Netflix', 1)],
+      rent: [provider(2, 'Apple TV Store', 3)],
+      buy: [provider(10, 'Amazon Video', 7)],
+    },
+  })
+
+  expect(watchProviders).toEqual({
+    link: 'https://www.themoviedb.org/movie/438631-dune/watch?locale=BR',
+    subscription: [
+      { id: 8, name: 'Netflix', logoPath: '/8.jpg' },
+      { id: 1899, name: 'HBO Max', logoPath: '/1899.jpg' },
+    ],
+    free: [],
+    rent: [{ id: 2, name: 'Apple TV Store', logoPath: '/2.jpg' }],
+    buy: [{ id: 10, name: 'Amazon Video', logoPath: '/10.jpg' }],
+  })
+})
+
+test('"grátis" junta os gratuitos e os com anúncios, sem repetir serviço', () => {
+  const { watchProviders } = detailsWithProviders({
+    BR: {
+      link: 'https://exemplo',
+      free: [provider(546, 'Pluto TV', 2)],
+      ads: [provider(546, 'Pluto TV', 2), provider(613, 'Tubi', 1)],
+    },
+  })
+
+  expect(watchProviders?.free.map((p) => p.name)).toEqual(['Tubi', 'Pluto TV'])
+})
+
+test.each([
+  ['sem dados do Brasil', {}],
+  ['Brasil sem nenhum serviço', { BR: { link: 'https://exemplo' } }],
+])('%s vira "sem opções no Brasil" (CA-14)', (_, providers) => {
+  expect(detailsWithProviders(providers).watchProviders).toBeNull()
 })

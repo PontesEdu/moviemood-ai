@@ -19,6 +19,7 @@ const duna: MovieDetails = {
   cast: [],
   trailer: null,
   similar: [],
+  watchProviders: null,
 }
 
 test('o destaque mostra título, nota, ano e até 3 gêneros (CA-01)', () => {
