@@ -2,13 +2,13 @@
 
 Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 
-**Última atualização:** 2026-12-16
+**Última atualização:** 2026-12-17
 
 ## Situação atual
 
 - **Fase atual:** Fase 3 (Funcionalidades do MVP). A Fase 2 terminou.
-- **Último PR mergeado:** #15, busca (spec 001, PR 3 de 5).
-- **Próximo passo:** spec 001, PR 4 de 5: página de detalhes (`/filme/[id]`), com trailer carregado só no clique. Primeiro uso do MCP do Playwright para conferir as telas.
+- **Último PR mergeado:** #16, página de detalhes (spec 001, PR 4 de 5).
+- **Próximo passo:** spec 001, PR 5 de 5: testes E2E com Playwright (home → detalhes; busca → detalhes), com a TMDB simulada. Depois, a retrospectiva das ferramentas de IA ao fim da spec 001.
 
 ## Fases
 
@@ -53,6 +53,8 @@ As ferramentas de IA entram quando houver necessidade real. As que estão em uso
 - **Contas e chaves externas** a criar quando chegar a hora: token da TMDB, projeto no Neon, credenciais OAuth do Google e do GitHub, projeto na Vercel.
 - **Experimento com o GitHub Spec Kit** numa funcionalidade grande, para comparar com o nosso processo.
 - **Acessibilidade da busca:** conferir com um leitor de tela (NVDA) se o resultado de cada busca é anunciado; o aviso (`role="status"`) é recriado a cada busca e alguns leitores podem não anunciá-lo. Avaliar no PR 5 (E2E).
+- **Estado de erro da página de detalhes:** quando a TMDB falha, a página fica sem título (`h1`) e a mensagem fala "os filmes" no plural. Ajustar num PR pequeno (mexe no error boundary usado também na home e na busca).
+- **Campo de busca no celular:** em 360 px o texto de exemplo aparece cortado ("Buscar filn"). Ajuste visual num PR pequeno.
 - **Aviso de peer dependency do ESLint 10** com plugins do `eslint-config-next`: acompanhar as atualizações.
 - **Pasta local:** o dono do produto vai renomear a pasta para `moviemood-ai` mais tarde. O projeto continua no OneDrive por decisão dele.
 

@@ -43,7 +43,7 @@ export const tmdbMovieDetailsSchema = tmdbMovieSchema.extend({
     ),
   }),
   videos: z.object({ results: z.array(tmdbVideoSchema) }),
-  similar: z.object({ results: z.array(tmdbMovieSchema) }),
+  recommendations: z.object({ results: z.array(tmdbMovieSchema) }),
 })
 
 export type TmdbMovie = z.infer<typeof tmdbMovieSchema>

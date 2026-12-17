@@ -35,7 +35,7 @@ Qualquer pessoa, sem conta, abre o MovieMood AI, vê o que está em alta, busca 
 |---|---|---|
 | `/` | Home | Destaque (filme mais em alta, com imagem de fundo, nota, ano, gêneros, sinopse e botão "Ver detalhes"), "Em alta esta semana" e "Mais bem avaliados" (até 12 filmes cada) |
 | `/busca?q=duna` | Busca | Campo de busca preenchido e grade de resultados |
-| `/filme/438631` | Detalhes | Fundo, pôster, título, nota, ano, duração, gêneros, frase de efeito, sinopse, até 8 nomes do elenco, trailer e até 12 filmes semelhantes |
+| `/filme/438631` | Detalhes | Fundo, pôster, título, nota, ano, duração, gêneros, frase de efeito, sinopse, até 8 nomes do elenco, trailer e até 12 filmes semelhantes (as recomendações da TMDB, mais relevantes que o endpoint `similar`) |
 
 **Cartão de filme** (usado em todas as grades): pôster, nota no canto, título e ano. O cartão inteiro é um link para os detalhes.
 
@@ -45,7 +45,7 @@ Qualquer pessoa, sem conta, abre o MovieMood AI, vê o que está em alta, busca 
 |---|---|
 | Carregando | Esqueletos no formato do conteúdo (cartões cinza), nunca tela em branco |
 | Busca sem resultados | "Nenhum filme encontrado para *termo*." com sugestão de revisar a grafia |
-| Filme inexistente | Página "Filme não encontrado" com link para a home, status HTTP 404 |
+| Filme inexistente | Página "Filme não encontrado" com link para a home, marcada com `noindex` (veja o CA-08) |
 | TMDB fora do ar | Mensagem "Não foi possível carregar os filmes agora" com botão "Tentar de novo"; o restante da página continua funcionando |
 | Filme sem pôster | Imagem substituta neutra com o título |
 | Filme sem trailer, elenco ou semelhantes | A seção não aparece |
@@ -68,7 +68,7 @@ Qualquer pessoa, sem conta, abre o MovieMood AI, vê o que está em alta, busca 
 **Detalhes**
 
 - **CA-07:** `/filme/<id>` mostra todos os dados listados acima, em português, com a duração formatada (ex.: "2h 35min").
-- **CA-08:** `/filme/abc`, `/filme/-1` e um ID que não existe na TMDB mostram "Filme não encontrado" com status 404.
+- **CA-08:** `/filme/abc`, `/filme/-1` e um ID que não existe na TMDB mostram "Filme não encontrado", com link para a home, e a página não é indexada (`noindex`). *Ajustado no PR 4: com streaming (Cache Components), o status HTTP sai 200 antes de a TMDB responder; o Next marca a página com `noindex` (docs: `loading.md`, "Status codes").*
 - **CA-09:** O trailer é o vídeo oficial do YouTube em português, se existir; senão, o oficial em inglês; senão, a seção não aparece. O vídeo só carrega quando o usuário clica (a página não baixa o player do YouTube de cara).
 
 **Segurança e dados**
@@ -139,5 +139,5 @@ Os testes nunca chamam a TMDB real.
 1. Camada da TMDB, schemas, serviços e testes (sem tela). ✅ PR #10
 2. Layout (cabeçalho, rodapé com atribuição) e home. ✅ PR #14
 3. Busca. ✅ PR #15
-4. Página de detalhes.
+4. Página de detalhes. ✅ PR #16
 5. Playwright com os dois fluxos E2E.

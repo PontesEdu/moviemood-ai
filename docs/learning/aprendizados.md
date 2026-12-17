@@ -40,6 +40,10 @@ Registro curto do que aprendi construindo o MovieMood AI: conceitos, decisões e
 - **Debounce:** esperar 300 ms depois da última tecla antes de buscar. Sem isso, "duna" fariam 4 buscas (d, du, dun, duna). Testado com relógio falso do Vitest (`vi.useFakeTimers`), sem esperar de verdade.
 - **`push` × `replace`:** da home, a busca *adiciona* uma entrada no histórico (o "voltar" retorna à home); na própria página de busca, cada termo *substitui* a URL, para o "voltar" não passar letra por letra.
 - **Parâmetro de URL é entrada externa:** qualquer um pode digitar `?q=a&q=b`. O Zod valida antes de usar, e um valor estranho vira "sem termo" em vez de erro.
+- **O Next esconde a página anterior em vez de destruí-la** (Cache Components usa o `<Activity>` do React): por isso o "voltar" restaura tudo na hora, até a rolagem. O efeito colateral: o trailer continuou tocando depois de sair da página, porque `display: none` não para o som. A correção segue a documentação: a *limpeza* do efeito (que o React roda ao esconder) volta o componente para a capa e remove o player. Bug achado pelo dono do produto testando o app; o teste reproduz o problema escondendo o componente com o `<Activity>` real.
+- **Fachada do trailer:** a página mostra só a imagem do vídeo e um botão; o player do YouTube (pesado e com rastreamento) só é baixado no clique, pelo `youtube-nocookie.com`.
+- **"Não encontrado" com status 200:** com streaming, a resposta começa a ser enviada (status 200) antes de a TMDB dizer que o filme não existe. O Next então mostra a tela "Filme não encontrado" e adiciona `noindex`, para o Google não indexar. Um 404 de verdade exigiria consultar a TMDB antes de responder, deixando toda página de detalhes mais lenta. Decisão: aceitar o comportamento do Next (CA-08 ajustado).
+- **Ler a documentação muda o plano:** a spec pedia 404, e foi a documentação do Next que mostrou o limite antes de o código ir para o PR.
 
 ## Banco de dados
 
