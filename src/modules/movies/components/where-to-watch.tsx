@@ -27,17 +27,19 @@ export function WhereToWatch({
 
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
         {/* A API não tem link direto para o serviço: a TMDB pede que se use
-                a página dela, que tem todas as opções (D6). */}
-        <a
-          href={providers.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-sm font-medium text-primary hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-        >
-          Ver todas as opções na TMDB
-          <ExternalLink aria-hidden className="size-4" />
-          <span className="sr-only">(abre em nova aba)</span>
-        </a>
+            a página dela, que tem todas as opções (D6). */}
+        {providers.link && (
+          <a
+            href={providers.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-sm font-medium text-primary hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          >
+            Ver todas as opções na TMDB
+            <ExternalLink aria-hidden className="size-4" />
+            <span className="sr-only">(abre em nova aba)</span>
+          </a>
+        )}
         {/* Exigência da TMDB para usar estes dados (CA-13). */}
         <p className="text-muted-foreground">Dados de JustWatch</p>
       </div>

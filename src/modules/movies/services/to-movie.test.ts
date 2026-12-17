@@ -157,6 +157,15 @@ test('"grátis" junta os gratuitos e os com anúncios, sem repetir serviço', ()
   expect(watchProviders?.free.map((p) => p.name)).toEqual(['Tubi', 'Pluto TV'])
 })
 
+test('sem link válido, os serviços continuam e só o link some', () => {
+  const { watchProviders } = detailsWithProviders({
+    BR: { flatrate: [provider(8, 'Netflix', 1)] },
+  })
+
+  expect(watchProviders?.link).toBeNull()
+  expect(watchProviders?.subscription.map((p) => p.name)).toEqual(['Netflix'])
+})
+
 test.each([
   ['sem dados do Brasil', {}],
   ['Brasil sem nenhum serviço', { BR: { link: 'https://exemplo' } }],
@@ -188,4 +197,12 @@ test.each([
   },
 ])('filme $caso: obscuro = $obscure', ({ overrides, obscure }) => {
   expect(isObscure(toMovie(tmdbMovie(overrides), today))).toBe(obscure)
+})
+
+test('filme que estreia amanhã ainda é "lançamento futuro" às 23h30 em Brasília', () => {
+  const lateNight = new Date('2026-12-17T23:30:00-03:00')
+
+  const movie = toMovie(tmdbMovie({ release_date: '2026-12-18' }), lateNight)
+
+  expect(movie.isUpcoming).toBe(true)
 })

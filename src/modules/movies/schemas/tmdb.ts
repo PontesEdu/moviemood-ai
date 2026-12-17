@@ -44,7 +44,11 @@ const tmdbWatchProvidersSchema = z.object({
   results: z.object({
     BR: z
       .object({
-        link: z.string(),
+        // Vai para um href: só https. Inválido, some o link e a página continua.
+        link: z
+          .url({ protocol: /^https$/ })
+          .optional()
+          .catch(undefined),
         flatrate: z.array(tmdbWatchProviderSchema).optional(),
         free: z.array(tmdbWatchProviderSchema).optional(),
         ads: z.array(tmdbWatchProviderSchema).optional(),
