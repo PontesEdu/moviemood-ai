@@ -5,14 +5,21 @@ import type { CastMember, MovieDetails } from '../schemas/movie'
 import { formatRating, formatReleaseDate } from '../services/format'
 import { MovieGrid } from './movie-grid'
 import { TrailerPlayer } from './trailer-player'
+import { WhereToWatch } from './where-to-watch'
 
-/** Página de detalhes do filme (CA-07). Seções sem dados não aparecem. */
+/**
+ * Página de detalhes do filme (CA-07). Seções sem dados não aparecem, exceto
+ * "Onde assistir": não estar em streaming também é informação (spec 002, D7).
+ */
 export function MovieDetailsView({ movie }: { movie: MovieDetails }) {
   return (
     <>
       <MovieHeader movie={movie} />
 
       <div className="mx-auto flex max-w-6xl flex-col gap-12 px-4 pb-4 sm:px-6">
+        <DetailsSection title="Onde assistir">
+          <WhereToWatch providers={movie.watchProviders} />
+        </DetailsSection>
         {movie.trailer && (
           <DetailsSection title="Trailer">
             <div className="max-w-3xl">
