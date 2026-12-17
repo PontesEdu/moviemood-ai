@@ -77,7 +77,9 @@ test('monta os detalhes com duração, gêneros, elenco, trailer e semelhantes',
           },
         ],
       },
-      similar: { results: Array.from({ length: 15 }, () => tmdbMovie()) },
+      recommendations: {
+        results: Array.from({ length: 15 }, () => tmdbMovie()),
+      },
     },
     today,
   )

@@ -33,7 +33,7 @@ export async function fetchMovieDetails(id: number) {
 
   const path = `/movie/${id}`
   const response = await tmdbFetch(path, {
-    append_to_response: 'credits,videos,similar',
+    append_to_response: 'credits,videos,recommendations',
     // Vídeos em português ou inglês, para a escolha do trailer (CA-09).
     include_video_language: 'pt,en',
   })

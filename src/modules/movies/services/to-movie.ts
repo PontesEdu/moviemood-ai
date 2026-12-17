@@ -44,7 +44,9 @@ export function toMovieDetails(
       profilePath: person.profile_path,
     })),
     trailer: pickTrailer(raw.videos.results),
-    similar: raw.similar.results
+    // "Quem viu também gostou" da TMDB: bem mais relevante que o endpoint
+    // `similar`, que compara só gêneros e palavras-chave.
+    similar: raw.recommendations.results
       .slice(0, MAX_SIMILAR)
       .map((movie) => toMovie(movie, today)),
   }

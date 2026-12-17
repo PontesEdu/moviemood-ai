@@ -25,7 +25,7 @@ const details = {
   genres: [{ id: 878, name: 'Ficção científica' }],
   credits: { cast: [] },
   videos: { results: [] },
-  similar: { results: [] },
+  recommendations: { results: [] },
 }
 
 // Simula a resposta da TMDB substituindo o fetch global.
@@ -77,7 +77,7 @@ describe('acesso à TMDB', () => {
 
     const url = requestedUrl(fetchMock)
     expect(url.searchParams.get('append_to_response')).toBe(
-      'credits,videos,similar',
+      'credits,videos,recommendations',
     )
     expect(result?.runtime).toBe(155)
   })
