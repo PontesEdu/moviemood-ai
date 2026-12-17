@@ -1,4 +1,5 @@
 import type { DiscoverFilters } from '../schemas/discover'
+import { toBrazilIsoDate } from './format'
 
 /**
  * Piso de votos em /descobrir (spec 002, D4 e CA-05). Sem ele, ordenar por nota
@@ -31,7 +32,7 @@ export function toTmdbDiscoverParams(
   filters: DiscoverFilters,
   today: Date,
 ): Record<string, string> {
-  const todayIso = today.toISOString().slice(0, 10)
+  const todayIso = toBrazilIsoDate(today)
   const period = releasePeriod(filters.decada)
   // Só filmes já lançados (CA-06): o período nunca termina depois de hoje.
   const releasedUntil = period.to && period.to < todayIso ? period.to : todayIso

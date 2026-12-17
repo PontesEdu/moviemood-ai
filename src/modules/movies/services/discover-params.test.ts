@@ -93,3 +93,11 @@ test('"mais antigos" ordena pela data de estreia, do mais antigo', () => {
     toTmdbDiscoverParams({ ...noFilters, ordem: 'antigos' }, today).sort_by,
   ).toBe('primary_release_date.asc')
 })
+
+test('às 23h30 em Brasília, "hoje" ainda é o dia de Brasília (CA-06)', () => {
+  const lateNight = new Date('2026-12-17T23:30:00-03:00')
+
+  expect(
+    toTmdbDiscoverParams(noFilters, lateNight)['primary_release_date.lte'],
+  ).toBe('2026-12-17')
+})

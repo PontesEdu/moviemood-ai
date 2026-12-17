@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import {
   formatRating,
+  toBrazilIsoDate,
   formatReleaseDate,
   formatRuntime,
   normalizeSearchQuery,
@@ -50,4 +51,18 @@ describe('formatRating', () => {
 
 test('formatReleaseDate mostra a data de estreia no padrão brasileiro', () => {
   expect(formatReleaseDate('2027-03-01')).toBe('01/03/2027')
+})
+
+describe('dia de hoje no horário de Brasília', () => {
+  test('às 23h30 em Brasília ainda é o mesmo dia (em UTC já seria o seguinte)', () => {
+    expect(toBrazilIsoDate(new Date('2026-12-17T23:30:00-03:00'))).toBe(
+      '2026-12-17',
+    )
+  })
+
+  test('meia-noite em Brasília já é o dia seguinte', () => {
+    expect(toBrazilIsoDate(new Date('2026-12-18T00:00:00-03:00'))).toBe(
+      '2026-12-18',
+    )
+  })
 })
