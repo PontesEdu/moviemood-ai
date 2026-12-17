@@ -29,3 +29,14 @@ export function normalizeSearchQuery(
     .trim()
   return query.length >= MIN_QUERY_LENGTH ? query : null
 }
+
+/** Formata a nota no padrão brasileiro: 7.8 → "7,8". */
+export function formatRating(rating: number): string {
+  return rating.toLocaleString('pt-BR', { maximumFractionDigits: 1 })
+}
+
+/** Formata a data de estreia (AAAA-MM-DD) como "01/03/2027", sem conversão de fuso. */
+export function formatReleaseDate(releaseDate: string): string {
+  const [year, month, day] = releaseDate.split('-')
+  return `${day}/${month}/${year}`
+}

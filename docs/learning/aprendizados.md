@@ -32,6 +32,10 @@ Registro curto do que aprendi construindo o MovieMood AI: conceitos, decisões e
 - **Serverless também tem limite de tempo por execução.** O streaming ajuda nas rotas de IA, porque a resposta começa a chegar logo.
 - **Fonte única da verdade:** modelo de IA num registro central, cores em design tokens. Mudar = editar um lugar só.
 
+- **Build que busca dados:** com Cache Components, o Next monta a home *durante o build* já com os filmes, e ela é atualizada a cada hora. Por isso o build (local, no CI e na Vercel) precisa do token da TMDB, e um erro da TMDB no build derruba o build, mesmo com error boundary. Isso não foi previsto no plano: apareceu ao simular o build do CI antes de abrir o PR.
+- **Error boundary por seção (`catchError`):** se a TMDB falhar numa seção, só ela mostra "Tentar de novo"; o resto da página continua. Junto com o `<Suspense>`, cada seção tem os próprios estados de carregando e de erro.
+- **Imagens sem o otimizador da Vercel:** um *loader* do `next/image` escolhe um dos tamanhos que a TMDB já serve (w342, w780…) para a largura da tela.
+
 ## Banco de dados
 
 - **`@@unique([userId, tmdbId])`** impede o mesmo filme duas vezes para o mesmo usuário. **`onDelete: Cascade`** apaga os registros do usuário quando ele é apagado. São coisas diferentes.
@@ -53,6 +57,8 @@ Registro curto do que aprendi construindo o MovieMood AI: conceitos, decisões e
 - **Tokens:** a IA cobra por pedaços de texto, com preço de entrada e preço de saída (a saída é mais cara).
 - **Modelo pequeno primeiro.** O Haiku custa ~20x menos que o Sonnet. Subir de modelo só quando os testes mostrarem que a qualidade não basta.
 - **Testar IA:** o código ao redor da IA é testado com um modelo falso (previsível e de graça); a qualidade das respostas é medida com evals.
+
+- **Segredo no CI não é vazamento:** os segredos do GitHub ficam num cofre criptografado, ninguém lê o valor de volta, aparecem como `***` nos logs e não são entregues a PRs de forks. Vazar é a chave aparecer no código, no navegador ou num log. O CI usa só o token da TMDB (leitura) e um Postgres descartável; a chave do banco de produção vai existir só na Vercel.
 
 ## Testes
 

@@ -1,5 +1,10 @@
 import { describe, expect, test } from 'vitest'
-import { formatRuntime, normalizeSearchQuery } from './format'
+import {
+  formatRating,
+  formatReleaseDate,
+  formatRuntime,
+  normalizeSearchQuery,
+} from './format'
 
 describe('formatRuntime', () => {
   test.each([
@@ -32,4 +37,17 @@ describe('normalizeSearchQuery (CA-05)', () => {
   test('corta termos com mais de 100 caracteres', () => {
     expect(normalizeSearchQuery('x'.repeat(150))).toHaveLength(100)
   })
+})
+
+describe('formatRating', () => {
+  test.each([
+    [7.8, '7,8'],
+    [8, '8'],
+  ])('formata a nota %d como "%s"', (rating, expected) => {
+    expect(formatRating(rating)).toBe(expected)
+  })
+})
+
+test('formatReleaseDate mostra a data de estreia no padrão brasileiro', () => {
+  expect(formatReleaseDate('2027-03-01')).toBe('01/03/2027')
 })

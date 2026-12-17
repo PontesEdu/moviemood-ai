@@ -53,4 +53,10 @@ jobs:
       # Formatação, lint, tipos e testes (o .env.test aponta para o Postgres acima).
       - run: pnpm check
 
+      # O build monta a home com dados reais da TMDB (Cache Components), então
+      # precisa do token. Ele vem do cofre de segredos do GitHub: nunca aparece
+      # nos logs (vira ***) e não é entregue a PRs de forks.
       - run: pnpm build
+        env:
+          TMDB_READ_TOKEN: ${{ secrets.TMDB_READ_TOKEN }}
+          DATABASE_URL: postgresql://moviemood:moviemood@localhost:5432/moviemood_test
