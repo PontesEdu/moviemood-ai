@@ -1,4 +1,6 @@
+import Link from 'next/link'
 import { Suspense } from 'react'
+import { buttonVariants } from '@/components/ui/button'
 import { searchParamsSchema } from '../schemas/search'
 import { normalizeSearchQuery } from '../services/format'
 import { searchMovies } from '../services/movies'
@@ -28,23 +30,43 @@ async function SearchResults({ searchParams }: { searchParams: SearchParams }) {
 
   if (!query) {
     return (
-      <p className="text-muted-foreground">
-        Digite pelo menos 2 letras para buscar um filme pelo título.
-      </p>
+      <div className="flex flex-col items-start gap-4">
+        <p className="text-muted-foreground">
+          Digite pelo menos 2 letras para buscar um filme pelo título.
+        </p>
+        <BackToHomeLink />
+      </div>
     )
   }
 
   const movies = await searchMovies(query)
 
+  if (movies.length === 0) {
+    return (
+      <div className="flex flex-col items-start gap-4">
+        {/* role="status": o leitor de tela anuncia o resultado de cada busca. */}
+        <p role="status" className="text-muted-foreground">
+          {`Nenhum filme encontrado para "${query}". Confira a grafia ou tente outro título.`}
+        </p>
+        <BackToHomeLink />
+      </div>
+    )
+  }
+
   return (
     <>
-      {/* role="status": o leitor de tela anuncia o resultado de cada busca. */}
       <p role="status" className="mb-6 text-muted-foreground">
-        {movies.length === 0
-          ? `Nenhum filme encontrado para "${query}". Confira a grafia ou tente outro título.`
-          : `Resultados para "${query}"`}
+        {`Resultados para "${query}"`}
       </p>
-      {movies.length > 0 && <MovieGrid movies={movies} />}
+      <MovieGrid movies={movies} />
     </>
+  )
+}
+
+function BackToHomeLink() {
+  return (
+    <Link href="/" className={buttonVariants({ variant: 'outline' })}>
+      Voltar para o início
+    </Link>
   )
 }
