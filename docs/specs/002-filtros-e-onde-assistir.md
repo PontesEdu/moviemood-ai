@@ -172,5 +172,5 @@ Fluxo igual ao da spec 001: página (servidor) → serviço com `"use cache"` �
 
 1. Dados: discover, gêneros e watch/providers na camada da TMDB, com testes. ✅ PR #21
 2. Página `/descobrir` com filtros, paginação, link no cabeçalho e E2E. ✅ PR #22
-3. Atalhos de humor na home, com E2E.
+3. Atalhos de humor na home, com E2E. ✅ PR #23
 4. "Onde assistir" nos detalhes e busca sem obscuros, com E2E.
