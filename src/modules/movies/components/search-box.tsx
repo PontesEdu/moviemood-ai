@@ -11,7 +11,7 @@ const SEARCH_DELAY_MS = 300
 
 /**
  * Campo de busca do cabeçalho (spec 001, D4).
- * - Enter envia o formulário para /busca?q=... (funciona até sem JavaScript).
+ * - Enter envia o formulário para /busca?q=... (um GET nativo).
  * - Enquanto digita, a URL é atualizada 300 ms depois da última tecla (CA-03),
  *   e só para termos válidos (CA-05). Na página de busca, apagar o termo
  *   (inclusive pelo X do campo) tira os resultados antigos.
@@ -45,7 +45,7 @@ export function SearchBox() {
       role="search"
       // Enter já navega: cancela a busca pendente para não buscar duas vezes.
       onSubmit={() => clearTimeout(timer.current)}
-      className="relative w-full max-w-sm"
+      className="relative w-full sm:max-w-sm"
     >
       <label htmlFor="busca" className="sr-only">
         Buscar filmes
