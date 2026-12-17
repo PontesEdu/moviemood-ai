@@ -55,7 +55,6 @@ As ferramentas de IA entram quando houver necessidade real. As que estão em uso
 - **Acessibilidade da busca:** conferir com um leitor de tela (NVDA) se o resultado de cada busca é anunciado; o aviso (`role="status"`) é recriado a cada busca e alguns leitores podem não anunciá-lo. Teste automático não substitui um leitor de tela real: conferir à mão com o NVDA.
 - **"Hoje" calculado em UTC:** entre 21h e meia-noite de Brasília, o app já considera o dia seguinte (afeta "lançamento futuro" e "mais recentes" por no máximo um dia). Corrigir num PR pequeno, nos dois lugares (`to-movie.ts` e `discover-params.ts`).
 - **Estado de erro da página de detalhes:** quando a TMDB falha, a página fica sem título (`h1`) e a mensagem fala "os filmes" no plural. Ajustar num PR pequeno (mexe no error boundary usado também na home e na busca).
-- **Campo de busca no celular:** em 360 px o texto de exemplo aparece cortado ("Buscar filn"). Ajuste visual num PR pequeno.
 - **Aviso de peer dependency do ESLint 10** com plugins do `eslint-config-next`: acompanhar as atualizações.
 - **Pasta local:** o dono do produto vai renomear a pasta para `moviemood-ai` mais tarde. O projeto continua no OneDrive por decisão dele.
 
