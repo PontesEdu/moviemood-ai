@@ -52,7 +52,7 @@ Ferramenta de IA também é código: custa contexto, tempo e manutenção. Um co
    - **Subagent:** análise que lê muitos arquivos ou precisa de olhar independente. Subagents funcionam melhor para *analisar* do que para *fazer*.
    - **MCP:** acesso a um sistema externo (navegador, banco).
    - **`CLAUDE.md`:** contexto de sempre, curto (menos de 200 linhas).
-4. **Retrospectiva ao fim de cada spec:** o que ajudou fica, o que não foi usado sai. A primeira: [spec 001](retrospectives/spec-001.md) (saíram a revisão automática no GitHub, a skill `/entregar-pr` e o MCP do Playwright).
+4. **Retrospectiva ao fim de cada spec:** o que ajudou fica, o que não foi usado sai. A primeira: [spec 001](retrospectives/spec-001.md) (saíram a revisão automática no GitHub, a skill `/entregar-pr` e o MCP do Playwright). A segunda: [spec 002](retrospectives/spec-002.md) (nenhuma ferramenta nova; o passo de conferência passou a exigir rodar os critérios de comportamento).
 
 ## Próximas ferramentas (quando a necessidade chegar)
 
