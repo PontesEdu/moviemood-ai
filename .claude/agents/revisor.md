@@ -51,4 +51,6 @@ Leia o código pedido, os testes ao lado (`*.test.ts(x)`) e os critérios de ace
 
 Para cada achado: o comportamento, o risco em uma frase e **onde testar**: unidade, componente, E2E (Playwright) ou só manual. Siga o `CLAUDE.md`: componente de servidor `async` só se cobre com E2E, e nada de mock do Prisma.
 
+Trabalhe com o que o projeto já tem: **não proponha variável, dependência, ferramenta ou mudança de arquitetura nova para viabilizar um teste.** Se achar que só assim dá para testar algo, diga isso em uma frase, como decisão para o dono do produto.
+
 **No máximo 5 achados**, do mais arriscado para o menos. Se a cobertura está boa, diga isso em uma frase. Não liste o que já está testado.
