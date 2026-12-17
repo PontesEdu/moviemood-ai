@@ -7,8 +7,8 @@ Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 ## Situação atual
 
 - **Fase atual:** Fase 3 (Funcionalidades do MVP). A Fase 2 terminou.
-- **Último PR mergeado:** #18, testes E2E (spec 001, PR 5 de 5). **A spec 001 está concluída.**
-- **Próximo passo:** retrospectiva da spec 001 (processo e ferramentas de IA: o que ajudou, o que sobrou). Depois, a spec 002 (filtros e onde assistir).
+- **Último PR mergeado:** #19, retrospectiva da spec 001. **A spec 001 está concluída** (PR 5 de 5: #18).
+- **Próximo passo:** spec 002, filtros e onde assistir (RF-03, RF-05): escrever a spec. A [retrospectiva da spec 001](retrospectives/spec-001.md) está feita.
 
 ## Fases
 

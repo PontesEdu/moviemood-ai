@@ -20,7 +20,7 @@ Telas, rotas e estados (carregando, vazio, erro).
 
 ## Critérios de aceite
 
-Cada critério é verificável e vira pelo menos um teste.
+Cada critério é verificável e vira pelo menos um teste. Antes de aprovar a spec, confira na documentação do framework (Next.js em `node_modules/next/dist/docs/`) que cada critério é possível do jeito descrito.
 
 - **CA-01:** Dado …, quando …, então …
 
