@@ -1,0 +1,40 @@
+import { expect, test } from '@playwright/test'
+
+// Roda no projeto "tmdb-fora-do-ar" (playwright.config.ts): a segunda cópia do
+// app, cujo token a TMDB recusa (CA-11). A seção afetada mostra o erro e o
+// resto da página continua funcionando.
+// A home fica de fora: ela é montada no build, com dados reais, então esta
+// cópia nunca mostra o erro nela.
+
+const ERROR_MESSAGE = 'Não foi possível carregar os filmes agora.'
+
+test('na busca, mostra o erro e mantém a página funcionando', async ({
+  page,
+}) => {
+  await page.goto('/busca?q=duna')
+
+  // O Next também tem um role="alert" (o anunciador de rotas): filtra o nosso.
+  await expect(
+    page.getByRole('alert').filter({ hasText: ERROR_MESSAGE }),
+  ).toBeVisible()
+  await expect(
+    page.getByRole('button', { name: 'Tentar de novo' }),
+  ).toBeVisible()
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Buscar filmes' }),
+  ).toBeVisible()
+  await expect(
+    page.getByRole('searchbox', { name: 'Buscar filmes' }),
+  ).toBeVisible()
+})
+
+test('nos detalhes, mostra o erro em vez de quebrar a página', async ({
+  page,
+}) => {
+  await page.goto('/filme/438631')
+
+  await expect(
+    page.getByRole('alert').filter({ hasText: ERROR_MESSAGE }),
+  ).toBeVisible()
+  await expect(page).toHaveTitle('MovieMood AI')
+})
