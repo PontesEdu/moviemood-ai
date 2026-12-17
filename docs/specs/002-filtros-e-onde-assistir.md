@@ -1,6 +1,6 @@
 # Spec 002: Filtros e onde assistir
 
-- **Status:** Aprovada (em implementação)
+- **Status:** Implementada
 - **Requisitos:** RF-01 (atalhos de humor), RF-03, RF-05, RNF-01, RNF-05, RNF-06, RNF-07, RNF-10, RNF-11
 - **ADRs relacionados:** 0002 (Next.js, módulos), 0003 (sem recursos exclusivos da Vercel), 0007 (testes), 0008 (UI)
 
@@ -77,7 +77,7 @@ Qualquer pessoa, sem conta, encontra filmes combinando gênero, década, duraç�
 
 **Onde assistir**
 
-- **CA-11:** A página de detalhes mostra os serviços do Brasil agrupados em Assinatura, Grátis, Alugar e Comprar, cada um com logo (com `alt`) e nome. Grupos vazios não aparecem.
+- **CA-11:** A página de detalhes mostra os serviços do Brasil agrupados em Assinatura, Grátis, Alugar e Comprar, cada um com logo e nome. Grupos vazios não aparecem. *Ajustado no PR 4:* o logo é decorativo (`alt` vazio), porque o nome aparece ao lado; com `alt` igual ao nome, o leitor de tela leria o nome duas vezes.
 - **CA-12:** "Ver todas as opções" leva à página do filme na TMDB, em nova aba.
 - **CA-13:** A seção mostra "Dados de JustWatch" (exigência da TMDB para usar esses dados).
 - **CA-14:** Filme sem nenhuma opção no Brasil mostra a mensagem do estado "Filme sem opções no Brasil".
@@ -143,7 +143,7 @@ src/modules/movies/
   schemas/tmdb.ts               → + schemas de discover, gêneros e watch/providers
   services/movies.ts            → + discoverMovies(filtros), getGenres() com cache
   services/to-movie.ts          → toMovieDetails passa a trazer watchProviders (só o Brasil, em grupos)
-  components/discover-filters.tsx, discover-results.tsx, mood-shortcuts.tsx, watch-providers.tsx
+  components/discover-filters.tsx, discover-results.tsx, mood-shortcuts.tsx, where-to-watch.tsx
 src/components/header.tsx       → link "Descobrir"
 ```
 
@@ -173,4 +173,4 @@ Fluxo igual ao da spec 001: página (servidor) → serviço com `"use cache"` �
 1. Dados: discover, gêneros e watch/providers na camada da TMDB, com testes. ✅ PR #21
 2. Página `/descobrir` com filtros, paginação, link no cabeçalho e E2E. ✅ PR #22
 3. Atalhos de humor na home, com E2E. ✅ PR #23
-4. "Onde assistir" nos detalhes e busca sem obscuros, com E2E.
+4. "Onde assistir" nos detalhes e busca sem obscuros, com E2E. ✅ PR #24
