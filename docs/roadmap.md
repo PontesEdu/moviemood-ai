@@ -8,7 +8,7 @@ Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 
 - **Fase atual:** Fase 3 (Funcionalidades do MVP). A Fase 2 terminou.
 - **Último PR mergeado:** #19, retrospectiva da spec 001. **A spec 001 está concluída** (PR 5 de 5: #18).
-- **Próximo passo:** spec 002, filtros e onde assistir (RF-03, RF-05): escrever a spec. A [retrospectiva da spec 001](retrospectives/spec-001.md) está feita.
+- **Próximo passo:** aprovar a [spec 002](specs/002-filtros-e-onde-assistir.md) (filtros, atalhos de humor e onde assistir); depois, implementar em 4 PRs.
 
 ## Fases
 
@@ -38,7 +38,7 @@ Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 A ordem será confirmada com o dono do produto. Cada funcionalidade começa por uma spec em `docs/specs/`.
 
 1. Descoberta básica: home, busca e detalhes (RF-01, RF-02, RF-04): [spec 001](specs/001-descoberta-basica.md) ✅
-2. Filtros e onde assistir (RF-03, RF-05)
+2. Filtros e onde assistir (RF-03, RF-05): [spec 002](specs/002-filtros-e-onde-assistir.md), em revisão
 3. Contas com Google e GitHub (RF-07)
 4. Watchlist e "já assisti" (RF-08, RF-09)
 5. **"Descreva seu momento"**: primeira funcionalidade de IA (RF-11, RF-12, RF-14)
