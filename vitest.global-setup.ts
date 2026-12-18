@@ -8,7 +8,7 @@ export function setup() {
   const databaseUrl = process.env.DATABASE_URL ?? ''
 
   // Trava: nunca migrar um banco que não seja o de testes.
-  if (new URL(databaseUrl).pathname !== '/moviemood_test') {
+  if (!databaseUrl || new URL(databaseUrl).pathname !== '/moviemood_test') {
     throw new Error(
       'Os testes só podem migrar o banco moviemood_test. Confira o DATABASE_URL.',
     )

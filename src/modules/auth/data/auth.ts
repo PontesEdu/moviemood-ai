@@ -8,7 +8,7 @@ import { env } from '@/lib/env'
 // Contas do MovieMood AI (spec 003, ADR-0005): Better Auth com sessões no
 // nosso Postgres e login só por Google e GitHub.
 // As opções ficam separadas porque os testes criam uma segunda instância com
-// o plugin de testes da Better Auth (auth-test.ts), que não pode ir para produção.
+// o plugin de testes da Better Auth (test-auth.ts), que não pode ir para produção.
 export const authOptions = {
   baseURL: env.BETTER_AUTH_URL,
   secret: env.BETTER_AUTH_SECRET,

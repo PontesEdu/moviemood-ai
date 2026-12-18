@@ -1,6 +1,7 @@
 import { isAPIError } from 'better-auth/api'
 import { afterAll, beforeEach, describe, expect, test } from 'vitest'
 import { db } from '@/lib/db'
+import { env } from '@/lib/env'
 import { auth } from './auth'
 import { testAuth } from './test-auth'
 
@@ -8,7 +9,8 @@ import { testAuth } from './test-auth'
 // de testes. As sessões são criadas pelo plugin de testes, sem passar pelo Google.
 
 const test_ = (await testAuth.$context).test
-const BASE_URL = 'http://localhost:3000'
+// O mesmo endereço que a aplicação usa (no CI ele é outro que o do .env.test).
+const BASE_URL = env.BETTER_AUTH_URL
 
 async function createLoggedInUser(email: string) {
   const user = await test_.saveUser(test_.createUser({ email, name: email }))
@@ -71,13 +73,15 @@ describe('entrar (CA-01, CA-02, CA-05)', () => {
   })
 
   test.each([
-    'https://site-malicioso.example/roubar',
-    '//site-malicioso.example',
+    { field: 'callbackURL', url: 'https://site-malicioso.example/roubar' },
+    { field: 'callbackURL', url: '//site-malicioso.example' },
+    { field: 'callbackURL', url: '/\\site-malicioso.example' },
+    { field: 'errorCallbackURL', url: 'https://site-malicioso.example/erro' },
   ])(
-    'recusa voltar para outro site (%s): proteção contra open redirect',
-    async (callbackURL) => {
+    'recusa voltar para outro site pelo $field ($url): proteção contra open redirect',
+    async ({ field, url }) => {
       const response = await auth.handler(
-        signInRequest({ provider: 'github', callbackURL }),
+        signInRequest({ provider: 'github', [field]: url }),
       )
 
       expect(response.status).toBe(403)
@@ -88,22 +92,25 @@ describe('entrar (CA-01, CA-02, CA-05)', () => {
 describe('CSRF', () => {
   // A Better Auth só confere a origem quando a requisição leva cookies: sem
   // cookie, não há sessão para outro site usar (e o CORS não deixa ler a resposta).
-  test('recusa uma ação de outro site que leva o cookie de sessão', async () => {
-    const { headers } = await createLoggedInUser('ana@exemplo.com')
-    const fromOtherSite = new Request(`${BASE_URL}/api/auth/sign-out`, {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        origin: 'https://site-malicioso.example',
-        cookie: headers.get('cookie') ?? '',
-      },
-      body: '{}',
-    })
+  test.each(['sign-out', 'delete-user'])(
+    'recusa /%s vindo de outro site com o cookie de sessão',
+    async (route) => {
+      const { headers } = await createLoggedInUser('ana@exemplo.com')
+      const fromOtherSite = new Request(`${BASE_URL}/api/auth/${route}`, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          origin: 'https://site-malicioso.example',
+          cookie: headers.get('cookie') ?? '',
+        },
+        body: '{}',
+      })
 
-    const response = await auth.handler(fromOtherSite)
+      const response = await auth.handler(fromOtherSite)
 
-    expect(response.status).toBe(403)
-  })
+      expect(response.status).toBe(403)
+    },
+  )
 })
 
 describe('sair (CA-04)', () => {
