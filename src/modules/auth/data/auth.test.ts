@@ -54,6 +54,18 @@ describe('cookies e tokens (CA-10)', () => {
   })
 })
 
+describe('mesmo e-mail no Google e no GitHub', () => {
+  test('a configuração só liga contas com e-mail verificado e nunca e-mails diferentes', async () => {
+    const { options } = await auth.$context
+
+    expect(options.account?.accountLinking).toEqual({
+      enabled: true,
+      trustedProviders: [],
+      allowDifferentEmails: false,
+    })
+  })
+})
+
 describe('entrar (CA-01, CA-02, CA-05)', () => {
   test('aceita a página de volta e a de erro, e manda para o Google', async () => {
     const response = await auth.handler(

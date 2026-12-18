@@ -27,6 +27,16 @@ export const authOptions = {
     // Não usamos os tokens dos provedores; se o banco vazar, eles não servem
     // para nada criptografados (spec 003, D7). Por padrão vão em texto puro.
     encryptOAuthTokens: true,
+    // Mesma pessoa, mesmo e-mail, no Google e no GitHub: as contas se ligam ao
+    // mesmo usuário só se o e-mail estiver verificado nos dois lados (no provedor
+    // e no usuário que já existe). Nenhum provedor é aceito sem verificar o
+    // e-mail, e e-mails diferentes nunca se ligam (evita tomada de conta).
+    // É o padrão da Better Auth, declarado para uma atualização não mudar em silêncio.
+    accountLinking: {
+      enabled: true,
+      trustedProviders: [],
+      allowDifferentEmails: false,
+    },
   },
   user: {
     // Excluir a conta (RNF-08). Para quem entra por OAuth, a Better Auth exige
