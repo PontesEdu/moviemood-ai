@@ -74,6 +74,7 @@ Registro curto do que aprendi construindo o MovieMood AI: conceitos, decisões e
 - **Modelo pequeno primeiro.** O Haiku custa ~20x menos que o Sonnet. Subir de modelo só quando os testes mostrarem que a qualidade não basta.
 - **Testar IA:** o código ao redor da IA é testado com um modelo falso (previsível e de graça); a qualidade das respostas é medida com evals.
 
+- **CI dentro de uma imagem Docker pronta:** o job do CI roda na imagem oficial do Playwright, que já traz o Chromium e os pacotes do Linux. Antes, instalar esses pacotes dependia de um espelho do Ubuntu que às vezes ficava lento (5 minutos a 117 kB/s). Dentro do container, os serviços (o Postgres) são encontrados pelo nome (`db`), não por `localhost`. A versão da imagem precisa ser a mesma do `@playwright/test`.
 - **Segredo no CI não é vazamento:** os segredos do GitHub ficam num cofre criptografado, ninguém lê o valor de volta, aparecem como `***` nos logs e não são entregues a PRs de forks. Vazar é a chave aparecer no código, no navegador ou num log. O CI usa só o token da TMDB (leitura) e um Postgres descartável; a chave do banco de produção vai existir só na Vercel.
 
 ## Testes
