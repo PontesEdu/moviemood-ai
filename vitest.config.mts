@@ -17,6 +17,8 @@ export default defineConfig({
     },
   },
   test: {
+    // Aplica as migrações no banco de testes antes de tudo.
+    globalSetup: ['./vitest.global-setup.ts'],
     projects: [
       {
         // Regras de negócio e código de servidor: *.test.ts
@@ -24,6 +26,9 @@ export default defineConfig({
         test: {
           name: 'server',
           environment: 'node',
+          // Os testes de integração usam o mesmo banco: um arquivo por vez,
+          // para um não apagar os dados do outro no meio do teste.
+          fileParallelism: false,
           include: ['src/**/*.test.ts'],
         },
       },
