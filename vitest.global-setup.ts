@@ -14,5 +14,13 @@ export function setup() {
     )
   }
 
-  execSync('pnpm exec prisma migrate deploy', { stdio: 'pipe' })
+  try {
+    execSync('pnpm exec prisma migrate deploy', { stdio: 'pipe' })
+  } catch (error) {
+    // Mostra o motivo real (ex.: o Postgres não está no ar: rode `pnpm db:up`).
+    const stderr = (error as { stderr?: Buffer }).stderr?.toString()
+    throw new Error(`Falha ao migrar o banco de testes.\n${stderr ?? ''}`, {
+      cause: error,
+    })
+  }
 }
