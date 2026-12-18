@@ -19,6 +19,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
+    # O job roda dentro da imagem oficial do Playwright, que já traz o Chromium e
+    # os pacotes do Linux de que ele precisa (docs: playwright.dev/docs/ci,
+    # "Via Containers"). Sem ela, instalar esses pacotes às vezes levava 5 minutos.
+    # A versão da imagem tem que ser a mesma do @playwright/test no pnpm-lock.yaml:
+    # ao atualizar o Playwright, atualize a imagem junto.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+      options: --user 1001
+
+    # Dentro do container, o Postgres é encontrado pelo nome do serviço (db), não
+    # por localhost. Esta variável vence a do .env.test, que continua valendo
+    # para quem roda os testes na própria máquina.
+    env:
+      DATABASE_URL: postgresql://moviemood:moviemood@db:5432/moviemood_test
+
     # Postgres real para os testes de integração (ADR-0007), igual ao docker-compose.yml.
     services:
       db:
@@ -27,8 +42,6 @@ jobs:
           POSTGRES_USER: moviemood
           POSTGRES_PASSWORD: moviemood
           POSTGRES_DB: moviemood_test
-        ports:
-          - 5432:5432
         options: >-
           --health-cmd "pg_isready -U moviemood -d moviemood_test"
           --health-interval 2s
@@ -50,7 +63,7 @@ jobs:
       # O postinstall gera o cliente do Prisma.
       - run: pnpm install --frozen-lockfile
 
-      # Formatação, lint, tipos e testes (o .env.test aponta para o Postgres acima).
+      # Formatação, lint, tipos e testes (com o Postgres do serviço db).
       - run: pnpm check
 
       # O build monta a home com dados reais da TMDB (Cache Components), então
@@ -59,15 +72,12 @@ jobs:
       - run: pnpm build
         env:
           TMDB_READ_TOKEN: ${{ secrets.TMDB_READ_TOKEN }}
-          DATABASE_URL: postgresql://moviemood:moviemood@localhost:5432/moviemood_test
 
-      # Testes E2E (Playwright) contra o build acima e a TMDB real. Só o Chromium.
-      - run: pnpm exec playwright install --with-deps chromium
-
+      # Testes E2E (Playwright) contra o build acima e a TMDB real. O Chromium
+      # já vem na imagem do container: não há o que instalar.
       - run: pnpm exec playwright test
         env:
           TMDB_READ_TOKEN: ${{ secrets.TMDB_READ_TOKEN }}
-          DATABASE_URL: postgresql://moviemood:moviemood@localhost:5432/moviemood_test
 
       # Se um teste falhar, guarda o trace (o que o navegador viu, passo a passo)
       # para investigar. Só tem a rede do navegador, que nunca recebe o token.
