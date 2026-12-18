@@ -4,6 +4,14 @@ import { z } from 'zod'
 const envSchema = z.object({
   TMDB_READ_TOKEN: z.string().trim().min(1),
   DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
+  // Contas (spec 003, Better Auth). O segredo assina os cookies de sessão e
+  // criptografa os tokens dos provedores: no mínimo 32 caracteres.
+  BETTER_AUTH_SECRET: z.string().min(32),
+  BETTER_AUTH_URL: z.url({ protocol: /^https?$/ }),
+  GOOGLE_CLIENT_ID: z.string().trim().min(1),
+  GOOGLE_CLIENT_SECRET: z.string().trim().min(1),
+  GITHUB_CLIENT_ID: z.string().trim().min(1),
+  GITHUB_CLIENT_SECRET: z.string().trim().min(1),
 })
 
 export type Env = z.infer<typeof envSchema>
