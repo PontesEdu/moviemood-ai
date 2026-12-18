@@ -16,7 +16,7 @@ Uma spec descreve **uma funcionalidade** antes de ela ser construída: o que o u
 |---|---|---|---|
 | [001](001-descoberta-basica.md) | Descoberta básica: home, busca e detalhes | RF-01, RF-02, RF-04 | Implementada |
 | [002](002-filtros-e-onde-assistir.md) | Filtros e onde assistir | RF-01 (atalhos de humor), RF-03, RF-05 | Implementada |
-| [003](003-contas.md) | Contas com Google e GitHub | RF-07 | Rascunho |
+| [003](003-contas.md) | Contas com Google e GitHub | RF-07 | Aprovada (em implementação) |
 
 ## Modelo
 

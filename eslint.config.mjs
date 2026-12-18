@@ -34,6 +34,26 @@ const eslintConfig = defineConfig([
       ],
     },
   },
+  // Spec 003: a instância da Better Auth com o plugin de testes cria sessões de
+  // qualquer usuário; se fosse importada pelo app, seria uma porta aberta.
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/**/*.test.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: 'test-auth$',
+              message:
+                'test-auth tem o plugin de testes da Better Auth: só pode ser importado por testes.',
+            },
+          ],
+        },
+      ],
+    },
+  },
   globalIgnores([
     // Pastas que o eslint-config-next ignora por padrão
     '.next/**',

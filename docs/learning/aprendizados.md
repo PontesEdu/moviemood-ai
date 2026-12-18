@@ -54,11 +54,20 @@ Registro curto do que aprendi construindo o MovieMood AI: conceitos, decisões e
 
 ## Banco de dados
 
+- **Migração versionada na prática:** a CLI da Better Auth gerou as tabelas no `schema.prisma`; `pnpm db:migrate --name add_auth` criou a pasta `prisma/migrations/<data>_add_auth/` com o SQL. Essa pasta vai para o Git: qualquer banco (o de testes, o do CI, o de produção) chega ao mesmo formato aplicando as migrações em ordem.
+- **O banco de testes recebe as migrações antes dos testes:** o `globalSetup` do Vitest roda `prisma migrate deploy` uma vez, e se recusa a migrar qualquer banco que não seja o `moviemood_test`. Os arquivos de teste com banco rodam um de cada vez (`fileParallelism: false`), para um não apagar os dados do outro.
+- **`onDelete: Cascade`:** apagar o usuário apaga as sessões e as contas dele no próprio banco. É o que faz o "excluir conta" (LGPD) não deixar sobras.
+
 - **`@@unique([userId, tmdbId])`** impede o mesmo filme duas vezes para o mesmo usuário. **`onDelete: Cascade`** apaga os registros do usuário quando ele é apagado. São coisas diferentes.
 - **Race condition:** dois cliques rápidos podem passar juntos pela checagem "já existe?" do código. A restrição no banco é a última linha de defesa.
 - **Não duplicar dados de outro sistema:** no banco fica só o ID da TMDB.
 
 ## Segurança
+
+- **Autenticação × autorização:** a Better Auth responde "quem é você?" (sessão). "O que você pode ver?" é regra nossa: o ID do usuário sai só de `services/session.ts`, e os testes de autorização (escritos antes do código) provam que o cookie de uma pessoa nunca devolve outra.
+- **Sessão no banco:** o cookie guarda só um identificador assinado; "Sair" apaga a linha da sessão, e o cookie antigo deixa de valer na hora (testado).
+- **CSRF e open redirect:** a Better Auth recusa uma ação vinda de outro site que leva o cookie de sessão (CSRF) e recusa voltar para outro site depois do login (open redirect). Sem cookie, ela não confere a origem, porque não há sessão para outro site usar.
+- **A biblioteca desliga proteções em ambiente de teste:** com `NODE_ENV=test`, a Better Auth não confere a origem. O teste de open redirect passava "errado" por isso; a configuração passou a declarar a proteção (`disableOriginCheck: false`, o padrão de produção), e uma sabotagem controlada confirmou que o teste falha sem ela. Lição: teste de segurança que nunca foi visto falhando não prova nada.
 
 - **Autenticação ≠ autorização.** A biblioteca de login diz quem você é; o nosso código decide o que você pode fazer.
 - **IDOR:** `DELETE /api/watchlist?userId=42` permite trocar o ID e apagar dados dos outros. O ID do usuário vem sempre da sessão. É a falha nº 1 do OWASP API Top 10.

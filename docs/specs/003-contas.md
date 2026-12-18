@@ -1,6 +1,6 @@
 # Spec 003: Contas com Google e GitHub
 
-- **Status:** Rascunho
+- **Status:** Aprovada (em implementação)
 - **Requisitos:** RF-07, RNF-01, RNF-02, RNF-06, RNF-07, RNF-08, RNF-10
 - **ADRs relacionados:** 0002 (Next.js, módulos), 0004 (Postgres + Prisma), **0005 (Better Auth, sessões no banco, só OAuth com Google e GitHub)**, 0007 (testes)
 
@@ -91,13 +91,16 @@ Passo das retrospectivas: critério sobre comportamento em execução é conferi
 | CA-10 | Docs da Better Auth (cookies, segurança, opções) | `httpOnly` ligado; `SameSite=Lax`; `Secure` em produção. Tokens **não** são criptografados por padrão: `account.encryptOAuthTokens: true` |
 | Versões | `pnpm view` e docs | Better Auth 1.7.30; funciona com o Prisma 7 (o nosso), ainda não com o Prisma 8 |
 
-**A conferir rodando na primeira tarefa do PR 1, antes de qualquer tela** (a documentação não diz; se algo não bater, a spec é atualizada no mesmo PR):
+**Conferido rodando no PR 1** (a documentação não dizia; todos batem com a spec, com uma ressalva no item 1):
 
-1. `signIn.social` aceita `callbackURL` e `errorCallbackURL` (CA-02, CA-05).
-2. Excluir o usuário apaga também as contas e as sessões (as relações do schema gerado precisam ter `onDelete: Cascade`) (CA-08).
-3. Qual erro a exclusão devolve com sessão antiga (CA-09).
-4. O que acontece quando a mesma pessoa entra com Google e depois com GitHub, com o mesmo e-mail (cria outro usuário ou liga as contas).
-5. Como criar uma sessão válida no banco de teste para o E2E (o cookie é assinado com o segredo), já que o E2E não pode fazer login de verdade no Google.
+| # | Pergunta | Resultado (como foi conferido) |
+|---|---|---|
+| 1 | `signIn.social` aceita `callbackURL` e `errorCallbackURL`? | **Sim** (teste de integração e requisição HTTP real). Retorno para outro site (`https://...`, `//...`) é recusado com 403 `INVALID_CALLBACK_URL`. **Ressalva:** a Better Auth **desliga** essa checagem quando `NODE_ENV=test`; a configuração declara `disableOriginCheck: false` (o padrão de produção) para os testes verificarem a proteção real, e a sabotagem controlada confirmou que o teste falha sem ela |
+| 2 | Excluir apaga contas e sessões? | **Sim** (schema gerado com `onDelete: Cascade` e teste de integração: some tudo do usuário, nada de outro usuário) |
+| 3 | Qual erro com sessão antiga? | `BAD_REQUEST` com código `SESSION_EXPIRED` (código-fonte e teste); a sessão continua valendo para navegar, só não para excluir |
+| 4 | Mesmo e-mail no Google e no GitHub? | (Código-fonte.) As contas se ligam ao mesmo usuário só se o provedor confirmar o e-mail **e** o usuário existente também tiver o e-mail verificado; senão, o login é recusado (`account not linked`) e mostramos a mensagem genérica de erro. A conferir também no teste manual do PR 2 |
+| 5 | Sessão de teste para o E2E? | Plugin oficial `testUtils` da Better Auth, numa instância só de testes (`test-auth.ts`): `login({ userId })` devolve o cookie assinado |
+| Extra | CSRF | A origem só é conferida quando a requisição leva cookie (sem cookie não há sessão para outro site usar); com cookie, outro site recebe 403 `INVALID_ORIGIN` (teste e HTTP real) |
 
 ## Decisões técnicas
 
@@ -151,14 +154,14 @@ Regra: **toda leitura da sessão passa por `services/session.ts`**. Quem precisa
 
 ## O que o dono do produto precisa fazer (antes do PR 2)
 
-1. Criar um app OAuth no Google Cloud Console e um OAuth App no GitHub, com o endereço de retorno `http://localhost:3000/api/auth/callback/google` e `.../github`. O passo a passo vem no PR 1.
+1. Criar um app OAuth no Google Cloud Console e um OAuth App no GitHub, com o endereço de retorno `http://localhost:3000/api/auth/callback/google` e `.../github`. Passo a passo: [docs/guias/contas-google-github.md](../guias/contas-google-github.md).
 2. Colocar os IDs e segredos no `.env.local` (nunca no Git e nunca no chat).
-3. Gerar o `BETTER_AUTH_SECRET` com um comando que vem no PR 1.
+3. Gerar o `BETTER_AUTH_SECRET` (comando no mesmo guia).
 
 ## Entrega em PRs
 
 Todo PR desta spec passa pelo `revisor` e pelo `/security-review`.
 
-1. Better Auth no servidor: conferências pendentes, schema e migração, variáveis, handler, `services/session.ts`, testes de autorização. Sem tela.
+1. Better Auth no servidor: conferências pendentes, schema e migração, variáveis, handler, `services/session.ts`, testes de autorização. Sem tela. ✅ PR #30
 2. `/entrar`, cabeçalho e "Sair", com E2E.
 3. `/conta` e "Excluir conta", com E2E.

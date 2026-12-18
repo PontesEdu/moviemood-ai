@@ -33,6 +33,14 @@ jobs:
     # para quem roda os testes na própria máquina.
     env:
       DATABASE_URL: postgresql://moviemood:moviemood@db:5432/moviemood_test
+      # Contas (spec 003, D8): valores de teste, não são segredos. O CI nunca faz
+      # login de verdade no Google ou no GitHub; só precisa que existam e sejam válidos.
+      BETTER_AUTH_SECRET: segredo-de-teste-do-ci-com-mais-de-32-caracteres
+      BETTER_AUTH_URL: http://localhost:3100
+      GOOGLE_CLIENT_ID: google-id-de-teste
+      GOOGLE_CLIENT_SECRET: google-secret-de-teste
+      GITHUB_CLIENT_ID: github-id-de-teste
+      GITHUB_CLIENT_SECRET: github-secret-de-teste
 
     # Postgres real para os testes de integração (ADR-0007), igual ao docker-compose.yml.
     services:

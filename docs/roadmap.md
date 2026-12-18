@@ -7,8 +7,8 @@ Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 ## Situação atual
 
 - **Fase atual:** Fase 3 (Funcionalidades do MVP). A Fase 2 terminou.
-- **Último PR mergeado:** #28, CI dentro da imagem oficial do Playwright.
-- **Próximo passo:** aprovar a [spec 003](specs/003-contas.md) (contas com Google e GitHub); depois, implementar em 3 PRs, todos com `/security-review`.
+- **Último PR mergeado:** #30, contas no servidor (spec 003, PR 1 de 3).
+- **Próximo passo:** spec 003, PR 2 de 3: `/entrar`, cabeçalho e "Sair". **Antes, o dono do produto configura o login** seguindo [docs/guias/contas-google-github.md](guias/contas-google-github.md) (sem as variáveis novas, `pnpm dev` não sobe).
 
 ## Fases
 
@@ -53,6 +53,8 @@ As ferramentas de IA entram quando houver necessidade real. As que estão em uso
 - **Contas e chaves externas** a criar quando chegar a hora: token da TMDB, projeto no Neon, credenciais OAuth do Google e do GitHub, projeto na Vercel.
 - **Experimento com o GitHub Spec Kit** numa funcionalidade grande, para comparar com o nosso processo.
 - **Acessibilidade da busca:** conferir com um leitor de tela (NVDA) se o resultado de cada busca é anunciado; o aviso (`role="status"`) é recriado a cada busca e alguns leitores podem não anunciá-lo. Teste automático não substitui um leitor de tela real: conferir à mão com o NVDA.
+- **Contas no deploy (fase 4), levantado na revisão do PR #30:** (1) cadastrar as 6 variáveis da Better Auth na hospedagem antes do primeiro deploy, senão o build para; (2) os endereços de *preview* têm outro domínio: prever `trustedOrigins`/`baseURL` por ambiente, senão o login neles é recusado; (3) o limite de tentativas da Better Auth guarda os contadores na memória, o que pouco protege em serverless: avaliar `rateLimit: { storage: 'database' }`.
+- **Hook do `pnpm` com falso positivo:** ele bloqueia comandos que só mencionam a pasta `.pnpm` dentro do `node_modules` (a expressão confunde `.pnpm` com o comando `pnpm`). Corrigir num PR `chore:` pequeno.
 - **Aviso de peer dependency do ESLint 10** com plugins do `eslint-config-next`: acompanhar as atualizações.
 - **Pasta local:** o dono do produto vai renomear a pasta para `moviemood-ai` mais tarde. O projeto continua no OneDrive por decisão dele.
 
