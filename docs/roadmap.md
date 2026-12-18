@@ -7,8 +7,8 @@ Onde o projeto está e o que vem a seguir. Atualizado ao final de cada etapa.
 ## Situação atual
 
 - **Fase atual:** Fase 3 (Funcionalidades do MVP). A Fase 2 terminou.
-- **Último PR mergeado:** #27, limpeza 2 (tipo `SearchParams` num lugar só). As pendências da retrospectiva da spec 002 estão resolvidas.
-- **Próximo passo:** spec 003, contas com Google e GitHub (RF-07): escrever a spec, com os critérios conferidos rodando. Primeira spec com dados de usuário: entra o `/security-review`.
+- **Último PR mergeado:** #28, CI dentro da imagem oficial do Playwright.
+- **Próximo passo:** aprovar a [spec 003](specs/003-contas.md) (contas com Google e GitHub); depois, implementar em 3 PRs, todos com `/security-review`.
 
 ## Fases
 
@@ -39,7 +39,7 @@ A ordem será confirmada com o dono do produto. Cada funcionalidade começa por 
 
 1. Descoberta básica: home, busca e detalhes (RF-01, RF-02, RF-04): [spec 001](specs/001-descoberta-basica.md) ✅
 2. Filtros e onde assistir (RF-03, RF-05): [spec 002](specs/002-filtros-e-onde-assistir.md) ✅
-3. Contas com Google e GitHub (RF-07)
+3. Contas com Google e GitHub (RF-07): [spec 003](specs/003-contas.md), em revisão
 4. Watchlist e "já assisti" (RF-08, RF-09)
 5. **"Descreva seu momento"**: primeira funcionalidade de IA (RF-11, RF-12, RF-14)
 6. Perfil de cinéfilo (RF-13)
